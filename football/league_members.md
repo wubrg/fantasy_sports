@@ -8,7 +8,7 @@
 | Matt Delaney | - | [redacted] | - |
 | Michael Hillstrom | - | [redacted] | - |
 | Sam Wieberg | - | [redacted] | - |
-| Drew Towell | - | - | - |
+| Drew Towell | - | [redacted] | - |
 | Dan Felty | League Ambassador | [redacted] | - |
 | Nick Bax | - |  | - |
 | Cody Schwartz | Reigning Champion | [redacted] | - |
