@@ -10,7 +10,7 @@
 | Sam Wieberg | - | [redacted] | - |
 | Drew Towell | - | [redacted] | - |
 | Dan Felty | League Ambassador | [redacted] | - |
-| Nick Bax | - |  | - |
+| Nick Bax | - | [redacted] | - |
 | Cody Schwartz | Reigning Champion | [redacted] | - |
 
 ## Team Requirements
