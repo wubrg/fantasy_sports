@@ -6,9 +6,9 @@
 | Chris Buschjost | Poll Manager | [redacted] | - |
 | Connor Hanna | Bookie | [redacted] | - |
 | Matt Delaney | - | [redacted] | - |
-| Michael Hillstrom | - | [redacted] | - |
+| Michael Hillstrom | VP of League Management | [redacted] | - |
 | Sam Wieberg | - | [redacted] | - |
-| Drew Towell | - | [redacted] | - |
+| Bobby Jaegers | - | @gmail.com | - |
 | Dan Felty | League Ambassador | [redacted] | - |
 | Nick Bax | - | [redacted] | - |
 | Cody Schwartz | Reigning Champion | [redacted] | - |
