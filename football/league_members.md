@@ -8,7 +8,7 @@
 | Matt Delaney | - | [redacted] | - |
 | Michael Hillstrom | VP of League Management | [redacted] | - |
 | Sam Wieberg | - | [redacted] | - |
-| Bobby Jaegers | - | @gmail.com | - |
+| Bobby Jaegers | - | [redacted] | - |
 | Dan Felty | League Ambassador | [redacted] | - |
 | Nick Bax | - | [redacted] | - |
 | Cody Schwartz | Reigning Champion | [redacted] | - |
