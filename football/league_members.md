@@ -11,7 +11,7 @@
 | Bobby Jaegers | - | [redacted] | - |
 | Dan Felty | League Ambassador | [redacted] | - |
 | Nick Bax | - | [redacted] | - |
-| Cody Schwartz | Reigning Champion | [redacted] | - |
+| Cody Schwartz | - | [redacted] | - |
 | Jasenko | - | [redacted] | - |
 | Dakota Graham | - | [redacted] | - |
 
