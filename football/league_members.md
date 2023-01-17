@@ -3,11 +3,11 @@
 | Name | Position | Email | Phone
 |---|:---:|:---:|:---:|
 | Adam Wieberg | League Manager | [redacted] | [redacted] |
-| Connor Hanna | Bookie | [redacted] | - |
+| Connor Hanna | - | [redacted] | - |
 | Michael Hillstrom | VP of League Management | [redacted] | - |
-| Sam Wieberg | - | [redacted] | - |
+| Sam Wieberg | League Ambassador | [redacted] | - |
 | Bobby Jaegers | - | [redacted] | - |
-| Dan Felty | League Ambassador | [redacted] | - |
+| Chris Buschjost | - | - | - |
 | Nick Bax | - | [redacted] | - |
 | Cody Schwartz | - | [redacted] | - |
 | Jasenko | - | [redacted] | - |
@@ -74,6 +74,8 @@ They suck.
 |2018 | Adam Wieberg | Adam Wieberg | Dan Felty | Chris Bushjost | Connor Hanna | Michael Hillstrom |
 |2019 | Adam Wieberg | - | Dan Felty | - | Connor Hanna | Michael Hillstrom |
 |2020 | Adam Wieberg | - | Dan Felty | - | Connor Hanna | Michael Hillstrom |
+|2021 | Adam Wieberg | - | - | - | - | Michael Hillstrom |
+|2022 | Adam Wieberg | - | Samuel Wieberg | - | - | Michael Hillstrom |
 
 [main][main] - [top][top] - [previous][previous] - [next][next]
 
