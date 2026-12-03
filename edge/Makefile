@@ -8,7 +8,7 @@ DEMO_LOG := /tmp/edgectl-demo.jsonl
 	data data-status data-clean \
 	roster roster-refresh lateround urps-scorecard \
 	fit fit-residuals fit-conditionals fit-belief fit-line-model power-table verify-model lag targets-gate1 findings \
-	demo demo-clean
+	demo demo-clean edgectl-split
 
 # This is the working entry point for the edge app. It covers both halves:
 # the Go module under app/ (which the ROOT Makefile also builds, alongside the
@@ -279,3 +279,31 @@ demo: build demo-clean ## Walk through every command with real numbers
 
 demo-clean: ## Remove the demo bet log
 	@rm -f $(DEMO_LOG)
+
+## --- edgectl repo (docs/superpowers/specs/2026-12-02-edgectl-own-repo-design.md) ---
+##
+## One-time and optional: copies app/ and its full history into its own repo.
+## Nothing here runs unless you call it, and it never changes this checkout's files.
+
+EDGECTL ?= $(HOME)/adori/edgectl
+SPLIT_BRANCH := edgectl-split
+
+edgectl-split: ## Copy app/ + history into an EMPTY repo. make edgectl-split EDGECTL=~/adori/edgectl [YES=1]
+	@test -d "$(EDGECTL)/.git" || { echo "edgectl-split: $(EDGECTL) is not a git repo (git init it first)"; exit 1; }
+	@if git -C "$(EDGECTL)" rev-parse -q --verify HEAD >/dev/null 2>&1; then \
+		echo "edgectl-split: $(EDGECTL) already has commits; refusing (the split only seeds an empty repo)"; exit 1; fi
+	@git fetch -q origin main
+	@src=$$(git rev-parse origin/main); \
+	echo "edgectl-split will:"; \
+	echo "  1. split edge/app from origin/main ($$src) into branch $(SPLIT_BRANCH)"; \
+	echo "  2. push it to $(EDGECTL) as main"; \
+	echo "  3. remove the temporary local $(SPLIT_BRANCH) branch"; \
+	if [ "$(YES)" != "1" ]; then printf "Proceed? [y/N] "; read a; [ "$$a" = y ] || [ "$$a" = Y ] || { echo aborted; exit 1; }; fi; \
+	cd "$$(git rev-parse --show-toplevel)" && \
+	{ git branch -D $(SPLIT_BRANCH) >/dev/null 2>&1 || true; } && \
+	git subtree split -q --prefix=edge/app origin/main -b $(SPLIT_BRANCH) && \
+	git push -q "$(EDGECTL)" $(SPLIT_BRANCH):main && \
+	split=$$(git rev-parse $(SPLIT_BRANCH)) && \
+	git branch -q -D $(SPLIT_BRANCH) && \
+	echo "split commit  $$split" && \
+	echo "source        fantasy_sports@$$src   <- the initial PROVENANCE source (plan Task 6)"
