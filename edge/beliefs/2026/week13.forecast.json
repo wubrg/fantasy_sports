@@ -1,0 +1,1038 @@
+{
+  "season": 2026,
+  "week": 13,
+  "input_pack": "beliefs/2026/week13.input.json",
+  "input_pack_sha256": "43e7dc3c732271c414ab49a546abc88218060cba3ad6fd5b804a814d1de6bf94",
+  "model": "mechanical/belief-v1",
+  "prompt": "belief-v1",
+  "generated_at": "2026-12-03T21:17:00Z",
+  "predictions": [
+    {
+      "game_id": "2026_13_KC_LA",
+      "team": null,
+      "scenario": "shootout",
+      "belief": 0.3378,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_KC_LA",
+      "team": "KC",
+      "scenario": "blowout_loss",
+      "belief": 0.2617,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_KC_LA",
+      "team": "LA",
+      "scenario": "blowout_loss",
+      "belief": 0.2617,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_KC_LA",
+      "team": "KC",
+      "scenario": "pass_heavy",
+      "belief": 0.2648,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_KC_LA",
+      "team": "LA",
+      "scenario": "pass_heavy",
+      "belief": 0.2648,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_KC_LA",
+      "team": "KC",
+      "scenario": "efficient_offense",
+      "belief": 0.3721,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_KC_LA",
+      "team": "LA",
+      "scenario": "efficient_offense",
+      "belief": 0.3721,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_DET_ATL",
+      "team": null,
+      "scenario": "shootout",
+      "belief": 0.62,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "market: DET@ATL \u2014 posted total 54.5",
+        "form: DET \u2014 prior success rate 0.5102"
+      ]
+    },
+    {
+      "game_id": "2026_13_DET_ATL",
+      "team": "DET",
+      "scenario": "blowout_loss",
+      "belief": 0.16,
+      "confidence": 0.48,
+      "abstained": false,
+      "claims": [
+        "market: DET@ATL \u2014 posted spread 5.5 with DET favoured",
+        "form: DET \u2014 prior success rate 0.5102"
+      ]
+    },
+    {
+      "game_id": "2026_13_DET_ATL",
+      "team": "ATL",
+      "scenario": "blowout_loss",
+      "belief": 0.47,
+      "confidence": 0.48,
+      "abstained": false,
+      "claims": [
+        "market: DET@ATL \u2014 posted spread 5.5 with ATL the underdog",
+        "form: ATL \u2014 prior success rate 0.4312"
+      ]
+    },
+    {
+      "game_id": "2026_13_DET_ATL",
+      "team": "DET",
+      "scenario": "pass_heavy",
+      "belief": 0.2648,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_DET_ATL",
+      "team": "ATL",
+      "scenario": "pass_heavy",
+      "belief": 0.13,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "form: ATL \u2014 prior offensive PROE -6.4799, set against the +3.0 pass_heavy threshold"
+      ]
+    },
+    {
+      "game_id": "2026_13_DET_ATL",
+      "team": "DET",
+      "scenario": "efficient_offense",
+      "belief": 0.49,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "form: DET \u2014 prior success rate 0.5102, above the .46 efficient-offense threshold"
+      ]
+    },
+    {
+      "game_id": "2026_13_DET_ATL",
+      "team": "ATL",
+      "scenario": "efficient_offense",
+      "belief": 0.3721,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_JAX_CHI",
+      "team": null,
+      "scenario": "shootout",
+      "belief": 0.3378,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_JAX_CHI",
+      "team": "JAX",
+      "scenario": "blowout_loss",
+      "belief": 0.39,
+      "confidence": 0.48,
+      "abstained": false,
+      "claims": [
+        "market: JAX@CHI \u2014 posted spread 3.0 with JAX the underdog",
+        "form: JAX \u2014 prior success rate 0.4803"
+      ]
+    },
+    {
+      "game_id": "2026_13_JAX_CHI",
+      "team": "CHI",
+      "scenario": "blowout_loss",
+      "belief": 0.2617,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_JAX_CHI",
+      "team": "JAX",
+      "scenario": "pass_heavy",
+      "belief": 0.2648,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_JAX_CHI",
+      "team": "CHI",
+      "scenario": "pass_heavy",
+      "belief": 0.2648,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_JAX_CHI",
+      "team": "JAX",
+      "scenario": "efficient_offense",
+      "belief": 0.49,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "form: JAX \u2014 prior success rate 0.4803, above the .46 efficient-offense threshold"
+      ]
+    },
+    {
+      "game_id": "2026_13_JAX_CHI",
+      "team": "CHI",
+      "scenario": "efficient_offense",
+      "belief": 0.49,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "form: CHI \u2014 prior success rate 0.4652, above the .46 efficient-offense threshold"
+      ]
+    },
+    {
+      "game_id": "2026_13_CIN_CLE",
+      "team": null,
+      "scenario": "shootout",
+      "belief": 0.3378,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_CIN_CLE",
+      "team": "CIN",
+      "scenario": "blowout_loss",
+      "belief": 0.13,
+      "confidence": 0.48,
+      "abstained": false,
+      "claims": [
+        "market: CIN@CLE \u2014 posted spread 7.0 with CIN favoured",
+        "form: CIN \u2014 prior success rate 0.4966"
+      ]
+    },
+    {
+      "game_id": "2026_13_CIN_CLE",
+      "team": "CLE",
+      "scenario": "blowout_loss",
+      "belief": 0.53,
+      "confidence": 0.48,
+      "abstained": false,
+      "claims": [
+        "market: CIN@CLE \u2014 posted spread 7.0 with CLE the underdog",
+        "form: CLE \u2014 prior success rate 0.4248"
+      ]
+    },
+    {
+      "game_id": "2026_13_CIN_CLE",
+      "team": "CIN",
+      "scenario": "pass_heavy",
+      "belief": 0.57,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "form: CIN \u2014 prior offensive PROE +10.4373, set against the +3.0 pass_heavy threshold"
+      ]
+    },
+    {
+      "game_id": "2026_13_CIN_CLE",
+      "team": "CLE",
+      "scenario": "pass_heavy",
+      "belief": 0.2648,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_CIN_CLE",
+      "team": "CIN",
+      "scenario": "efficient_offense",
+      "belief": 0.49,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "form: CIN \u2014 prior success rate 0.4966, above the .46 efficient-offense threshold"
+      ]
+    },
+    {
+      "game_id": "2026_13_CIN_CLE",
+      "team": "CLE",
+      "scenario": "efficient_offense",
+      "belief": 0.3721,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_GB_NO",
+      "team": null,
+      "scenario": "shootout",
+      "belief": 0.3378,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_GB_NO",
+      "team": "GB",
+      "scenario": "blowout_loss",
+      "belief": 0.16,
+      "confidence": 0.48,
+      "abstained": false,
+      "claims": [
+        "market: GB@NO \u2014 posted spread 5.5 with GB favoured",
+        "form: GB \u2014 prior success rate 0.4111"
+      ]
+    },
+    {
+      "game_id": "2026_13_GB_NO",
+      "team": "NO",
+      "scenario": "blowout_loss",
+      "belief": 0.47,
+      "confidence": 0.48,
+      "abstained": false,
+      "claims": [
+        "market: GB@NO \u2014 posted spread 5.5 with NO the underdog",
+        "form: NO \u2014 prior success rate 0.4109"
+      ]
+    },
+    {
+      "game_id": "2026_13_GB_NO",
+      "team": "GB",
+      "scenario": "pass_heavy",
+      "belief": 0.57,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "form: GB \u2014 prior offensive PROE +4.4713, set against the +3.0 pass_heavy threshold"
+      ]
+    },
+    {
+      "game_id": "2026_13_GB_NO",
+      "team": "NO",
+      "scenario": "pass_heavy",
+      "belief": 0.4,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "form: NO \u2014 prior offensive PROE +1.6194, set against the +3.0 pass_heavy threshold"
+      ]
+    },
+    {
+      "game_id": "2026_13_GB_NO",
+      "team": "GB",
+      "scenario": "efficient_offense",
+      "belief": 0.24,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "form: GB \u2014 prior success rate 0.4111, below the .46 efficient-offense threshold"
+      ]
+    },
+    {
+      "game_id": "2026_13_GB_NO",
+      "team": "NO",
+      "scenario": "efficient_offense",
+      "belief": 0.24,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "form: NO \u2014 prior success rate 0.4109, below the .46 efficient-offense threshold"
+      ]
+    },
+    {
+      "game_id": "2026_13_SF_NYG",
+      "team": null,
+      "scenario": "shootout",
+      "belief": 0.3378,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_SF_NYG",
+      "team": "SF",
+      "scenario": "blowout_loss",
+      "belief": 0.14,
+      "confidence": 0.48,
+      "abstained": false,
+      "claims": [
+        "market: SF@NYG \u2014 posted spread 6.5 with SF favoured",
+        "form: SF \u2014 prior success rate 0.5254"
+      ]
+    },
+    {
+      "game_id": "2026_13_SF_NYG",
+      "team": "NYG",
+      "scenario": "blowout_loss",
+      "belief": 0.51,
+      "confidence": 0.48,
+      "abstained": false,
+      "claims": [
+        "market: SF@NYG \u2014 posted spread 6.5 with NYG the underdog",
+        "form: NYG \u2014 prior success rate 0.4190"
+      ]
+    },
+    {
+      "game_id": "2026_13_SF_NYG",
+      "team": "SF",
+      "scenario": "pass_heavy",
+      "belief": 0.57,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "form: SF \u2014 prior offensive PROE +3.9624, set against the +3.0 pass_heavy threshold"
+      ]
+    },
+    {
+      "game_id": "2026_13_SF_NYG",
+      "team": "NYG",
+      "scenario": "pass_heavy",
+      "belief": 0.2648,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_SF_NYG",
+      "team": "SF",
+      "scenario": "efficient_offense",
+      "belief": 0.49,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "form: SF \u2014 prior success rate 0.5254, above the .46 efficient-offense threshold"
+      ]
+    },
+    {
+      "game_id": "2026_13_SF_NYG",
+      "team": "NYG",
+      "scenario": "efficient_offense",
+      "belief": 0.24,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "form: NYG \u2014 prior success rate 0.4190, below the .46 efficient-offense threshold"
+      ]
+    },
+    {
+      "game_id": "2026_13_LAC_TB",
+      "team": null,
+      "scenario": "shootout",
+      "belief": 0.23,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "market: LAC@TB \u2014 posted total 40.5",
+        "form: TB \u2014 prior success rate 0.4269"
+      ]
+    },
+    {
+      "game_id": "2026_13_LAC_TB",
+      "team": "LAC",
+      "scenario": "blowout_loss",
+      "belief": 0.48,
+      "confidence": 0.48,
+      "abstained": false,
+      "claims": [
+        "market: LAC@TB \u2014 posted spread 6.0 with LAC the underdog",
+        "form: LAC \u2014 prior success rate 0.3895"
+      ]
+    },
+    {
+      "game_id": "2026_13_LAC_TB",
+      "team": "TB",
+      "scenario": "blowout_loss",
+      "belief": 0.15,
+      "confidence": 0.48,
+      "abstained": false,
+      "claims": [
+        "market: LAC@TB \u2014 posted spread 6.0 with TB favoured",
+        "form: TB \u2014 prior success rate 0.4269"
+      ]
+    },
+    {
+      "game_id": "2026_13_LAC_TB",
+      "team": "LAC",
+      "scenario": "pass_heavy",
+      "belief": 0.13,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "form: LAC \u2014 prior offensive PROE -9.2740, set against the +3.0 pass_heavy threshold"
+      ]
+    },
+    {
+      "game_id": "2026_13_LAC_TB",
+      "team": "TB",
+      "scenario": "pass_heavy",
+      "belief": 0.13,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "form: TB \u2014 prior offensive PROE -8.4375, set against the +3.0 pass_heavy threshold"
+      ]
+    },
+    {
+      "game_id": "2026_13_LAC_TB",
+      "team": "LAC",
+      "scenario": "efficient_offense",
+      "belief": 0.17,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "form: LAC \u2014 prior success rate 0.3895, below the .46 efficient-offense threshold"
+      ]
+    },
+    {
+      "game_id": "2026_13_LAC_TB",
+      "team": "TB",
+      "scenario": "efficient_offense",
+      "belief": 0.3721,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_WAS_TEN",
+      "team": null,
+      "scenario": "shootout",
+      "belief": 0.3378,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_WAS_TEN",
+      "team": "WAS",
+      "scenario": "blowout_loss",
+      "belief": 0.2617,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_WAS_TEN",
+      "team": "TEN",
+      "scenario": "blowout_loss",
+      "belief": 0.41,
+      "confidence": 0.48,
+      "abstained": false,
+      "claims": [
+        "market: WAS@TEN \u2014 posted spread 3.5 with TEN the underdog",
+        "form: TEN \u2014 prior success rate 0.4496"
+      ]
+    },
+    {
+      "game_id": "2026_13_WAS_TEN",
+      "team": "WAS",
+      "scenario": "pass_heavy",
+      "belief": 0.2648,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_WAS_TEN",
+      "team": "TEN",
+      "scenario": "pass_heavy",
+      "belief": 0.13,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "form: TEN \u2014 prior offensive PROE -3.9654, set against the +3.0 pass_heavy threshold"
+      ]
+    },
+    {
+      "game_id": "2026_13_WAS_TEN",
+      "team": "WAS",
+      "scenario": "efficient_offense",
+      "belief": 0.3721,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_WAS_TEN",
+      "team": "TEN",
+      "scenario": "efficient_offense",
+      "belief": 0.3721,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_PHI_ARI",
+      "team": null,
+      "scenario": "shootout",
+      "belief": 0.19,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "market: PHI@ARI \u2014 posted total 38.5",
+        "form: ARI \u2014 prior success rate 0.4254"
+      ]
+    },
+    {
+      "game_id": "2026_13_PHI_ARI",
+      "team": "PHI",
+      "scenario": "blowout_loss",
+      "belief": 0.2617,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_PHI_ARI",
+      "team": "ARI",
+      "scenario": "blowout_loss",
+      "belief": 0.43,
+      "confidence": 0.48,
+      "abstained": false,
+      "claims": [
+        "market: PHI@ARI \u2014 posted spread 4.5 with ARI the underdog",
+        "form: ARI \u2014 prior success rate 0.4254"
+      ]
+    },
+    {
+      "game_id": "2026_13_PHI_ARI",
+      "team": "PHI",
+      "scenario": "pass_heavy",
+      "belief": 0.2648,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_PHI_ARI",
+      "team": "ARI",
+      "scenario": "pass_heavy",
+      "belief": 0.2648,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_PHI_ARI",
+      "team": "PHI",
+      "scenario": "efficient_offense",
+      "belief": 0.17,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "form: PHI \u2014 prior success rate 0.3644, below the .46 efficient-offense threshold"
+      ]
+    },
+    {
+      "game_id": "2026_13_PHI_ARI",
+      "team": "ARI",
+      "scenario": "efficient_offense",
+      "belief": 0.3721,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_MIA_DEN",
+      "team": null,
+      "scenario": "shootout",
+      "belief": 0.15,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "market: MIA@DEN \u2014 posted total 36.5",
+        "form: DEN \u2014 prior success rate 0.3915"
+      ]
+    },
+    {
+      "game_id": "2026_13_MIA_DEN",
+      "team": "MIA",
+      "scenario": "blowout_loss",
+      "belief": 0.79,
+      "confidence": 0.48,
+      "abstained": false,
+      "claims": [
+        "market: MIA@DEN \u2014 posted spread 16.5 with MIA the underdog",
+        "form: MIA \u2014 prior success rate 0.3673"
+      ]
+    },
+    {
+      "game_id": "2026_13_MIA_DEN",
+      "team": "DEN",
+      "scenario": "blowout_loss",
+      "belief": 0.04,
+      "confidence": 0.48,
+      "abstained": false,
+      "claims": [
+        "market: MIA@DEN \u2014 posted spread 16.5 with DEN favoured",
+        "form: DEN \u2014 prior success rate 0.3915"
+      ]
+    },
+    {
+      "game_id": "2026_13_MIA_DEN",
+      "team": "MIA",
+      "scenario": "pass_heavy",
+      "belief": 0.13,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "form: MIA \u2014 prior offensive PROE -8.9623, set against the +3.0 pass_heavy threshold"
+      ]
+    },
+    {
+      "game_id": "2026_13_MIA_DEN",
+      "team": "DEN",
+      "scenario": "pass_heavy",
+      "belief": 0.2648,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_MIA_DEN",
+      "team": "MIA",
+      "scenario": "efficient_offense",
+      "belief": 0.17,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "form: MIA \u2014 prior success rate 0.3673, below the .46 efficient-offense threshold"
+      ]
+    },
+    {
+      "game_id": "2026_13_MIA_DEN",
+      "team": "DEN",
+      "scenario": "efficient_offense",
+      "belief": 0.17,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "form: DEN \u2014 prior success rate 0.3915, below the .46 efficient-offense threshold"
+      ]
+    },
+    {
+      "game_id": "2026_13_CAR_MIN",
+      "team": null,
+      "scenario": "shootout",
+      "belief": 0.3378,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_CAR_MIN",
+      "team": "CAR",
+      "scenario": "blowout_loss",
+      "belief": 0.53,
+      "confidence": 0.48,
+      "abstained": false,
+      "claims": [
+        "market: CAR@MIN \u2014 posted spread 7.0 with CAR the underdog",
+        "form: CAR \u2014 prior success rate 0.4340"
+      ]
+    },
+    {
+      "game_id": "2026_13_CAR_MIN",
+      "team": "MIN",
+      "scenario": "blowout_loss",
+      "belief": 0.13,
+      "confidence": 0.48,
+      "abstained": false,
+      "claims": [
+        "market: CAR@MIN \u2014 posted spread 7.0 with MIN favoured",
+        "form: MIN \u2014 prior success rate 0.4087"
+      ]
+    },
+    {
+      "game_id": "2026_13_CAR_MIN",
+      "team": "CAR",
+      "scenario": "pass_heavy",
+      "belief": 0.4,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "form: CAR \u2014 prior offensive PROE +1.9845, set against the +3.0 pass_heavy threshold"
+      ]
+    },
+    {
+      "game_id": "2026_13_CAR_MIN",
+      "team": "MIN",
+      "scenario": "pass_heavy",
+      "belief": 0.4,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "form: MIN \u2014 prior offensive PROE +1.4927, set against the +3.0 pass_heavy threshold"
+      ]
+    },
+    {
+      "game_id": "2026_13_CAR_MIN",
+      "team": "CAR",
+      "scenario": "efficient_offense",
+      "belief": 0.3721,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_CAR_MIN",
+      "team": "MIN",
+      "scenario": "efficient_offense",
+      "belief": 0.24,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "form: MIN \u2014 prior success rate 0.4087, below the .46 efficient-offense threshold"
+      ]
+    },
+    {
+      "game_id": "2026_13_BUF_NE",
+      "team": null,
+      "scenario": "shootout",
+      "belief": 0.3378,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_BUF_NE",
+      "team": "BUF",
+      "scenario": "blowout_loss",
+      "belief": 0.11,
+      "confidence": 0.48,
+      "abstained": false,
+      "claims": [
+        "market: BUF@NE \u2014 posted spread 8.5 with BUF favoured",
+        "form: BUF \u2014 prior success rate 0.4814"
+      ]
+    },
+    {
+      "game_id": "2026_13_BUF_NE",
+      "team": "NE",
+      "scenario": "blowout_loss",
+      "belief": 0.58,
+      "confidence": 0.48,
+      "abstained": false,
+      "claims": [
+        "market: BUF@NE \u2014 posted spread 8.5 with NE the underdog",
+        "form: NE \u2014 prior success rate 0.4623"
+      ]
+    },
+    {
+      "game_id": "2026_13_BUF_NE",
+      "team": "BUF",
+      "scenario": "pass_heavy",
+      "belief": 0.2648,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_BUF_NE",
+      "team": "NE",
+      "scenario": "pass_heavy",
+      "belief": 0.2648,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_BUF_NE",
+      "team": "BUF",
+      "scenario": "efficient_offense",
+      "belief": 0.49,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "form: BUF \u2014 prior success rate 0.4814, above the .46 efficient-offense threshold"
+      ]
+    },
+    {
+      "game_id": "2026_13_BUF_NE",
+      "team": "NE",
+      "scenario": "efficient_offense",
+      "belief": 0.3721,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_HOU_PIT",
+      "team": null,
+      "scenario": "shootout",
+      "belief": 0.17,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "market: HOU@PIT \u2014 posted total 37.5",
+        "form: HOU \u2014 prior success rate 0.4281"
+      ]
+    },
+    {
+      "game_id": "2026_13_HOU_PIT",
+      "team": "HOU",
+      "scenario": "blowout_loss",
+      "belief": 0.2617,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_HOU_PIT",
+      "team": "PIT",
+      "scenario": "blowout_loss",
+      "belief": 0.37,
+      "confidence": 0.48,
+      "abstained": false,
+      "claims": [
+        "market: HOU@PIT \u2014 posted spread 2.5 with PIT the underdog",
+        "form: PIT \u2014 prior success rate 0.4069"
+      ]
+    },
+    {
+      "game_id": "2026_13_HOU_PIT",
+      "team": "HOU",
+      "scenario": "pass_heavy",
+      "belief": 0.4,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "form: HOU \u2014 prior offensive PROE +1.6531, set against the +3.0 pass_heavy threshold"
+      ]
+    },
+    {
+      "game_id": "2026_13_HOU_PIT",
+      "team": "PIT",
+      "scenario": "pass_heavy",
+      "belief": 0.2648,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_HOU_PIT",
+      "team": "HOU",
+      "scenario": "efficient_offense",
+      "belief": 0.3721,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    },
+    {
+      "game_id": "2026_13_HOU_PIT",
+      "team": "PIT",
+      "scenario": "efficient_offense",
+      "belief": 0.24,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "form: PIT \u2014 prior success rate 0.4069, below the .46 efficient-offense threshold"
+      ]
+    },
+    {
+      "game_id": "2026_13_DAL_SEA",
+      "team": null,
+      "scenario": "shootout",
+      "belief": 0.52,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "market: DAL@SEA \u2014 posted total 51.5",
+        "form: DAL \u2014 prior success rate 0.4965"
+      ]
+    },
+    {
+      "game_id": "2026_13_DAL_SEA",
+      "team": "DAL",
+      "scenario": "blowout_loss",
+      "belief": 0.51,
+      "confidence": 0.48,
+      "abstained": false,
+      "claims": [
+        "market: DAL@SEA \u2014 posted spread 6.5 with DAL the underdog",
+        "form: DAL \u2014 prior success rate 0.4965"
+      ]
+    },
+    {
+      "game_id": "2026_13_DAL_SEA",
+      "team": "SEA",
+      "scenario": "blowout_loss",
+      "belief": 0.14,
+      "confidence": 0.48,
+      "abstained": false,
+      "claims": [
+        "market: DAL@SEA \u2014 posted spread 6.5 with SEA favoured",
+        "form: SEA \u2014 prior success rate 0.4336"
+      ]
+    },
+    {
+      "game_id": "2026_13_DAL_SEA",
+      "team": "DAL",
+      "scenario": "pass_heavy",
+      "belief": 0.4,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "form: DAL \u2014 prior offensive PROE +2.4183, set against the +3.0 pass_heavy threshold"
+      ]
+    },
+    {
+      "game_id": "2026_13_DAL_SEA",
+      "team": "SEA",
+      "scenario": "pass_heavy",
+      "belief": 0.13,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "form: SEA \u2014 prior offensive PROE -5.0070, set against the +3.0 pass_heavy threshold"
+      ]
+    },
+    {
+      "game_id": "2026_13_DAL_SEA",
+      "team": "DAL",
+      "scenario": "efficient_offense",
+      "belief": 0.49,
+      "confidence": 0.46,
+      "abstained": false,
+      "claims": [
+        "form: DAL \u2014 prior success rate 0.4965, above the .46 efficient-offense threshold"
+      ]
+    },
+    {
+      "game_id": "2026_13_DAL_SEA",
+      "team": "SEA",
+      "scenario": "efficient_offense",
+      "belief": 0.3721,
+      "confidence": 0.0,
+      "abstained": true,
+      "claims": []
+    }
+  ],
+  "flagged": []
+}
