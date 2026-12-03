@@ -1,0 +1,632 @@
+{
+ "season": 2026,
+ "week": 13,
+ "generated_at": "2026-12-03T21:16:59Z",
+ "generated_by": "edge/model/analysis/beliefpack.py pack",
+ "cache": {
+  "games.csv": {
+   "bytes": 2193751,
+   "fetched_at": "2026-12-03T21:16:47Z",
+   "sha256": "f137d2a0bd9cc99b82d62ba048fd722f71c8d5d4c9198f78f154246f745777ac",
+   "url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv"
+  },
+  "play_by_play_2026.csv.gz": {
+   "bytes": 12545463,
+   "fetched_at": "2026-12-03T21:16:51Z",
+   "sha256": "c0693dbdc1d1fa0b3a0f723361918afaf778b295594fa377517cf7f94bcdffa2",
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+  }
+ },
+ "staff_source": {
+  "file": "beliefs/staff-2026.csv",
+  "sha256": "219dfee77a8d69c58c13d8e6dff54bd53689c2dabf0728c63cc6690f1b7d94d2"
+ },
+ "definitions": {
+  "shootout": {
+   "basis": "total",
+   "op": ">",
+   "threshold": 50,
+   "unit": "game"
+  },
+  "blowout_loss": {
+   "basis": "margin",
+   "op": "<",
+   "threshold": -7,
+   "unit": "team"
+  },
+  "pass_heavy": {
+   "basis": "offense_proe",
+   "op": ">",
+   "threshold": 3.0,
+   "unit": "team"
+  },
+  "efficient_offense": {
+   "basis": "success_rate",
+   "op": ">",
+   "threshold": 0.46,
+   "unit": "team"
+  }
+ },
+ "base_rates": {
+  "efficient_offense": 0.3721,
+  "pass_heavy": 0.2648,
+  "shootout": 0.3378,
+  "blowout_loss": 0.2617
+ },
+ "spread_convention": "spread_line is the home team's expected margin; positive means the home side is favoured",
+ "form_available": true,
+ "form_absent_because": "",
+ "games": [
+  {
+   "game_id": "2026_13_KC_LA",
+   "away": "KC",
+   "home": "LA",
+   "kickoff": "2026-12-03T20:15:00-05:00",
+   "total_line": 43.5,
+   "spread_line": -1.5,
+   "div_game": false,
+   "roof": "dome",
+   "surface": "matrixturf",
+   "teams": {
+    "KC": {
+     "coach": "Andy Reid",
+     "coach_is_new": false,
+     "playcaller": "Andy Reid",
+     "oc": "Eric Bieniemy",
+     "dc": "Steve Spagnuolo",
+     "rest_days": 7,
+     "prior_form": {
+      "success_rate_prior": 0.4887,
+      "offense_prior": 5.5364,
+      "prior_games": 11,
+      "raoe_prior": 1.4881
+     }
+    },
+    "LA": {
+     "coach": "Sean McVay",
+     "coach_is_new": false,
+     "playcaller": "Sean McVay",
+     "oc": "Nathan Scheelhaase",
+     "dc": "Chris Shula",
+     "rest_days": 8,
+     "prior_form": {
+      "success_rate_prior": 0.4996,
+      "offense_prior": -0.4023,
+      "prior_games": 11
+     }
+    }
+   }
+  },
+  {
+   "game_id": "2026_13_DET_ATL",
+   "away": "DET",
+   "home": "ATL",
+   "kickoff": "2026-12-06T13:00:00-05:00",
+   "total_line": 54.5,
+   "spread_line": -5.5,
+   "div_game": false,
+   "roof": null,
+   "surface": "fieldturf",
+   "teams": {
+    "DET": {
+     "coach": "Dan Campbell",
+     "coach_is_new": false,
+     "playcaller": "Drew Petzing",
+     "oc": "Drew Petzing",
+     "dc": "Kelvin Sheppard",
+     "rest_days": 10,
+     "prior_form": {
+      "success_rate_prior": 0.5102,
+      "offense_prior": 0.427,
+      "prior_games": 11,
+      "raoe_prior": 0.9576
+     }
+    },
+    "ATL": {
+     "coach": "Kevin Stefanski",
+     "coach_is_new": true,
+     "playcaller": "Tommy Rees",
+     "oc": "Tommy Rees",
+     "dc": "Jeff Ulbrich",
+     "rest_days": 7,
+     "prior_form": {
+      "success_rate_prior": 0.4312,
+      "offense_prior": -6.4799,
+      "prior_games": 11,
+      "raoe_prior": 1.0439
+     }
+    }
+   }
+  },
+  {
+   "game_id": "2026_13_JAX_CHI",
+   "away": "JAX",
+   "home": "CHI",
+   "kickoff": "2026-12-06T13:00:00-05:00",
+   "total_line": 44.5,
+   "spread_line": 3.0,
+   "div_game": false,
+   "roof": "outdoors",
+   "surface": "grass",
+   "teams": {
+    "JAX": {
+     "coach": "Liam Coen",
+     "coach_is_new": false,
+     "playcaller": "Liam Coen",
+     "oc": "Grant Udinski",
+     "dc": "Anthony Campanile",
+     "rest_days": 7,
+     "prior_form": {
+      "success_rate_prior": 0.4803,
+      "offense_prior": -0.3202,
+      "prior_games": 11,
+      "raoe_prior": -0.1368
+     }
+    },
+    "CHI": {
+     "coach": "Ben Johnson",
+     "coach_is_new": false,
+     "playcaller": "Ben Johnson",
+     "oc": "Press Taylor",
+     "dc": "Dennis Allen",
+     "rest_days": 10,
+     "prior_form": {
+      "success_rate_prior": 0.4652,
+      "offense_prior": 0.7028,
+      "prior_games": 11,
+      "raoe_prior": -0.1125
+     }
+    }
+   }
+  },
+  {
+   "game_id": "2026_13_CIN_CLE",
+   "away": "CIN",
+   "home": "CLE",
+   "kickoff": "2026-12-06T13:00:00-05:00",
+   "total_line": 42.5,
+   "spread_line": -7.0,
+   "div_game": true,
+   "roof": "outdoors",
+   "surface": "grass",
+   "teams": {
+    "CIN": {
+     "coach": "Zac Taylor",
+     "coach_is_new": false,
+     "playcaller": "Zac Taylor",
+     "oc": "Dan Pitcher",
+     "dc": "Al Golden",
+     "rest_days": 7,
+     "prior_form": {
+      "success_rate_prior": 0.4966,
+      "offense_prior": 10.4373,
+      "prior_games": 11,
+      "raoe_prior": -0.0352
+     }
+    },
+    "CLE": {
+     "coach": "Todd Monken",
+     "coach_is_new": true,
+     "playcaller": "Todd Monken",
+     "oc": "Travis Switzer",
+     "dc": "Mike Rutenberg",
+     "rest_days": 7,
+     "prior_form": {
+      "success_rate_prior": 0.4248,
+      "offense_prior": 0.9939,
+      "prior_games": 11,
+      "raoe_prior": 0.3533
+     }
+    }
+   }
+  },
+  {
+   "game_id": "2026_13_GB_NO",
+   "away": "GB",
+   "home": "NO",
+   "kickoff": "2026-12-06T13:00:00-05:00",
+   "total_line": 43.5,
+   "spread_line": -5.5,
+   "div_game": false,
+   "roof": "dome",
+   "surface": "sportturf",
+   "teams": {
+    "GB": {
+     "coach": "Matt LaFleur",
+     "coach_is_new": false,
+     "playcaller": "Matt LaFleur",
+     "oc": "Adam Stenavich",
+     "dc": "Jonathan Gannon",
+     "rest_days": 11,
+     "prior_form": {
+      "success_rate_prior": 0.4111,
+      "offense_prior": 4.4713,
+      "prior_games": 11
+     }
+    },
+    "NO": {
+     "coach": "Kellen Moore",
+     "coach_is_new": false,
+     "playcaller": "Kellen Moore",
+     "oc": "Doug Nussmeier",
+     "dc": "Brandon Staley",
+     "rest_days": 7,
+     "prior_form": {
+      "success_rate_prior": 0.4109,
+      "offense_prior": 1.6194,
+      "prior_games": 11,
+      "raoe_prior": 0.0129
+     }
+    }
+   }
+  },
+  {
+   "game_id": "2026_13_SF_NYG",
+   "away": "SF",
+   "home": "NYG",
+   "kickoff": "2026-12-06T13:00:00-05:00",
+   "total_line": 46.5,
+   "spread_line": -6.5,
+   "div_game": false,
+   "roof": "outdoors",
+   "surface": "fieldturf",
+   "teams": {
+    "SF": {
+     "coach": "Kyle Shanahan",
+     "coach_is_new": false,
+     "playcaller": "Kyle Shanahan",
+     "oc": "Klay Kubiak",
+     "dc": "Raheem Morris",
+     "rest_days": 7,
+     "prior_form": {
+      "success_rate_prior": 0.5254,
+      "offense_prior": 3.9624,
+      "prior_games": 11,
+      "raoe_prior": 0.0732
+     }
+    },
+    "NYG": {
+     "coach": "John Harbaugh",
+     "coach_is_new": true,
+     "playcaller": "Matt Nagy",
+     "oc": "Matt Nagy",
+     "dc": "Dennard Wilson",
+     "rest_days": 7,
+     "prior_form": {
+      "success_rate_prior": 0.419,
+      "offense_prior": -2.9796,
+      "prior_games": 11,
+      "raoe_prior": 0.1217
+     }
+    }
+   }
+  },
+  {
+   "game_id": "2026_13_LAC_TB",
+   "away": "LAC",
+   "home": "TB",
+   "kickoff": "2026-12-06T13:00:00-05:00",
+   "total_line": 40.5,
+   "spread_line": 6.0,
+   "div_game": false,
+   "roof": "outdoors",
+   "surface": "grass",
+   "teams": {
+    "LAC": {
+     "coach": "Jim Harbaugh",
+     "coach_is_new": false,
+     "playcaller": "Mike McDaniel",
+     "oc": "Mike McDaniel",
+     "dc": "Chris O'Leary",
+     "rest_days": 7,
+     "prior_form": {
+      "success_rate_prior": 0.3895,
+      "offense_prior": -9.274,
+      "prior_games": 11,
+      "raoe_prior": 0.1499
+     }
+    },
+    "TB": {
+     "coach": "Todd Bowles",
+     "coach_is_new": false,
+     "playcaller": "Zac Robinson",
+     "oc": "Zac Robinson",
+     "dc": "Todd Bowles",
+     "rest_days": 6,
+     "prior_form": {
+      "success_rate_prior": 0.4269,
+      "offense_prior": -8.4375,
+      "prior_games": 11,
+      "raoe_prior": 1.0238
+     }
+    }
+   }
+  },
+  {
+   "game_id": "2026_13_WAS_TEN",
+   "away": "WAS",
+   "home": "TEN",
+   "kickoff": "2026-12-06T13:00:00-05:00",
+   "total_line": 43.5,
+   "spread_line": -3.5,
+   "div_game": false,
+   "roof": "outdoors",
+   "surface": "grass",
+   "teams": {
+    "WAS": {
+     "coach": "Dan Quinn",
+     "coach_is_new": false,
+     "playcaller": "David Blough",
+     "oc": "David Blough",
+     "dc": "Daronte Jones",
+     "rest_days": 7,
+     "prior_form": {
+      "success_rate_prior": 0.4261,
+      "offense_prior": 0.8853,
+      "prior_games": 11
+     }
+    },
+    "TEN": {
+     "coach": "Robert Saleh",
+     "coach_is_new": true,
+     "playcaller": "Brian Daboll",
+     "oc": "Brian Daboll",
+     "dc": "Gus Bradley",
+     "rest_days": 7,
+     "prior_form": {
+      "success_rate_prior": 0.4496,
+      "offense_prior": -3.9654,
+      "prior_games": 11,
+      "raoe_prior": 0.5363
+     }
+    }
+   }
+  },
+  {
+   "game_id": "2026_13_PHI_ARI",
+   "away": "PHI",
+   "home": "ARI",
+   "kickoff": "2026-12-06T16:05:00-05:00",
+   "total_line": 38.5,
+   "spread_line": -4.5,
+   "div_game": false,
+   "roof": null,
+   "surface": "grass",
+   "teams": {
+    "PHI": {
+     "coach": "Nick Sirianni",
+     "coach_is_new": false,
+     "playcaller": "Sean Mannion",
+     "oc": "Sean Mannion",
+     "dc": "Vic Fangio",
+     "rest_days": 10,
+     "prior_form": {
+      "success_rate_prior": 0.3644,
+      "offense_prior": -2.1157,
+      "prior_games": 11,
+      "raoe_prior": 0.6708
+     }
+    },
+    "ARI": {
+     "coach": "Mike LaFleur",
+     "coach_is_new": true,
+     "playcaller": "Mike LaFleur",
+     "oc": "Nathaniel Hackett",
+     "dc": "Nick Rallis",
+     "rest_days": 7,
+     "prior_form": {
+      "success_rate_prior": 0.4254,
+      "offense_prior": -1.2301,
+      "prior_games": 12,
+      "raoe_prior": -0.2219
+     }
+    }
+   }
+  },
+  {
+   "game_id": "2026_13_MIA_DEN",
+   "away": "MIA",
+   "home": "DEN",
+   "kickoff": "2026-12-06T16:05:00-05:00",
+   "total_line": 36.5,
+   "spread_line": 16.5,
+   "div_game": false,
+   "roof": "outdoors",
+   "surface": "grass",
+   "teams": {
+    "MIA": {
+     "coach": "Jeff Hafley",
+     "coach_is_new": true,
+     "playcaller": "Bobby Slowik",
+     "oc": "Bobby Slowik",
+     "dc": "Sean Duggan",
+     "rest_days": 7,
+     "prior_form": {
+      "success_rate_prior": 0.3673,
+      "offense_prior": -8.9623,
+      "prior_games": 11,
+      "raoe_prior": -0.3368
+     }
+    },
+    "DEN": {
+     "coach": "Sean Payton",
+     "coach_is_new": false,
+     "playcaller": "Davis Webb",
+     "oc": "Davis Webb",
+     "dc": "Vance Joseph",
+     "rest_days": 9,
+     "prior_form": {
+      "success_rate_prior": 0.3915,
+      "offense_prior": 0.0136,
+      "prior_games": 11,
+      "raoe_prior": -0.8347
+     }
+    }
+   }
+  },
+  {
+   "game_id": "2026_13_CAR_MIN",
+   "away": "CAR",
+   "home": "MIN",
+   "kickoff": "2026-12-06T16:25:00-05:00",
+   "total_line": 44.5,
+   "spread_line": 7.0,
+   "div_game": false,
+   "roof": "dome",
+   "surface": "sportturf",
+   "teams": {
+    "CAR": {
+     "coach": "Dave Canales",
+     "coach_is_new": false,
+     "playcaller": "Brad Idzik",
+     "oc": "Brad Idzik",
+     "dc": "Ejiro Evero",
+     "rest_days": 6,
+     "prior_form": {
+      "success_rate_prior": 0.434,
+      "offense_prior": 1.9845,
+      "prior_games": 11,
+      "raoe_prior": 1.1882
+     }
+    },
+    "MIN": {
+     "coach": "Kevin O'Connell",
+     "coach_is_new": false,
+     "playcaller": "Kevin O'Connell",
+     "oc": "Wes Phillips",
+     "dc": "Brian Flores",
+     "rest_days": 7,
+     "prior_form": {
+      "success_rate_prior": 0.4087,
+      "offense_prior": 1.4927,
+      "prior_games": 11,
+      "raoe_prior": -0.4034
+     }
+    }
+   }
+  },
+  {
+   "game_id": "2026_13_BUF_NE",
+   "away": "BUF",
+   "home": "NE",
+   "kickoff": "2026-12-06T16:25:00-05:00",
+   "total_line": 44.5,
+   "spread_line": -8.5,
+   "div_game": true,
+   "roof": "outdoors",
+   "surface": "fieldturf",
+   "teams": {
+    "BUF": {
+     "coach": "Joe Brady",
+     "coach_is_new": true,
+     "playcaller": "Joe Brady",
+     "oc": "Pete Carmichael Jr.",
+     "dc": "Jim Leonhard",
+     "rest_days": 10,
+     "prior_form": {
+      "success_rate_prior": 0.4814,
+      "offense_prior": -1.5082,
+      "prior_games": 11,
+      "raoe_prior": 0.8851
+     }
+    },
+    "NE": {
+     "coach": "Mike Vrabel",
+     "coach_is_new": false,
+     "playcaller": "Josh McDaniels",
+     "oc": "Josh McDaniels",
+     "dc": "Zak Kuhr",
+     "rest_days": 7,
+     "prior_form": {
+      "success_rate_prior": 0.4623,
+      "offense_prior": 0.2581,
+      "prior_games": 11,
+      "raoe_prior": 0.1682
+     }
+    }
+   }
+  },
+  {
+   "game_id": "2026_13_HOU_PIT",
+   "away": "HOU",
+   "home": "PIT",
+   "kickoff": "2026-12-06T20:20:00-05:00",
+   "total_line": 37.5,
+   "spread_line": -2.5,
+   "div_game": false,
+   "roof": "outdoors",
+   "surface": "grass",
+   "teams": {
+    "HOU": {
+     "coach": "DeMeco Ryans",
+     "coach_is_new": false,
+     "playcaller": "Nick Caley",
+     "oc": "Nick Caley",
+     "dc": "Matt Burke",
+     "rest_days": 7,
+     "prior_form": {
+      "success_rate_prior": 0.4281,
+      "offense_prior": 1.6531,
+      "prior_games": 11,
+      "raoe_prior": -0.3605
+     }
+    },
+    "PIT": {
+     "coach": "Mike McCarthy",
+     "coach_is_new": true,
+     "playcaller": "Mike McCarthy",
+     "oc": "Brian Angelichio",
+     "dc": "Patrick Graham",
+     "rest_days": 9,
+     "prior_form": {
+      "success_rate_prior": 0.4069,
+      "offense_prior": -0.1201,
+      "prior_games": 11,
+      "raoe_prior": 1.9302
+     }
+    }
+   }
+  },
+  {
+   "game_id": "2026_13_DAL_SEA",
+   "away": "DAL",
+   "home": "SEA",
+   "kickoff": "2026-12-07T20:15:00-05:00",
+   "total_line": 51.5,
+   "spread_line": 6.5,
+   "div_game": false,
+   "roof": "outdoors",
+   "surface": "fieldturf",
+   "teams": {
+    "DAL": {
+     "coach": "Brian Schottenheimer",
+     "coach_is_new": false,
+     "playcaller": "Brian Schottenheimer",
+     "oc": "Klayton Adams",
+     "dc": "Christian Parker",
+     "rest_days": 11,
+     "prior_form": {
+      "success_rate_prior": 0.4965,
+      "offense_prior": 2.4183,
+      "prior_games": 12,
+      "raoe_prior": 0.0815
+     }
+    },
+    "SEA": {
+     "coach": "Mike Macdonald",
+     "coach_is_new": false,
+     "playcaller": "Brian Fleury",
+     "oc": "Brian Fleury",
+     "dc": "Aden Durde",
+     "rest_days": 8,
+     "prior_form": {
+      "success_rate_prior": 0.4336,
+      "offense_prior": -5.007,
+      "prior_games": 11,
+      "raoe_prior": 0.2555
+     }
+    }
+   }
+  }
+ ]
+}
