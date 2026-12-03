@@ -226,6 +226,61 @@ The step 6 PR covers everything that calls or builds `edge/app`:
 - One GitHub Actions workflow on PRs to `main` runs `make check`: go 1.25 and node, for the UI smoke test.
 - Releases are built locally, never by CI.
 
+## Make is the whole interface (operator requirement, 2026-12-03)
+
+Every action in this design, one-time cutover steps included, is a `make` target. The operator must be able to run
+all of it **without a Claude or agent session**. Claude sessions only *implement* the targets; nothing in the
+running process depends on one.
+
+**Rules:**
+- **Self-documenting.** `make` with no target (or `make help`) lists every target with a one-line `##` description
+  and its required variables.
+- **Plain shell steps.** Each target is a sequence of plain shell steps.
+- **Safety checks.** A destructive or outward-facing target (release, push, board swap, delete `edge/app`) prints
+  what it will do and asks `y/N`. `YES=1` skips the prompt.
+- **Re-runnable.** Running a target twice is safe: it detects work already done and says so.
+- **`RUNBOOK.md`** in the edgectl repo lists, in order, the exact `make` commands for:
+  - the cutover;
+  - a feature release;
+  - a model-refit release;
+  - a rollback;
+  - "the board is down".
+
+  It contains no prose step that isn't a make command.
+
+**edgectl repo targets:**
+
+| Target | Does |
+|---|---|
+| `help` | List targets (default) |
+| `doctor` | Check `edge` on PATH, active version, `EDGE_HOME` resolves, board agent loaded, `/api/version` answers, go/node present |
+| `build` / `check` / `test` / `vet` / `fmt` / `fmt-check` / `lint` / `smoke` | Dev build into the repo (version `dev`) and the pre-commit bundle |
+| `feature NAME=…` | `git switch -c feat/NAME` from an up-to-date `main` |
+| `pr` | Push the branch and `gh pr create` with the CHANGELOG `Unreleased` section as the body |
+| `merge` | `gh pr merge --squash` once checks pass, then `git switch main && git pull` |
+| `release-patch` / `release-minor` / `release-major` | Compute the next version from the latest tag, move the CHANGELOG `Unreleased` section under it, then run `release` |
+| `release VERSION=x.y.z` | The release steps in "Release and install" |
+| `use VERSION=x.y.z` | Activate an installed version and restart the board |
+| `rollback` | `use` the previously active version (recorded in `~/.local/share/edge/previous`) |
+| `versions` | List installed versions; mark the active one |
+| `install-config EDGE_HOME=…` | Write `~/.config/edge/config.yaml` |
+| `board-install` / `board-load` / `board-unload` / `board-restart` / `board-status` | launchd agent for the released `edge` |
+| `board-cutover` | Back up the old plist as `.pre-v1`, install the new one, swap, verify `/api/version` |
+| `board-rollback` | Restore `.pre-v1` and confirm `:8085` answers |
+| `compare OLD=… ARGS="…"` | Run the same command through the old binary and `edge`; diff the output (cutover step 5) |
+| `ship-model-check` | Verify `internal/scenario/artifacts/PROVENANCE` matches the files (the same check as the test) |
+
+**fantasy_sports targets** (added to `edge/Makefile`):
+
+| Target | Does |
+|---|---|
+| `edgectl-split EDGECTL=~/adori/edgectl` | One-time: `git subtree split --prefix=edge/app` from `origin/main` and push to the edgectl repo's `main` (refuses if it isn't empty) |
+| `ship-model EDGECTL=…` | As in "Model refit flow" |
+| `edgectl-retire` | One-time: refuses unless `edge version` reports ≥ 1.0.0 and the board answers it; then removes `edge/app/` on a branch and opens the PR |
+
+The GitHub remote is created once with a target too: `make remote` in the edgectl repo runs
+`gh repo create wubrg/edgectl --private --source=. --push`.
+
 ## Who runs what *(my call)*
 
 | Steps | Run by | Approvals |
