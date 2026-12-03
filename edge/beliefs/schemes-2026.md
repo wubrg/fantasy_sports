@@ -12,7 +12,7 @@ row.
 
 | team | Offense (play-caller) | Defense (DC) |
 |---|---|---|
-| ARI | **Hackett / LaFleur** — Shanahan-Rams wide-zone; LaFleur ran the NFL's #1-scoring 2025 Rams O, explosive vertical. **QB unsettled:** Brissett → Minshew → Beck → J. Johnson (W11–12); Sleeper QB1 now Kedon Slovis (no 2026 snaps), Beck Doubtful | **Teryl Austin** (interim, from W13; **Rallis fired 11/23**) — Rallis's multiple 4-man-pressure base; expect simplification, not a rebuild. Bottom-3 pass D |
+| ARI | **Hackett / LaFleur** — Shanahan-Rams wide-zone; LaFleur ran the NFL's #1-scoring 2025 Rams O, explosive vertical. **QB unsettled:** Brissett → Minshew → Beck → J. Johnson (W11–12); Sleeper QB1 now Kedon Slovis (no 2026 snaps), Beck Doubtful | **Teryl Austin** (interim from W12; **Rallis fired 11/23**, the day after the W11 KC loss) — Rallis's multiple 4-man-pressure base; expect simplification, not a rebuild. Bottom-3 pass D |
 | ATL | **Rees / Stefanski** — under-center wide-zone, PA + bootleg, multi-TE, **low pass rate** | **Ulbrich** — multiple fronts/coverages, pass-rush-oriented; edges Walker/Pearce out early → rush thin |
 | BAL | **Doyle** (youngest PC, ex-CHI/B.Johnson) — physical, explosive, heavy 11/12/13 personnel; **Jacoby Brissett since W10 (Lamar IR)** — pocket passer, the designed-QB-run layer is gone | **Weaver** front-7 / **Minter** HC — nickel + 3-4, Michigan/LAC two-high match, disguise |
 | BUF | **Joe Brady** (new '26, promoted from OC) — 2023–25 identity was run-heavy/situational (2025's #1 rushing O, James Cook); **early 2026 usage flipped** — top-8 neutral PROE/pace, league-high 38.5 ppg | **Jim Leonhard** (new '26, ex-Denver DB coach) — moving BUF off its long-standing 4-3 to a **3-4**, first year installing it |
@@ -31,7 +31,7 @@ row.
 | LAC | **Mike McDaniel** — Shanahan high-speed motion, easy throws for Herbert (**calls from the box since W9**; Herbert Q concussion, Uiagalelei started W12) | **O'Leary** (Minter protégé) — Minter DNA: disguised post-snap rotations + simulated pressures, two-high |
 | LA (Rams) | **McVay** — 11-personnel wide-zone motion PA (Stafford, Nacua, Davante Adams, Kyren Williams) | **Shula** — Fangio-adjacent 3-4 → 4-2-5 nickel, two-high rotating; **Garrett on IR**, run D 26th (5.6 YPC) |
 | MIA | **Slowik / Hafley** — Shanahan wide-zone PA (full rebuild; **Kyle McCord since W10, Willis IR** — pocket, low-explosive; no QB-run element) | **Duggan** (Hafley calls) — Hafley zone-heavy 4-3, two-high (Fangio-influenced) |
-| MIN | **O'Connell** — McVay wide-zone PA, 2026 **run-leaning/ball-control** (**Kirk Cousins since W10**; Murray W7–8, Wentz W9; Jefferson/Addison) — pocket timing, PA under center | **Brian Flores** — aggressive **blitz-heavy amoeba**, Cover-0 pressure, disguise; top-4 EPA |
+| MIN | **O'Connell** — McVay wide-zone PA, 2026 **run-leaning/ball-control** (**Kirk Cousins since W10**; Wentz W1–2 and W9, Murray W3–8; Jefferson/Addison) — pocket timing, PA under center | **Brian Flores** — aggressive **blitz-heavy amoeba**, Cover-0 pressure, disguise; top-4 EPA |
 | NE | **Josh McDaniels** — Erhardt-Perkins multiple, versatile (**Tommy DeVito since W10, Maye Out**; AFC champs 14-3) — condensed, quick-game | **Zak Kuhr** (Vrabel/Belichick-tree) — multiple, situational |
 | NO | **Kellen Moore** — motion/balance, under-center runs + multi-TE (**Spencer Rattler W13, Shough Out (shoulder)**; Etienne, Olave) | **Brandon Staley** — 3-4, Will-6 split-field, gap-and-a-half; strong (top-6 2025) |
 | NYG | **Nagy** (Callahan pass-game coord) — Reid/Chiefs West-Coast, break-structure (**J.J. McCarthy since W7, Dart IR**) | **Dennard Wilson** (Ravens/Macdonald-tree) — two-high multiple, disguise; **secondary decimated** |
@@ -52,7 +52,7 @@ playcaller).
 
 | team | change | since |
 |---|---|---|
-| ARI | DC Rallis fired → **Teryl Austin** interim | W13 (11/23) |
+| ARI | DC Rallis fired → **Teryl Austin** interim | W12 (fired 11/23, after W11) |
 | CAR | DC Evero fired → **Todd Wash** interim | W9 (10/30) |
 | DAL | Defensive calls → **Mike Pettine** (Parker keeps title) | mid-Nov |
 | DEN | Offensive calls → **Sean Payton** (from Webb) | W5 |
