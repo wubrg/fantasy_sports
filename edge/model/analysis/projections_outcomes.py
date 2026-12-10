@@ -61,6 +61,21 @@ def _load_projections(path, season, week):
     return pairs
 
 
+_SUFFIXES = {"jr", "sr", "ii", "iii", "iv", "v"}
+
+
+def _norm_name(name):
+    """Compare names the way a reader would: case, periods and suffixes don't count.
+
+    The projection log carries the book's spelling ("Michael Pittman Jr.",
+    "D.J. Moore", "A.J. Barner"); nflverse writes "Michael Pittman", "DJ Moore",
+    "AJ Barner". A raw substring test voided every one of those (Week 13: 30
+    rows). Padded with spaces so a substring test still matches whole words.
+    """
+    tokens = re.sub(r"[.'’]", "", name.lower()).replace("-", " ").split()
+    return " " + " ".join(t for t in tokens if t not in _SUFFIXES) + " "
+
+
 def _realized_value(player, outcome_name, season, week):
     """The player's realized stat for this outcome/week, or (None, reason)."""
     outcome = F.OUTCOMES.get(outcome_name)
@@ -79,7 +94,7 @@ def _realized_value(player, outcome_name, season, week):
         if r.get("position") not in outcome.positions:
             continue
         name = r.get("player_display_name") or r.get("player_name") or ""
-        if player.lower() in name.lower():
+        if _norm_name(player) in _norm_name(name):
             matches[r.get("player_id", "")] = name
         if int(F.num(r.get("week", 0))) == week:
             rows_for_week.append(r)
