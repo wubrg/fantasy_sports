@@ -303,12 +303,19 @@ def writeback(vault: Path, week: int, box: BoxScore) -> int:
         teams = [meta.get("away"), meta.get("home")]
         edits = []
         for d, first, last in parse_block(lines, end, "wagers"):
-            if "result" in d:
+            # A row written as `result: null` (the Week 13 reports pre-declare
+            # both keys) is ungraded, not graded -- fill it in place.
+            if d.get("result") not in (None, ""):
                 continue
             g = grade_row(d, week, teams, box)
             edits.append((first, last, fmt_num(g.get("actual")), g["grade"]))
         for first, last, a, res in reversed(edits):
-            if first == last and lines[first].rstrip().endswith("}"):
+            block = "\n".join(lines[first:last + 1])
+            if re.search(r"\bresult:\s*(null|~)?\s*(?=[,}\n]|$)", block):
+                for i in range(first, last + 1):
+                    lines[i] = re.sub(r"\bactual:\s*(null|~)?\s*(?=[,}]|$)", f"actual: {a}", lines[i])
+                    lines[i] = re.sub(r"\bresult:\s*(null|~)?\s*(?=[,}]|$)", f"result: {res}", lines[i])
+            elif first == last and lines[first].rstrip().endswith("}"):
                 s = lines[first].rstrip()
                 lines[first] = s[:-1].rstrip() + f", actual: {a}, result: {res}}}"
             else:
