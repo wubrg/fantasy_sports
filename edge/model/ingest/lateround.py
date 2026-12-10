@@ -47,6 +47,13 @@ import urllib.request
 from pathlib import Path
 
 URL_TEMPLATE = "https://mailchi.mp/lateround/week-{week}-matchup-notes-{season}"
+# The slug isn't stable: Week 14 2026 was published without the season suffix.
+# Each template is tried in order; the first one that isn't Mailchimp's
+# inactive-page stub wins.
+URL_TEMPLATES = (URL_TEMPLATE, "https://mailchi.mp/lateround/week-{week}-matchup-notes")
+# Mailchimp answers a dead slug with HTTP 200 and this page, so it has to be
+# caught by content -- otherwise the stub gets cached as the week's newsletter.
+_INACTIVE = "no longer active"
 
 # This project is anchored to the 2026 season everywhere else (belief-pack,
 # board scaffolding) -- same default here, overridable with --season.
@@ -100,24 +107,38 @@ def fetch(week: int, season: int = DEFAULT_SEASON, *, retries: int = 3) -> tuple
     """Download and clean one week's newsletter, atomically. Returns
     (html_path, text_path).
     """
-    url = URL_TEMPLATE.format(week=week, season=season)
     html_path, text_path = cache_paths(week, season)
     html_path.parent.mkdir(parents=True, exist_ok=True)
     tmp_html = html_path.with_suffix(html_path.suffix + ".tmp")
 
+    tried = []
+    for template in URL_TEMPLATES:
+        url = template.format(week=week, season=season)
+        raw = _get(url, retries)
+        if _INACTIVE in clean(raw):
+            tried.append(url)
+            continue
+        tmp_html.write_text(raw, encoding="utf-8")
+        tmp_html.replace(html_path)
+        text_path.write_text(clean(raw) + "\n", encoding="utf-8")
+        return html_path, text_path
+    raise SystemExit(
+        "no published newsletter at any known URL (Mailchimp inactive-page stub): "
+        + ", ".join(tried)
+        + " -- if you have the link, its slug differs; nothing was cached"
+    )
+
+
+def _get(url: str, retries: int) -> str:
+    """GET one URL with retries; raises SystemExit after the last failure."""
     last: Exception | None = None
     for attempt in range(1, retries + 1):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "edge-model/1.0"})
             with urllib.request.urlopen(req, timeout=60) as resp:
-                raw = resp.read().decode("utf-8", errors="replace")
-            tmp_html.write_text(raw, encoding="utf-8")
-            tmp_html.replace(html_path)
-            text_path.write_text(clean(raw) + "\n", encoding="utf-8")
-            return html_path, text_path
+                return resp.read().decode("utf-8", errors="replace")
         except (urllib.error.URLError, TimeoutError, OSError) as e:
             last = e
-            tmp_html.unlink(missing_ok=True)
             if attempt < retries:
                 time.sleep(2 * attempt)
     raise SystemExit(f"failed to fetch {url} after {retries} attempts: {last}")
@@ -146,7 +167,7 @@ def main(argv: list[str]) -> int:
     html_path, text_path = cache_paths(args.week, args.season)
     if args.force or not text_path.exists():
         print(
-            f"fetching {URL_TEMPLATE.format(week=args.week, season=args.season)} ...",
+            f"fetching week {args.week} {args.season} ...",
             file=sys.stderr,
         )
         fetch(args.week, args.season)
