@@ -28,7 +28,7 @@ row.
 | IND | **Shane Steichen** (calls it himself) — RPO-heavy, college-influenced rhythm passing (Chip Kelly/Norv Turner/Lincoln Riley lineage), **Anthony Richardson from W12** (Daniel Jones has no team) — RPO/QB-run layer returns, accuracy limits the timing game | **Lou Anarumo** — "multiple," versatile by position group, but **historically bad start to 2026** (1,029 yds allowed through two games, one of the largest two-game totals on record) |
 | JAX | **Coen / Udinski** — McVay/Shanahan wide-zone, clearly-defined reads (Lawrence; 4th scoring 2025) | **Campanile** — aggressive kitchen-sink 3rd-down pressure, dime (4-1-6) looks, turnover-hunting |
 | LV | **Klint Kubiak** — Shanahan wide-zone PA (**Fernando Mendoza since W10**; Cousins now in MIN) | **Rob Leonard** (new, Ravens bg) — 3-4 mixed fronts |
-| LAC | **Mike McDaniel** — Shanahan high-speed motion, easy throws for Herbert (**calls from the box since W9**; Herbert Q concussion, Uiagalelei started W12) | **O'Leary** (Minter protégé) — Minter DNA: disguised post-snap rotations + simulated pressures, two-high |
+| LAC | **Mike McDaniel → Shane Day (W14)** — through W13: Shanahan high-speed motion, easy throws for Herbert (**calls from the box since W9**; Herbert Q concussion, Uiagalelei started W12) | **O'Leary** (Minter protégé) — Minter DNA: disguised post-snap rotations + simulated pressures, two-high |
 | LA (Rams) | **McVay** — 11-personnel wide-zone motion PA (Stafford, Nacua, Davante Adams, Kyren Williams) | **Shula** — Fangio-adjacent 3-4 → 4-2-5 nickel, two-high rotating; **Garrett on IR**, run D 26th (5.6 YPC) |
 | MIA | **Slowik / Hafley** — Shanahan wide-zone PA (full rebuild; **Kyle McCord since W10, Willis IR** — pocket, low-explosive; no QB-run element) | **Duggan** (Hafley calls) — Hafley zone-heavy 4-3, two-high (Fangio-influenced) |
 | MIN | **O'Connell** — McVay wide-zone PA, 2026 **run-leaning/ball-control** (**Kirk Cousins since W10**; Wentz W1–2 and W9, Murray W3–8; Jefferson/Addison) — pocket timing, PA under center | **Brian Flores** — aggressive **blitz-heavy amoeba**, Cover-0 pressure, disguise; top-4 EPA |
@@ -60,6 +60,7 @@ playcaller).
 | DEN | Offensive calls → **Sean Payton** (from Webb) | W5 |
 | NYJ | Defensive calls → **Brian Duker** (from Glenn) | W10 |
 | LAC | McDaniel calls from the box (no change of caller) | W9 |
+| LAC | OC McDaniel out → **Shane Day** calls plays (Late Round W14 matchup notes, 12/10; not yet confirmed by a second source) | W14 |
 | QBs | ARI unsettled · BAL Brissett · CLE S. Sanders · IND Richardson · LV Mendoza · MIA McCord · MIN Cousins · NE DeVito · NO Rattler (short-term) · NYG McCarthy · PHI Milton · PIT Rudolph · SEA Darnold (back) | see rows |
 
 Sources: [NFL.com — Cardinals fire DC Nick Rallis](https://nfl.com/news/cardinals-fire-dc-nick-rallis) ·
