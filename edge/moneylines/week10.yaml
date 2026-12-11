@@ -19,9 +19,9 @@ games:
     kickoff: 2026-11-15T13:00
     books:
       bet365:
-        ml: ""
-        spread: ""
-        total: ""
+        ml: -450/+350
+        spread: -7.5 -113/-107
+        total: 50.5 -118/-102
       betmgm:
         ml: ""
         spread: ""
@@ -35,9 +35,9 @@ games:
         spread: ""
         total: ""
       draftkings:
-        ml: ""
-        spread: ""
-        total: ""
+        ml: -395/+310
+        spread: -8.5 -110/-110
+        total: 50.5 -115/-105
       fanatics:
         ml: ""
         spread: ""
@@ -52,9 +52,9 @@ games:
     kickoff: 2026-11-15T13:00
     books:
       bet365:
-        ml: ""
-        spread: ""
-        total: ""
+        ml: +120/-140
+        spread: 2.5 -110/-110
+        total: 48.5 -111/-109
       betmgm:
         ml: ""
         spread: ""
@@ -68,9 +68,9 @@ games:
         spread: ""
         total: ""
       draftkings:
-        ml: ""
-        spread: ""
-        total: ""
+        ml: +114/-135
+        spread: 2.5 -112/-108
+        total: 48.5 -115/-105
       fanatics:
         ml: ""
         spread: ""
@@ -85,9 +85,9 @@ games:
     kickoff: 2026-11-15T13:00
     books:
       bet365:
-        ml: ""
-        spread: ""
-        total: ""
+        ml: -235/+190
+        spread: -4.5 -115/-105
+        total: 40.5 -110/-110
       betmgm:
         ml: ""
         spread: ""
@@ -101,9 +101,9 @@ games:
         spread: ""
         total: ""
       draftkings:
-        ml: ""
-        spread: ""
-        total: ""
+        ml: -230/+190
+        spread: -4.5 -115/-105
+        total: 40.5 -115/-105
       fanatics:
         ml: ""
         spread: ""
@@ -118,9 +118,9 @@ games:
     kickoff: 2026-11-15T13:00
     books:
       bet365:
-        ml: ""
-        spread: ""
-        total: ""
+        ml: -575/+425
+        spread: -10.5 -108/-112
+        total: 46.5 -109/-111
       betmgm:
         ml: ""
         spread: ""
@@ -134,9 +134,9 @@ games:
         spread: ""
         total: ""
       draftkings:
-        ml: ""
-        spread: ""
-        total: ""
+        ml: -535/+400
+        spread: -10.5 -108/-112
+        total: 46.5 -110/-110
       fanatics:
         ml: ""
         spread: ""
@@ -151,9 +151,9 @@ games:
     kickoff: 2026-11-15T13:00
     books:
       bet365:
-        ml: ""
-        spread: ""
-        total: ""
+        ml: -182/+152
+        spread: -3.5 -103/-117
+        total: 45.5 -105/-115
       betmgm:
         ml: ""
         spread: ""
@@ -167,9 +167,9 @@ games:
         spread: ""
         total: ""
       draftkings:
-        ml: ""
-        spread: ""
-        total: ""
+        ml: -185/+154
+        spread: -3.5 -102/-118
+        total: 45.5 -108/-112
       fanatics:
         ml: ""
         spread: ""
@@ -184,9 +184,9 @@ games:
     kickoff: 2026-11-15T16:05
     books:
       bet365:
-        ml: ""
-        spread: ""
-        total: ""
+        ml: -460/+355
+        spread: -9.5 -111/-109
+        total: 39.5 -107/-113
       betmgm:
         ml: ""
         spread: ""
@@ -200,9 +200,9 @@ games:
         spread: ""
         total: ""
       draftkings:
-        ml: ""
-        spread: ""
-        total: ""
+        ml: -440/+340
+        spread: -9.5 -112/-108
+        total: 39.5 -108/-112
       fanatics:
         ml: ""
         spread: ""
@@ -217,9 +217,9 @@ games:
     kickoff: 2026-11-16T20:15
     books:
       bet365:
-        ml: ""
-        spread: ""
-        total: ""
+        ml: +185/-230
+        spread: 4.5 -111/-109
+        total: 38.5 -111/-109
       betmgm:
         ml: ""
         spread: ""
@@ -233,9 +233,9 @@ games:
         spread: ""
         total: ""
       draftkings:
-        ml: ""
-        spread: ""
-        total: ""
+        ml: +180/-218
+        spread: 4.5 -112/-108
+        total: 38.5 -110/-110
       fanatics:
         ml: ""
         spread: ""
@@ -250,9 +250,9 @@ games:
     kickoff: 2026-11-15T13:00
     books:
       bet365:
-        ml: ""
-        spread: ""
-        total: ""
+        ml: +165/-200
+        spread: 3.5 -108/-112
+        total: 37.5 -112/-108
       betmgm:
         ml: ""
         spread: ""
@@ -266,9 +266,9 @@ games:
         spread: ""
         total: ""
       draftkings:
-        ml: ""
-        spread: ""
-        total: ""
+        ml: +164/-198
+        spread: 3.5 -102/-118
+        total: 38.5 -108/-112
       fanatics:
         ml: ""
         spread: ""
@@ -283,9 +283,9 @@ games:
     kickoff: 2026-11-15T13:00
     books:
       bet365:
-        ml: ""
-        spread: ""
-        total: ""
+        ml: +149/-178
+        spread: 3.5 -114/-106
+        total: 41.5 -115/-105
       betmgm:
         ml: ""
         spread: ""
@@ -299,9 +299,9 @@ games:
         spread: ""
         total: ""
       draftkings:
-        ml: ""
-        spread: ""
-        total: ""
+        ml: +140/-166
+        spread: 3.5 -115/-105
+        total: 42.5 -105/-115
       fanatics:
         ml: ""
         spread: ""
@@ -316,9 +316,9 @@ games:
     kickoff: 2026-11-15T09:30
     books:
       bet365:
-        ml: ""
-        spread: ""
-        total: ""
+        ml: +133/-158
+        spread: 2.5 +100/-120
+        total: 50.5 -110/-110
       betmgm:
         ml: ""
         spread: ""
@@ -332,9 +332,9 @@ games:
         spread: 1.5 -120/-102
         total: 49.5 -118/-104
       draftkings:
-        ml: ""
-        spread: ""
-        total: ""
+        ml: +130/-155
+        spread: 2.5 +100/-120
+        total: 51.5 +100/-120
       fanatics:
         ml: ""
         spread: ""
@@ -349,9 +349,9 @@ games:
     kickoff: 2026-11-15T20:20
     books:
       bet365:
-        ml: ""
-        spread: ""
-        total: ""
+        ml: +157/-187
+        spread: 3.5 -113/-107
+        total: 49.5 -109/-111
       betmgm:
         ml: ""
         spread: ""
@@ -365,9 +365,9 @@ games:
         spread: ""
         total: ""
       draftkings:
-        ml: ""
-        spread: ""
-        total: ""
+        ml: +150/-180
+        spread: 3.5 -110/-110
+        total: 49.5 -108/-112
       fanatics:
         ml: ""
         spread: ""
@@ -382,9 +382,9 @@ games:
     kickoff: 2026-11-15T16:05
     books:
       bet365:
-        ml: ""
-        spread: ""
-        total: ""
+        ml: -300/+240
+        spread: -6.5 -110/-110
+        total: 40.5 -112/-108
       betmgm:
         ml: ""
         spread: ""
@@ -398,9 +398,9 @@ games:
         spread: ""
         total: ""
       draftkings:
-        ml: ""
-        spread: ""
-        total: ""
+        ml: -298/+240
+        spread: -6.5 -108/-112
+        total: 40.5 -112/-108
       fanatics:
         ml: ""
         spread: ""
@@ -415,9 +415,9 @@ games:
     kickoff: 2026-11-15T16:25
     books:
       bet365:
-        ml: ""
-        spread: ""
-        total: ""
+        ml: -210/+175
+        spread: -4.5 -103/-117
+        total: 55.5 -115/-105
       betmgm:
         ml: ""
         spread: ""
@@ -431,9 +431,9 @@ games:
         spread: ""
         total: ""
       draftkings:
-        ml: ""
-        spread: ""
-        total: ""
+        ml: -205/+170
+        spread: -3.5 -115/-105
+        total: 55.5 -115/-105
       fanatics:
         ml: ""
         spread: ""
@@ -448,9 +448,9 @@ games:
     kickoff: 2026-11-12T20:15
     books:
       bet365:
-        ml: ""
-        spread: ""
-        total: ""
+        ml: +120/-140
+        spread: 2.5 -110/-110
+        total: 41.5 -103/-117
       betmgm:
         ml: ""
         spread: ""
@@ -464,9 +464,9 @@ games:
         spread: ""
         total: ""
       draftkings:
-        ml: ""
-        spread: ""
-        total: ""
+        ml: +120/-142
+        spread: 2.5 -110/-110
+        total: 41.5 -105/-115
       fanatics:
         ml: ""
         spread: ""
