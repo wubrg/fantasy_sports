@@ -431,7 +431,7 @@ games:
         spread: ""
         total: ""
       draftkings:
-        ml: +240/-294
+        ml: +234/-286
         spread: 6.5 -107/-112
         total: 38.5 -109/-110
       fanatics:
