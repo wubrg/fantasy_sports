@@ -1,103 +1,57 @@
-APP    := app
 MODEL  := model
 PY     := python3
-DEMO_LOG := /tmp/edgectl-demo.jsonl
+DEMO_LOG := /tmp/edge-demo.jsonl
 
-.PHONY: help build check test vet fmt fmt-check lint clean list \
+# `edge` is the released binary from wubrg/edgectl (~/bin/edge), not a build
+# of this checkout. Every target below runs with EDGE_HOME pointing HERE, so
+# it reads and writes this checkout's data whatever ~/.config/edge says.
+EDGE   ?= edge
+export EDGE_HOME := $(CURDIR)
+
+.PHONY: help list edge-version \
 	board board-check board-report \
 	data data-status data-clean \
 	roster roster-refresh lateround urps-scorecard \
 	fit fit-residuals fit-conditionals fit-belief fit-line-model power-table verify-model lag targets-gate1 findings \
-	demo demo-clean edgectl-split
+	contract-check demo demo-clean edgectl-split ship-model
 
-# This is the working entry point for the edge app. It covers both halves:
-# the Go module under app/ (which the ROOT Makefile also builds, alongside the
-# other two modules) and the Python model pipeline under model/, which the root
-# knows nothing about.
+# This is the working entry point for edge's data and model. The Go code
+# (edgectl) lives in its own repo, wubrg/edgectl, released as `edge`; its
+# line board, releases and rollback are driven from there (RUNBOOK.md).
 #
 # The split is deliberate. Python fits; Go serves. The boundary is a committed
-# JSON artifact read via go:embed, so edgectl has no runtime data dependency and
-# a model refresh is a data change reviewed in a diff.
+# JSON artifact (model/artifacts/, shipped with `make ship-model`) that the
+# edge build embeds, so `edge` has no runtime model dependency and a refit is
+# a data change reviewed in a diff -- then a MINOR release of edge.
 
 help: ## Show this help
-	@echo "edge — wagering math and the frameworks it enforces"
+	@echo "edge — wagering math and the frameworks it enforces (data + model; the binary is \`edge\`)"
 	@echo
 	@awk 'BEGIN {FS = ":.*?## "} /^[a-zA-Z0-9_.-]+:.*?## /{printf "  %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 	@echo
-	@echo "  vet fmt fmt-check lint clean   also forwarded to app/"
-	@echo
 	@echo "Typical first run:"
 	@echo "  make data     # ~500 MB of open NFL data, once"
-	@echo "  make check    # Go tests"
 	@echo "  make demo     # worked examples, no data needed"
-
-## --- Go (delegated to app/; the root Makefile builds this too) ---
-
-build: ## Build edgectl
-	$(MAKE) -C $(APP) build
-
-check: ## fmt-check + vet + test (the pre-commit bundle)
-	$(MAKE) -C $(APP) check
-
-test: ## Run go test ./...
-	$(MAKE) -C $(APP) test
-
-vet fmt fmt-check lint clean:
-	$(MAKE) -C $(APP) $@
 
 list: ## List available targets
 	@awk 'BEGIN {FS = ":.*?## "} /^[a-zA-Z0-9_.-]+:.*?## /{printf "  %-26s %s\n", $$1, $$2}' $(MAKEFILE_LIST) | sort
 
-## --- Line board ---
+edge-version: ## Which edge release these targets run (needs `edge` on PATH)
+	@command -v $(EDGE) >/dev/null || { echo "edge is not on PATH: make -C ~/waltr-home/github/edgectl release / use"; exit 1; }
+	@$(EDGE) version
 
-board: ## Scaffold the per-week line board from the schedule (never overwrites a price)
-	@$(MAKE) -C $(APP) build
-	@cd $(APP) && ./edgectl board scaffold
+## --- Line board (the served board is in k3s; see the edgectl RUNBOOK) ---
+
+board: edge-version ## Scaffold the per-week line board from the schedule (never overwrites a price)
+	@$(EDGE) board scaffold
 
 board-check: ## Parse every board cell and report the malformed ones
-	@cd $(APP) && ./edgectl board validate
+	@$(EDGE) board validate
 
 # WEEK and BOOK are the only knobs worth a Make variable; everything else
 # (stake, shots, target) is a per-run decision and belongs on the command line.
 board-report: ## Analyse one week: make board-report WEEK=1 [BOOK=consensus]
-	@$(MAKE) -C $(APP) build
-	@cd $(APP) && ./edgectl board report -week $(WEEK) -book $(or $(BOOK),consensus)
-
-## --- macOS-only: the board as a launchd agent + tailscale serve ---
-##
-## `tailscale serve` is tailnet-only. This board carries your wagering
-## positions and the prices you took; it must NEVER be `tailscale funnel`,
-## which would publish all of it to the public internet.
-##
-## One-time setup (plist placeholders, path-mount caveats) follows the same
-## shape as leagueweb and draftroom -- see league_home/README.md.
-
-EDGE_PLIST := com.edge.serve.plist
-EDGE_PLIST_DEST := $(HOME)/Library/LaunchAgents/$(EDGE_PLIST)
-
-board-install: ## (macOS) Copy the board plist template into ~/Library/LaunchAgents
-	cp $(APP)/com.edge.serve.plist.template $(EDGE_PLIST_DEST)
-	@echo "$(EDGE_PLIST_DEST) copied. Paths are pre-filled for this checkout; edit if yours differs, then: make board-load"
-
-board-load: ## (macOS) launchctl load the board launch agent
-	launchctl load $(EDGE_PLIST_DEST)
-
-board-unload: ## (macOS) launchctl unload the board launch agent
-	launchctl unload $(EDGE_PLIST_DEST)
-
-board-restart: board-unload board-load ## (macOS) unload then load the board launch agent
-
-board-status: ## (macOS) Show whether the board launch agent is loaded
-	launchctl list | grep com.edge.serve || echo "not loaded"
-
-board-serve-mount: ## (macOS) Mount the line board at /edge via tailscale serve
-	tailscale serve --bg --set-path=/edge localhost:8085
-
-board-serve-unmount: ## (macOS) Remove the /edge tailscale serve mount
-	tailscale serve --set-path=/edge off
-
-board-serve-status: ## (macOS) Show current tailscale serve mappings
-	tailscale serve status
+	@$(EDGE) board report -week $(WEEK) -book $(or $(BOOK),consensus)
 
 ## --- Data (open nflverse files; network, and it is large) ---
 
@@ -126,7 +80,7 @@ lateround: ## Late Round matchup-notes newsletter, cached for citation. make lat
 ##
 ## The fit targets REWRITE COMMITTED ARTIFACTS under
 ## app/internal/scenario/artifacts/. Run them deliberately, and read the diff:
-## a refit changes what edgectl prices. Use verify-model to check the numbers
+## a refit changes what edge prices (after ship-model and a release). Use verify-model to check the numbers
 ## without touching anything.
 
 verify-model: ## Re-run both fits read-only and print calibration (writes nothing)
@@ -151,7 +105,7 @@ fit-line-model: ## Refit the line-only reference -- P(scenario) from total+sprea
 	$(PY) $(MODEL)/analysis/fit_line_model.py
 
 power-table: ## Regenerate the belief-probe power table with the shipped calib (writes nothing; paste into the plan)
-	cd app && go run ./cmd/powersim
+	cd $(EDGECTL) && go run ./cmd/powersim
 
 # A backtest must score an ARTIFACT, not a reconstruction of one: a measurement
 # that rebuilds the grid in memory cannot see anything the serialisation does,
@@ -184,20 +138,20 @@ belief-outcomes: ## Did each scenario occur? make belief-outcomes SEASON=2025 WE
 		--out ../../$(BELIEF_DIR)/$(SEASON)/week$(shell printf %02d $(WEEK)).outcomes.json
 
 belief-ingest: ## Ingest a week's forecasts. make belief-ingest SEASON=2026 WEEK=1 FILE=...
-	@cd $(APP) && ./edgectl beliefs ingest -file ../$(FILE) \
-		-pack ../$(BELIEF_DIR)/$(SEASON)/week$(shell printf %02d $(WEEK)).input.json \
-		-log ../$(BELIEF_DIR)/log.jsonl
+	@$(EDGE) beliefs ingest -file $(abspath $(FILE)) \
+		-pack $(BELIEF_DIR)/$(SEASON)/week$(shell printf %02d $(WEEK)).input.json \
+		-log $(BELIEF_DIR)/log.jsonl
 
 belief-settle: ## Settle a week from its outcome pack. make belief-settle SEASON=2026 WEEK=1
-	@cd $(APP) && ./edgectl beliefs settle \
-		-outcomes ../$(BELIEF_DIR)/$(SEASON)/week$(shell printf %02d $(WEEK)).outcomes.json \
-		-log ../$(BELIEF_DIR)/log.jsonl
+	@$(EDGE) beliefs settle \
+		-outcomes $(BELIEF_DIR)/$(SEASON)/week$(shell printf %02d $(WEEK)).outcomes.json \
+		-log $(BELIEF_DIR)/log.jsonl
 
 urps-scorecard: ## Grade the URPS reports' wagers vs the box score; write the vault scorecard. make urps-scorecard WEEKS=7-10 [WRITEBACK=1]
 	@cd $(MODEL)/analysis && $(PY) urps_scorecard.py --weeks $(WEEKS) $(if $(WRITEBACK),--writeback)
 
 belief-score: ## Score every recorded belief
-	@cd $(APP) && ./edgectl beliefs score -log ../$(BELIEF_DIR)/log.jsonl
+	@$(EDGE) beliefs score -log $(BELIEF_DIR)/log.jsonl
 
 backtest-oracle: ## The ceiling: what a PERFECT belief would earn, to bound the rest
 	@cd $(MODEL)/analysis && $(PY) backtest.py --grid $(BACKTEST_DIR)/grid.json \
@@ -235,13 +189,13 @@ findings: verify-model lag compare-oos calibration constants recheck ## Reproduc
 
 ## --- Examples ---
 
-demo: build demo-clean ## Walk through every command with real numbers
-	@./$(APP)/edgectl card bonus
+demo: edge-version demo-clean ## Walk through every command with real numbers
+	@$(EDGE) card bonus
 	@echo
 	@echo "================================================================"
 	@echo " A player's game log, and what price it can support"
 	@echo "================================================================"
-	@./$(APP)/edgectl hitrate -label "Player A — receiving yards" \
+	@$(EDGE) hitrate -label "Player A — receiving yards" \
 		-line 52.5 -side over \
 		-values "61,58,55,72,39,58,44,66,71,49,63,57,80,41,54,68,45" \
 		-price -110
@@ -249,7 +203,7 @@ demo: build demo-clean ## Walk through every command with real numbers
 	@echo "================================================================"
 	@echo " The same wager as a belief, priced off the game line"
 	@echo "================================================================"
-	@./$(APP)/edgectl scenario -name shootout -total 49 -threshold 50 \
+	@$(EDGE) scenario -name shootout -total 49 -threshold 50 \
 		-belief 0.55 -baseline 55 -trend 0.07 -line 52.5 \
 		-price 100 -stake 3 -label "Player A over 52.5 rec yds" -log $(DEMO_LOG)
 	@echo
@@ -264,16 +218,16 @@ demo: build demo-clean ## Walk through every command with real numbers
 	@echo " result: the grid pools every player in the band, so a line set at"
 	@echo " one player's own median sits above the cohort's. See"
 	@echo " docs/reviews/2026-08-23-adversarial.md, finding C3."
-	@./$(APP)/edgectl scenario -name shootout -total 49 -threshold 50 -belief 0.55 \
+	@$(EDGE) scenario -name shootout -total 49 -threshold 50 -belief 0.55 \
 		-bankroll bonus -stake 10 \
 		-rungs "52.5:-110:0.550:0.435,75.5:145:0.342:0.226,100.5:450:0.192:0.090"
 	@echo
 	@echo "================================================================"
 	@echo " Settle it, then score your calibration"
 	@echo "================================================================"
-	@id=$$(./$(APP)/edgectl log list -file $(DEMO_LOG) | awk 'NR>2 && NF{print $$1; exit}'); \
-		./$(APP)/edgectl log settle -file $(DEMO_LOG) -id "$$id" -result won -note "cleared by 12"
-	@./$(APP)/edgectl log score -file $(DEMO_LOG)
+	@id=$$($(EDGE) log list -file $(DEMO_LOG) | awk 'NR>2 && NF{print $$1; exit}'); \
+		$(EDGE) log settle -file $(DEMO_LOG) -id "$$id" -result won -note "cleared by 12"
+	@$(EDGE) log score -file $(DEMO_LOG)
 	@echo
 	@echo "demo log: $(DEMO_LOG)   (make demo-clean to remove)"
 
@@ -335,3 +289,13 @@ ship-model: ## Copy the fitted artifacts + PROVENANCE into the edgectl repo. mak
 	  (cd "$(EDGECTL_ART)" && sha256sum $(ARTIFACT_SET) | awk '{print "sha256 "$$1"  "$$2}'); } > "$(EDGECTL_ART)/PROVENANCE"; \
 	echo "PROVENANCE diff:"; diff "$$old" "$(EDGECTL_ART)/PROVENANCE" && echo "  (artifacts unchanged)"; rm -f "$$old"; \
 	echo "next, in $(EDGECTL): make ship-model-check, then make pr / make merge / make release-minor"
+
+## --- Contracts between this repo and edgectl ---
+
+# `edge emit market` prints a header that docs/frameworks/urps-wager-engine.md
+# (here) pattern-matches on. edgectl's test for it needs both repos, so it runs
+# from here with this checkout as EDGE_HOME.
+contract-check: ## The emit-market header still matches docs/frameworks/urps-wager-engine.md
+	@cd $(EDGECTL) && EDGE_HOME=$(CURDIR) go test ./cmd/edge -run '^TestMarketBlockHeaderMatchesSource$$' -count=1 -v 2>&1 | \
+		grep -q -- '--- PASS: TestMarketBlockHeaderMatchesSource' && echo "contract-check: ok" || \
+		{ echo "contract-check: FAILED (run the test in $(EDGECTL) with EDGE_HOME=$(CURDIR))"; exit 1; }

@@ -30,25 +30,28 @@ Usage (from edge/):
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
 from pathlib import Path
 
 EDGE = Path(__file__).resolve().parent.parent
-APP = EDGE / "app"
+# The released edge binary (wubrg/edgectl) on PATH; EDGE_BIN overrides it.
+EDGE_BIN = os.environ.get("EDGE_BIN", "edge")
 EM = "—"  # the ingest falsifier's claim separator
 MIN_GAP = 0.10
 SCENARIOS = ("blowout_loss", "pass_heavy", "efficient_offense")
 
 
 def run(cmd):
-    r = subprocess.run(cmd, cwd=APP, capture_output=True, text=True)
+    env = dict(os.environ, EDGE_HOME=str(EDGE))
+    r = subprocess.run(cmd, cwd=EDGE, env=env, capture_output=True, text=True)
     return r.stdout + r.stderr
 
 
 def tool_s(name, prior):
-    return float(re.search(r"s = ([\d.]+)", run(["./edgectl", "belief", "-name", name, "-prior", str(prior)])).group(1))
+    return float(re.search(r"s = ([\d.]+)", run([EDGE_BIN, "belief", "-name", name, "-prior", str(prior)])).group(1))
 
 
 def market_pct(out):
@@ -59,14 +62,14 @@ def market_pct(out):
 
 
 def shootout_s(total):
-    return market_pct(run(["./edgectl", "scenario", "-outcome", "receiving_yards", "-name", "shootout",
+    return market_pct(run([EDGE_BIN, "scenario", "-outcome", "receiving_yards", "-name", "shootout",
                            "-total", str(total), "-threshold", "50", "-baseline", "50", "-trend", "0",
                            "-line", "39.5", "-price", "-110", "-belief", "0.5"]))
 
 
 def blowout_s(own_spread, total):
     """P(this team loses by more than 7); own_spread > 0 means it is the underdog."""
-    return market_pct(run(["./edgectl", "scenario", "-outcome", "rushing_yards", "-name", "blowout_loss",
+    return market_pct(run([EDGE_BIN, "scenario", "-outcome", "rushing_yards", "-name", "blowout_loss",
                            "-basis", "margin", "-spread", str(own_spread), "-threshold", "-7",
                            "-total", str(total), "-baseline", "60", "-trend", "0",
                            "-line", "49.5", "-price", "-200", "-belief", "0.3"]))

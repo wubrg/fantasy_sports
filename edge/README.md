@@ -26,6 +26,11 @@ in this module and none intended.
 | [Plan: prompt to find, tool to validate](docs/plans/prompt-then-validate.md) | Testing whether a read on a game beats the base rate |
 | [ADR-001](docs/ADR-001-line-board-tracked-in-git.md) | Why the line board is tracked in git |
 
+**The Go code lives in its own repo, [wubrg/edgectl](https://github.com/wubrg/edgectl)**, released
+as the `edge` binary (`~/bin/edge`; `edgectl` is the same binary under its old name). Its RUNBOOK
+covers releases, rollback, model refits and the k3s line board. This directory is edge's data
+and model; every `edge` command finds it via `EDGE_HOME` (or `~/.config/edge/config.yaml`).
+
 `edgectl help` is the map of commands; **every command documents its own flags** — `edgectl
 scenario -h`, `edgectl ledger add -h`, `edgectl board report -h`. Those are the reference.
 
@@ -184,28 +189,38 @@ one-decimal rounding survived every calibration check here.
 `make fit` changes what `edgectl` prices. Read the diff — a half-yard shift in one cell median once
 moved a documented belief requirement by 4.2 points.
 
-**Rebuild after fitting.** The grid is embedded into the binary at build time, so `edgectl` keeps
-serving the old artifact until `make build` runs. A refit that appears to have done nothing has
-usually done exactly this.
+**Release after fitting.** The fits write `model/artifacts/`; the grid is embedded into the `edge`
+binary at build time, so `edge` keeps serving the old artifact until the refit is merged here,
+copied over with `make ship-model`, and released from edgectl as a MINOR version (edgectl's
+RUNBOOK, "Model-refit release"). A refit that appears to have done nothing has usually stopped
+short of that.
 
 ## Layout
 
 ```
 edge/
-  Makefile             Go + the Python model pipeline
+  Makefile             the Python model pipeline, and edge targets run against this data
   moneylines/          the line board: one file per week, prices per book
+  beliefs/ props/      forecasts, belief log, props snapshots
   docs/                campaigns, philosophy, capability map, source frameworks
-  app/                 Go, one dependency (gopkg.in/yaml.v3, for the board)
-    cmd/edgectl/       CLI
-    internal/wager/    odds, vig, de-vigging, EV, hit rate, belief decomposition
-    internal/scenario/ game line -> scenario probability; the fitted q/r grid
-    internal/board/    per-week line board: schema, scaffold, validation, report
-    internal/ledger/   bankroll: append-only, balances replayed, expiry
-    internal/betlog/   append-only prediction log and calibration
   model/               Python, stdlib only
     FINDINGS.md        every measured claim, with the script that produced it
     ingest/            nflverse -> local cache (gitignored)
-    analysis/          fits, signal gates, validation; emits the artifacts
+    analysis/          fits, signal gates, validation
+    artifacts/         the fitted artifacts edge embeds (shipped with `make ship-model`)
+```
+
+The Go side (`internal/wager`, `scenario`, `board`, `ledger`, `betlog`; one dependency,
+gopkg.in/yaml.v3) is in [wubrg/edgectl](https://github.com/wubrg/edgectl):
+
+```
+edgectl/
+  cmd/edge/            CLI
+  internal/wager/      odds, vig, de-vigging, EV, hit rate, belief decomposition
+  internal/scenario/   game line -> scenario probability; the fitted q/r grid
+  internal/board/      per-week line board: schema, scaffold, validation, report
+  internal/ledger/     bankroll: append-only, balances replayed, expiry
+  internal/betlog/     append-only prediction log and calibration
 ```
 
 `internal/wager` is pure computation. Odds acquisition is deliberately out of scope: prices are

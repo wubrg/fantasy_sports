@@ -18,7 +18,7 @@ Two things happen once, from a terminal, before any tab is useful:
 
 ```
 $ edgectl board scaffold -week 1        # once per week, from the schedule
-$ edgectl board serve -addr :8085 -ingest-dir ~/adori/Edge/ingest
+$ edgectl board serve -addr :8085 -ingest-dir /srv/apps/edge/ingest   # waltr: k3s runs this (make -C ~/waltr-home/github/edgectl board-status)
 ```
 
 `scaffold` writes the week's YAML file from the schedule; nothing in the web UI creates a week file,
