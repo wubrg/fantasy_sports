@@ -285,10 +285,10 @@ demo-clean: ## Remove the demo bet log
 ## One-time and optional: copies app/ and its full history into its own repo.
 ## Nothing here runs unless you call it, and it never changes this checkout's files.
 
-EDGECTL ?= $(HOME)/adori/edgectl
+EDGECTL ?= $(HOME)/waltr-home/github/edgectl
 SPLIT_BRANCH := edgectl-split
 
-edgectl-split: ## Copy app/ + history into an EMPTY repo. make edgectl-split EDGECTL=~/adori/edgectl [YES=1]
+edgectl-split: ## Copy app/ + history into an EMPTY repo. make edgectl-split EDGECTL=~/waltr-home/github/edgectl [YES=1]
 	@test -d "$(EDGECTL)/.git" || { echo "edgectl-split: $(EDGECTL) is not a git repo (git init it first)"; exit 1; }
 	@if git -C "$(EDGECTL)" rev-parse -q --verify HEAD >/dev/null 2>&1; then \
 		echo "edgectl-split: $(EDGECTL) already has commits; refusing (the split only seeds an empty repo)"; exit 1; fi
@@ -308,3 +308,30 @@ edgectl-split: ## Copy app/ + history into an EMPTY repo. make edgectl-split EDG
 	git branch -q -D $(SPLIT_BRANCH) && \
 	echo "split commit  $$split" && \
 	echo "source        fantasy_sports@$$src   <- the initial PROVENANCE source (plan Task 6)"
+
+## --- Model -> edgectl (RUNBOOK.md "Model-refit release" in the edgectl repo) ---
+##
+## The fits write edge/model/artifacts/. edgectl embeds a COPY of them, with a
+## PROVENANCE file naming the fantasy_sports commit they came from; its build
+## refuses artifacts that do not match it. Ship only what main has: a refit is
+## reviewed in a PR here first.
+
+ARTIFACTS     := model/artifacts
+ARTIFACT_SET  := belief.json conditionals.json line_model.json residuals.json
+EDGECTL_ART    = $(EDGECTL)/internal/scenario/artifacts
+
+ship-model: ## Copy the fitted artifacts + PROVENANCE into the edgectl repo. make ship-model [EDGECTL=...] [YES=1]
+	@test -d "$(EDGECTL_ART)" || { echo "ship-model: $(EDGECTL_ART) not found (EDGECTL=$(EDGECTL))"; exit 1; }
+	@test -z "$$(git status --porcelain -- $(ARTIFACTS))" || { echo "ship-model: $(ARTIFACTS) has uncommitted changes; commit them via PR first"; exit 1; }
+	@git fetch -q origin main && git merge-base --is-ancestor HEAD origin/main || \
+		{ echo "ship-model: HEAD is not on origin/main; merge the refit PR first"; exit 1; }
+	@src=$$(git rev-parse HEAD); \
+	echo "ship-model will copy $(ARTIFACT_SET) from fantasy_sports@$$src"; \
+	echo "  into $(EDGECTL_ART) and rewrite its PROVENANCE"; \
+	if [ "$(YES)" != "1" ]; then printf "Proceed? [y/N] "; read a; [ "$$a" = y ] || [ "$$a" = Y ] || { echo aborted; exit 1; }; fi; \
+	old=$$(mktemp); cp "$(EDGECTL_ART)/PROVENANCE" "$$old" 2>/dev/null || : > "$$old"; \
+	for f in $(ARTIFACT_SET); do cp "$(ARTIFACTS)/$$f" "$(EDGECTL_ART)/$$f"; done; \
+	{ echo "source fantasy_sports@$$src"; echo "path edge/$(ARTIFACTS)"; \
+	  (cd "$(EDGECTL_ART)" && sha256sum $(ARTIFACT_SET) | awk '{print "sha256 "$$1"  "$$2}'); } > "$(EDGECTL_ART)/PROVENANCE"; \
+	echo "PROVENANCE diff:"; diff "$$old" "$(EDGECTL_ART)/PROVENANCE" && echo "  (artifacts unchanged)"; rm -f "$$old"; \
+	echo "next, in $(EDGECTL): make ship-model-check, then make pr / make merge / make release-minor"

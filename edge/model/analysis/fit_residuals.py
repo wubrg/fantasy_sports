@@ -52,7 +52,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "data" / "raw"
 GAMES = CACHE / "games.csv"
 MANIFEST = CACHE / "manifest.json"
-ARTIFACT = ROOT.parent / "app" / "internal" / "scenario" / "artifacts" / "residuals.json"
+ARTIFACT = ROOT / "artifacts" / "residuals.json"  # shipped to edgectl by `make ship-model`
 
 # Nested validation. The fit window is a hyperparameter, and choosing it by
 # looking at the final holdout would make the reported calibration optimistic —
