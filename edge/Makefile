@@ -296,13 +296,14 @@ edgectl-split: ## Copy app/ + history into an EMPTY repo. make edgectl-split EDG
 	@src=$$(git rev-parse origin/main); \
 	echo "edgectl-split will:"; \
 	echo "  1. split edge/app from origin/main ($$src) into branch $(SPLIT_BRANCH)"; \
-	echo "  2. push it to $(EDGECTL) as main"; \
+	echo "  2. fetch it into $(EDGECTL) as main (fetch, not push: main may be checked out there)"; \
 	echo "  3. remove the temporary local $(SPLIT_BRANCH) branch"; \
 	if [ "$(YES)" != "1" ]; then printf "Proceed? [y/N] "; read a; [ "$$a" = y ] || [ "$$a" = Y ] || { echo aborted; exit 1; }; fi; \
 	cd "$$(git rev-parse --show-toplevel)" && \
 	{ git branch -D $(SPLIT_BRANCH) >/dev/null 2>&1 || true; } && \
 	git subtree split -q --prefix=edge/app origin/main -b $(SPLIT_BRANCH) && \
-	git push -q "$(EDGECTL)" $(SPLIT_BRANCH):main && \
+	git -C "$(EDGECTL)" fetch -q "$$(git rev-parse --show-toplevel)" $(SPLIT_BRANCH) && \
+	git -C "$(EDGECTL)" checkout -q -B main FETCH_HEAD && \
 	split=$$(git rev-parse $(SPLIT_BRANCH)) && \
 	git branch -q -D $(SPLIT_BRANCH) && \
 	echo "split commit  $$split" && \
