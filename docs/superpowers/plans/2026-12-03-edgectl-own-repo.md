@@ -14,6 +14,20 @@ GitHub Actions (PR checks only).
 
 **Spec:** `docs/superpowers/specs/2026-12-02-edgectl-own-repo-design.md`. Read it first. This plan argues from it.
 
+## Amendments for waltr (2026-12-14, operator decisions)
+
+Edge moved from the Mac to waltr (k3s) on 2026-12-11. Where this plan and these amendments disagree, the amendments win.
+
+- **Repo:** `~/waltr-home/github/edgectl` (not `~/adori/edgectl`). Remote: private `wubrg/edgectl`.
+- **`EDGE_HOME`:** `/home/waltr/waltr-home/github/fantasy_sports/edge` on the host; `/work` inside the board pod.
+- **Board:** runs in k3s (manifest `~/homelab/k8s/apps/fantasy-sports.yaml`, Deployment `apps/edge`). It is no longer a Mac launchd agent.
+  - Task 7's `release` also builds the image `edge:vX.Y.Z`, with the same ldflags stamps.
+  - Task 8's launchd targets are replaced by `image`, `deploy VERSION=`, `board-status` and `rollback`. `deploy` bumps the homelab manifest tag, imports the image and applies the manifest.
+  - Importing into k3s's containerd needs sudo, so the operator runs that step.
+  - `board-cutover` becomes the first `deploy` of v1.0.0 plus `/api/version` checks. `compare` is unchanged.
+- **No Mac targets.** The Mac board is retired.
+- **Task 1 fix:** `edgectl-split` fetches into the target rather than pushing, because pushing to a checked-out `main` is refused. Ran 2026-12-14: split `06f9076`, source `fantasy_sports@cc6ff1a`.
+
 ## Global Constraints
 
 - Every operator action is a `make` target. Plain `make` / `make help` lists targets with `##` descriptions and
