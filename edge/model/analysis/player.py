@@ -295,8 +295,14 @@ def main(argv) -> int:
     firm = "firm at every knob setting" if (stab or 0) >= 1.0 else \
         f"holds at {stab * 100:.0f}% of knob settings" if stab is not None else "stability unmeasured"
     print(f"  PRICEABLE  {firm}")
-    print(f"\nedgectl scenario -outcome {args.outcome} -name {args.scenario} \\\n"
-          f"  -total {args.total:g} -threshold {F.SCENARIOS[args.scenario].threshold:g} \\\n"
+    d = F.SCENARIOS[args.scenario]
+    # edgectl defaults -basis to total and refuses a threshold measured on
+    # anything else, so the basis must be stated. Only the total basis can
+    # derive the market's P(scenario) from -total; the others need it supplied.
+    market = {"total": "",
+              "margin": " -spread <FAV SPREAD>"}.get(d.basis, " -smarket <MARKET P(scenario)>")
+    print(f"\nedgectl scenario -outcome {args.outcome} -name {args.scenario} -basis {d.basis} \\\n"
+          f"  -total {args.total:g} -threshold {d.threshold:g}{market} \\\n"
           f"  -baseline {s['baseline_output']:.1f} -trend {s['trend']:.4f} \\\n"
           f"  -line <LINE> -price <PRICE> -belief <YOUR P(scenario)> [-side under]")
     return 0
