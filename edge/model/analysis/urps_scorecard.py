@@ -47,8 +47,9 @@ HERE = Path(__file__).resolve().parent
 EDGE = HERE.parent.parent
 RAW = HERE.parent / "data" / "raw"
 BELIEFS = EDGE / "beliefs"
-VAULT = Path.home() / "Documents" / "adori" / "Edge"
-BETLOG = Path.home() / "fanatics-bonus.jsonl"
+# waltr defaults (edge moved off the Mac 2026-12-11); env overrides either.
+VAULT = Path(os.environ.get("EDGE_VAULT", Path.home() / "waltr-home" / "obsidian-vaults" / "adori" / "Edge"))
+BETLOG = Path(os.environ.get("EDGE_BETLOG", "/srv/apps/edge/home/fanatics-bonus.jsonl"))
 SEASON = 2026
 # Week 1 of 2026 opens Tuesday 2026-09-08; a week runs Tuesday to Tuesday.
 WEEK1_TUESDAY = dt.date(2026, 9, 8)
