@@ -18,7 +18,7 @@ that is measurable. This fits the same shape the grid uses -- band the
 predictor, read the empirical rate off each band, check the bands hold out of
 sample -- rather than a regression, so a reader can see what is being claimed.
 
-Writes app/internal/scenario/artifacts/belief.json.
+Writes model/artifacts/belief.json (shipped to edgectl by `make ship-model`).
 """
 import argparse
 import json

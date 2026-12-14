@@ -58,7 +58,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "data" / "raw"
 MANIFEST = CACHE / "manifest.json"
-ARTIFACT = ROOT.parent / "app" / "internal" / "scenario" / "artifacts" / "conditionals.json"
+ARTIFACT = ROOT / "artifacts" / "conditionals.json"  # shipped to edgectl by `make ship-model`
 
 # stats_player_week carries target_share only from 2009 and air yards from 2006,
 # but targets reach back to 2005. (This fit computes share from raw targets
