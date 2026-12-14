@@ -21,10 +21,9 @@ Edge moved from the Mac to waltr (k3s) on 2026-12-11. Where this plan and these 
 - **Repo:** `~/waltr-home/github/edgectl` (not `~/adori/edgectl`). Remote: private `wubrg/edgectl`.
 - **`EDGE_HOME`:** `/home/waltr/waltr-home/github/fantasy_sports/edge` on the host; `/work` inside the board pod.
 - **Board:** runs in k3s (manifest `~/homelab/k8s/apps/fantasy-sports.yaml`, Deployment `apps/edge`). It is no longer a Mac launchd agent.
-  - Task 7's `release` also builds the image `edge:vX.Y.Z`, with the same ldflags stamps.
-  - Task 8's launchd targets are replaced by `image`, `deploy VERSION=`, `board-status` and `rollback`. `deploy` bumps the homelab manifest tag, imports the image and applies the manifest.
-  - Importing into k3s's containerd needs sudo, so the operator runs that step.
-  - `board-cutover` becomes the first `deploy` of v1.0.0 plus `/api/version` checks. `compare` is unchanged.
+  - **No per-release image** (revised 2026-12-14 during Task 8, superseding "release builds `edge:vX.Y.Z`"). Release binaries are static (`CGO_ENABLED=0`). The pod runs `/home/waltr/.local/share/edge/current` from a read-only hostPath mount at the same path, on the pinned distroless `static-debian13:nonroot` base, which k3s pulls itself. `EDGE_HOME=/work`, `workingDir: /work`. So `use` and `rollback` move the board by swapping the link and running `kubectl rollout restart`; no sudo import, and no manifest bump per release.
+  - Task 8's launchd targets are replaced by `board-status`, `board-cutover` (saves the live Deployment to `~/.local/share/edge/board.pre-v1.yaml`, applies only the edge Deployment from the homelab manifest, auto-rolls back if `/api/version` never answers), `board-rollback` and `board-restart`. `compare` is unchanged.
+  - **Done 2026-12-14:** v1.0.0 released (edgectl `7ce7c83`, model `98f345d709f0`); `board-cutover` applied; homelab commit `1c90961`; the three `compare` runs were identical.
 - **No Mac targets.** The Mac board is retired.
 - **Task 1 fix:** `edgectl-split` fetches into the target rather than pushing, because pushing to a checked-out `main` is refused. Ran 2026-12-14: split `06f9076`, source `fantasy_sports@cc6ff1a`.
 
