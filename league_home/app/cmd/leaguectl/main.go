@@ -60,6 +60,14 @@ func main() {
 		cmdState(args)
 	case "seasons":
 		cmdSeasons(args)
+	case "pull":
+		cmdPull(args)
+	case "awards":
+		cmdAwards(args)
+	case "luck":
+		cmdLuck(args)
+	case "recap":
+		cmdRecap(args)
 	case "espn-seasons":
 		cmdEspnSeasons(args)
 	case "espn-standings":
@@ -93,6 +101,12 @@ Usage:
   leaguectl rivalries                       Manager head-to-head records (not yet populated)
   leaguectl state                           Current NFL season/week
   leaguectl seasons [-league ID]            This league's seasons on Sleeper, most recent first
+
+  leaguectl pull [-league ID] [-root DIR]   Archive a season's Sleeper data for the review commands
+  leaguectl awards [-season Y] [-root DIR]  Regular season awards, from the archived season
+  leaguectl luck [-season Y] [-root DIR]    Record vs. all-play record, from the archived season
+  leaguectl recap [-season Y] [-template F] [-out F]
+                                            Render the year in review from every report
 
   leaguectl espn-seasons [-espn-league ID]                 This league's seasons on ESPN, most recent first
   leaguectl espn-standings [-espn-league ID] -year Y        Final standings for an ESPN-era season

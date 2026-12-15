@@ -165,7 +165,9 @@ validate against.
   numeric player ID only; resolving it to a name needs a separate lookup
   against ESPN's player database, not yet implemented
 - Rivalries sync job (the actual computation described above)
-- Recap archive (revisiting later, per league discussion)
+- Recap archive (revisiting later, per league discussion). The season
+  review above writes a year in review per season; weekly recaps are not
+  generated.
 - Side pots (revisiting later, per league discussion)
 - Weekly touchdown leaders/highlights — `../archive/python/get_touchdowns.py`
   did this against the Sleeper API directly; a `leaguectl`/`leagueweb`
@@ -206,6 +208,50 @@ go test ./...
 
 The Sleeper client and core package are tested against `httptest` fixtures
 rather than the live API, so `go test` works offline.
+
+## Season review (year in review)
+
+The year in review is built in three layers, so every number in it can be
+checked on its own before it is published:
+
+1. **Snapshot.** `leaguectl pull` archives a season's Sleeper data —
+   league settings, users, rosters, every scored week's matchups (bench
+   included) and transactions, the draft's picks and keepers, the brackets,
+   and the players involved — to `../leagues/hit_or_miss/seasons/<season>/`
+   (`internal/season`). Reviews read this, not the live API, so they are
+   reproducible. Pull again to extend it; pass `-league` for a past season.
+2. **Reports.** Each is a pure function of the snapshot in
+   `internal/review`, with its own command:
+   - `leaguectl awards` — Points Farmer, The Taco, Lady Luck, The Strong
+     Man, The Eli, each with a runner-up. Awards decided in the playoffs
+     (champion, Scrub Life, toilet bowl, Sack-O) are left to the playoff
+     review.
+   - `leaguectl luck` — head-to-head record against the all-play record,
+     expected wins, wins below and losses above the weekly median, and
+     strength of schedule.
+   Every command checks its computed records and points against the ones
+   Sleeper stores on each roster and warns on any mismatch.
+3. **Recap.** `leaguectl recap` runs every report and renders
+   `../leagues/hit_or_miss/recaps/templates/year-in-review.md.tmpl` into
+   `../leagues/hit_or_miss/recaps/<season>/year-in-review.md`. The template
+   is a plain file read at run time: edit the wording and re-run, no
+   rebuild. `go test` renders it against a fixture season, so a template
+   edit that names a missing field fails there first.
+
+```sh
+cd league_home/app
+go build -o leaguectl ./cmd/leaguectl
+./leaguectl pull                  # current season; -league ID for another
+./leaguectl awards                # -season 2026 (default: latest pulled)
+./leaguectl luck
+./leaguectl recap                 # -out - to print instead of writing
+```
+
+The review covers the regular season only (weeks before Sleeper's
+`playoff_week_start`), and `recap` refuses to render until every regular
+season week is in the snapshot. Lineup efficiency, draft and keeper value,
+waivers and trades, and weekly extremes are planned as further reports
+on the same snapshot.
 
 ## Running ESPN history commands
 
