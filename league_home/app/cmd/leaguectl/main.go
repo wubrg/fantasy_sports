@@ -67,6 +67,14 @@ func main() {
 		cmdAwards(args)
 	case "luck":
 		cmdLuck(args)
+	case "lineups":
+		cmdLineups(args)
+	case "draft":
+		cmdDraft(args)
+	case "moves":
+		cmdMoves(args)
+	case "weekly":
+		cmdWeekly(args)
 	case "recap":
 		cmdRecap(args)
 	case "docs":
@@ -108,6 +116,10 @@ Usage:
   leaguectl pull [-league ID] [-root DIR]   Archive a season's Sleeper data for the review commands
   leaguectl awards [-season Y] [-root DIR]  Regular season awards, from the archived season
   leaguectl luck [-season Y] [-root DIR]    Record vs. all-play record, from the archived season
+  leaguectl lineups [-season Y]             Points left on the bench vs. each week's best possible lineup
+  leaguectl draft [-season Y]               Auction and keeper value: started points against price
+  leaguectl moves [-season Y]               Waiver/free agent pickups, FAAB, and trades
+  leaguectl weekly [-season Y]              Week-by-week highs, lows, closest games and blowouts
   leaguectl recap [-season Y] [-template F] [-out F]
                                             Render the year in review from every report
   leaguectl docs [-check]                   Regenerate league_members.md's tables from managers.json/history.json

@@ -18,6 +18,7 @@
 //	  matchups/NN.json     each scored week's matchups, bench included
 //	  transactions/NN.json each scored week's waivers, adds and trades
 //	  players.json         the player dictionary, cut to players seen above
+//	  keepers.json         keeper prices under league rules (see Keeper)
 package season
 
 import (
@@ -26,6 +27,7 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strings"
 	"time"
 
 	"leaguehome/internal/league"
@@ -58,6 +60,9 @@ type Season struct {
 	Transactions map[int][]sleeper.Transaction
 	Picks        []sleeper.DraftPick
 	Players      map[string]sleeper.Player
+	// Keepers holds league keeper prices, keyed by player ID. Nil when the
+	// snapshot has no keepers.json.
+	Keepers map[string]Keeper
 }
 
 // Team is one roster joined to the person who owns it.
@@ -138,6 +143,16 @@ func Load(dir string) (*Season, error) {
 	} {
 		if err := readJSON(filepath.Join(dir, f.name), f.into); err != nil {
 			return nil, err
+		}
+	}
+	if raw, err := os.ReadFile(filepath.Join(dir, KeepersFile)); err == nil {
+		var ks []Keeper
+		if err := json.Unmarshal(raw, &ks); err != nil {
+			return nil, fmt.Errorf("season: parsing %s: %w", KeepersFile, err)
+		}
+		s.Keepers = map[string]Keeper{}
+		for _, k := range ks {
+			s.Keepers[k.PlayerID] = k
 		}
 	}
 	for _, w := range s.Manifest.Weeks {
@@ -221,4 +236,58 @@ func Latest(root string) (string, error) {
 		return "", fmt.Errorf("season: no snapshots under %s (run `leaguectl pull`)", root)
 	}
 	return latest, nil
+}
+
+// PlayerName names a player from the snapshot's dictionary. Team defenses
+// have no full name, only a city and nickname.
+func (s *Season) PlayerName(id string) string {
+	p, ok := s.Players[id]
+	switch {
+	case !ok:
+		return id
+	case p.FullName != "":
+		return p.FullName
+	case p.FirstName != "" || p.LastName != "":
+		return strings.TrimSpace(p.FirstName + " " + p.LastName)
+	}
+	return id
+}
+
+// Positions lists the lineup positions a player is eligible for.
+func (s *Season) Positions(id string) []string {
+	p := s.Players[id]
+	if len(p.FantasyPositions) > 0 {
+		return p.FantasyPositions
+	}
+	if p.Position != "" {
+		return []string{p.Position}
+	}
+	return nil
+}
+
+// Keeper is one keeper the season's draft seated, priced under league
+// rules. Sleeper does not apply Hit or Miss's escalating keeper ladder, so
+// the price comes from the draft room's keeper ledger (internal/draft),
+// computed at pull time and saved as keepers.json.
+type Keeper struct {
+	PlayerID      string `json:"player_id"`
+	OwnerID       string `json:"owner_id"`
+	Name          string `json:"name"`
+	Position      string `json:"position"`
+	KeepCount     int    `json:"keep_count"`
+	LeaguePrice   int    `json:"league_price"`
+	SleeperAmount int    `json:"sleeper_amount"`
+}
+
+// KeepersFile is the snapshot file holding the season's keeper prices.
+const KeepersFile = "keepers.json"
+
+// WriteKeepers saves the season's keeper prices into a snapshot.
+func WriteKeepers(dir string, ks []Keeper) error {
+	sort.Slice(ks, func(i, j int) bool { return ks[i].PlayerID < ks[j].PlayerID })
+	b, err := json.Marshal(ks)
+	if err != nil {
+		return err
+	}
+	return writeIndented(filepath.Join(dir, KeepersFile), b)
 }

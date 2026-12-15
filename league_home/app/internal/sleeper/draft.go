@@ -165,6 +165,28 @@ type Transaction struct {
 	Drops    map[string]int       `json:"drops"`
 	Created  int64                `json:"created"`
 	Settings *TransactionSettings `json:"settings"`
+	// DraftPicks and WaiverBudget are what a trade moves besides players:
+	// future draft picks and FAAB dollars.
+	DraftPicks   []TradedPick   `json:"draft_picks"`
+	WaiverBudget []TradedBudget `json:"waiver_budget"`
+}
+
+// TradedPick is a future draft pick moved in a trade. RosterID is the
+// roster the pick originally belonged to; OwnerID is the roster receiving
+// it.
+type TradedPick struct {
+	Season          string `json:"season"`
+	Round           int    `json:"round"`
+	RosterID        int    `json:"roster_id"`
+	PreviousOwnerID int    `json:"previous_owner_id"`
+	OwnerID         int    `json:"owner_id"`
+}
+
+// TradedBudget is FAAB moved in a trade, between roster IDs.
+type TradedBudget struct {
+	Sender   int `json:"sender"`
+	Receiver int `json:"receiver"`
+	Amount   int `json:"amount"`
 }
 
 // TransactionSettings carries waiver-specific fields. It is null for free
