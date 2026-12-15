@@ -61,11 +61,13 @@ see Phase 8 below.)
   `../leagues/hit_or_miss/rosters.md`, `../leagues/hit_or_miss/draft.md`, `../leagues/hit_or_miss/league_fees_and_dues.md` and
   `../leagues/hit_or_miss/policies_and_procedures.md`. Holds today's rules only, not a
   history of past changes. Embedded into the binary at build time.
-- `data/managers.json` — every manager who's ever owned a team, past and
-  present, with name-spelling aliases (e.g. "Chris Bushjost" /
-  "Chris Buschjost") so history and Sleeper data can be joined to one
-  stable identity regardless of which spelling/season used. Transcribed
-  from `../leagues/hit_or_miss/league_members.md` plus the variants in `data/history.json`.
+- `internal/league/managers.json` — the single source of truth for who
+  owns what: every manager who's ever owned a team, past and present, with
+  their Sleeper user ID and handle, the short name the league uses ("Bob"),
+  and name-spelling aliases (e.g. "Chris Bushjost" / "Chris Buschjost"), so
+  history and Sleeper data join to one stable identity regardless of which
+  spelling or season is used. Core, the draft room, and the season reviews
+  all read it; a new member or a renamed handle is edited here only.
 - `data/announcements.json`, `data/schedule.json`, `data/rivalries.json`
   — see Status below; these are placeholder/example data or intentionally
   empty pending a real source.
@@ -87,7 +89,7 @@ Phase 5 below.
 
 **Phase 3 (done, schema + placeholder/mock data):** `Managers`,
 `Announcements`, `Schedule`, `Rivalries`. `Managers` is real, curated data
-(see `data/managers.json` above). The other three ship with the schema
+(see `internal/league/managers.json` above). The other three ship with the schema
 and a working `leaguectl` command, but not real data yet, since each
 needs something this environment doesn't have:
 - `Announcements` — example entries only; there's no real feed to

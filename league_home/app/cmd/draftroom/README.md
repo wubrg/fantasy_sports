@@ -572,7 +572,7 @@ count as a failure:
 
 **A standalone mock and a league mock differ here, and it matters.** For a
 standalone mock, expect the Kept panel and the keeper scenarios to be empty or
-meaningless: `owners.csv`, `keeper-locks.csv` and `rulings.csv` are keyed to
+meaningless: `internal/league/managers.json`, `keeper-locks.csv` and `rulings.csv` are keyed to
 the real league, and a standalone mock shares none of it. That is correct
 rather than broken, and it gives you a clean full pool to rehearse against.
 

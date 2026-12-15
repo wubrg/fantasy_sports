@@ -1,10 +1,10 @@
 package draft
 
 import (
-	"encoding/csv"
 	"fmt"
-	"os"
 	"strings"
+
+	"leaguehome/internal/league"
 )
 
 // Owners maps a Sleeper handle to the manager who owns that team. Reports
@@ -13,55 +13,29 @@ import (
 // relied on to identify anyone.
 //
 // Keys are lowercased so a handle matches regardless of how it is cased in
-// Sleeper or in the CSV; the displayed handle is whatever the caller passes.
+// Sleeper; the displayed handle is whatever the caller passes.
 type Owners map[string]string
 
-// LoadOwners reads a handle,owner CSV. A missing file yields an empty map and
-// no error: the mapping is optional, and without it Label falls back to the
-// bare handle, which still identifies the team.
-func LoadOwners(path string) (Owners, error) {
-	f, err := os.Open(path)
-	if os.IsNotExist(err) {
-		return Owners{}, nil
-	}
+// LeagueOwners builds the handle -> owner map from the league's managers
+// (internal/league/managers.json), naming each owner by their short name —
+// the same name keeper-locks.csv uses. A handle missing from there falls
+// back to the bare handle in Label, which still identifies the team.
+func LeagueOwners() (Owners, error) {
+	ms, err := league.Managers()
 	if err != nil {
-		return nil, fmt.Errorf("draft: opening owners %s: %w", path, err)
+		return nil, fmt.Errorf("draft: loading owners: %w", err)
 	}
-	defer f.Close()
+	return ownersFrom(ms), nil
+}
 
-	cr := csv.NewReader(f)
-	cr.TrimLeadingSpace = true
-	records, err := cr.ReadAll()
-	if err != nil {
-		return nil, fmt.Errorf("draft: reading owners %s: %w", path, err)
-	}
-
+func ownersFrom(ms []league.Manager) Owners {
 	out := Owners{}
-	if len(records) == 0 {
-		return out, nil
-	}
-	cols := map[string]int{}
-	for i, h := range records[0] {
-		cols[strings.ToLower(strings.TrimSpace(h))] = i
-	}
-	handleCol, ok1 := cols["handle"]
-	ownerCol, ok2 := cols["owner"]
-	if !ok1 || !ok2 {
-		return nil, fmt.Errorf("draft: owners %s needs handle and owner columns", path)
-	}
-
-	for _, rec := range records[1:] {
-		if handleCol >= len(rec) || ownerCol >= len(rec) {
-			continue
+	for _, m := range ms {
+		for _, a := range m.Sleeper {
+			out[strings.ToLower(a.Handle)] = m.Display()
 		}
-		handle := strings.TrimSpace(rec[handleCol])
-		owner := strings.TrimSpace(rec[ownerCol])
-		if handle == "" || owner == "" {
-			continue
-		}
-		out[strings.ToLower(handle)] = owner
 	}
-	return out, nil
+	return out
 }
 
 // Label renders a team label for a Sleeper handle: "Owner (handle)" when the

@@ -7,7 +7,7 @@ import (
 // TestAMockHasNoKeepers.
 //
 // A *league* mock — what Sleeper gives you when you mock from the league page —
-// resolves owners.csv, rulings.csv and keeper-locks.csv exactly as the real
+// resolves managers.json, rulings.csv and keeper-locks.csv exactly as the real
 // draft does, while Sleeper itself hands all twelve teams a flat budget and
 // leaves the whole pool biddable. Every keeper this board knows about is
 // therefore a fiction during a rehearsal, and an expensive one: it deducts

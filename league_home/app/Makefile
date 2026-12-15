@@ -96,7 +96,7 @@ serve-mock: draftroom rehearsal-leans ## Rehearse the board against a Sleeper mo
 		-leans rehearsal -keepers none
 
 # `-keepers none` because a *league* mock is not the standalone kind the README
-# was written for: it hangs off the real league, so owners.csv and rulings.csv
+# was written for: it hangs off the real league, so managers.json and rulings.csv
 # resolve and the draft-night default would deduct keeper money Sleeper has not
 # deducted. The mock gives all twelve teams a flat $200 and the whole pool, and
 # the board has to agree with the screen or the rehearsal teaches you nothing.
