@@ -9,6 +9,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"strings"
 
 	"leaguehome/internal/core"
 )
@@ -68,6 +69,8 @@ func main() {
 		cmdLuck(args)
 	case "recap":
 		cmdRecap(args)
+	case "docs":
+		cmdDocs(args)
 	case "espn-seasons":
 		cmdEspnSeasons(args)
 	case "espn-standings":
@@ -107,6 +110,7 @@ Usage:
   leaguectl luck [-season Y] [-root DIR]    Record vs. all-play record, from the archived season
   leaguectl recap [-season Y] [-template F] [-out F]
                                             Render the year in review from every report
+  leaguectl docs [-check]                   Regenerate league_members.md's tables from managers.json/history.json
 
   leaguectl espn-seasons [-espn-league ID]                 This league's seasons on ESPN, most recent first
   leaguectl espn-standings [-espn-league ID] -year Y        Final standings for an ESPN-era season
@@ -254,11 +258,18 @@ func cmdManagers(args []string) {
 		if !m.Active {
 			status = "inactive"
 		}
-		aliases := ""
-		if len(m.Aliases) > 0 {
-			aliases = fmt.Sprintf(" (aka %v)", m.Aliases)
+		handles := make([]string, len(m.Sleeper))
+		for i, a := range m.Sleeper {
+			handles[i] = a.Handle
 		}
-		fmt.Printf("%-20s %-9s%s\n", m.Name, status, aliases)
+		extra := ""
+		if len(m.Roles) > 0 {
+			extra += " [" + strings.Join(m.Roles, ", ") + "]"
+		}
+		if len(m.Aliases) > 0 {
+			extra += fmt.Sprintf(" (aka %s)", strings.Join(m.Aliases, ", "))
+		}
+		fmt.Printf("%-20s %-9s %-17s%s\n", m.Name, status, strings.Join(handles, ", "), extra)
 	}
 }
 

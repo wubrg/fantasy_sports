@@ -54,8 +54,10 @@ see Phase 8 below.)
   (`cmd/leagueweb/static`) that fetches and renders it, both embedded into
   one binary the same way `data/*.json` is.
 - `data/history.json` — hand-maintained award and league-role history
-  (2014-2022), transcribed from `../leagues/hit_or_miss/league_fees_and_dues.md` and
-  `../leagues/hit_or_miss/league_members.md`. Embedded into the binary at build time.
+  (2014-2022). The awards were transcribed from
+  `../leagues/hit_or_miss/league_fees_and_dues.md`; the roles are the source
+  for `../leagues/hit_or_miss/league_members.md`'s roles-history table.
+  Embedded into the binary at build time.
 - `data/rules.json` — current-season ruleset (roster slots, keepers,
   waivers, draft, trade deadline, playoffs, governance), transcribed from
   `../leagues/hit_or_miss/rosters.md`, `../leagues/hit_or_miss/draft.md`, `../leagues/hit_or_miss/league_fees_and_dues.md` and
@@ -66,8 +68,13 @@ see Phase 8 below.)
   their Sleeper user ID and handle, the short name the league uses ("Bob"),
   and name-spelling aliases (e.g. "Chris Bushjost" / "Chris Buschjost"), so
   history and Sleeper data join to one stable identity regardless of which
-  spelling or season is used. Core, the draft room, and the season reviews
-  all read it; a new member or a renamed handle is edited here only.
+  spelling or season is used, and each member's current league office.
+  Core, the draft room, and the season reviews all read it; a new member or
+  a renamed handle is edited here only. `leaguectl docs` regenerates the
+  member and roles-history tables in
+  `../leagues/hit_or_miss/league_members.md` from it and `data/history.json`,
+  and `go test` fails if that doc has drifted. Contact details are
+  deliberately not kept here or in the doc: the repo is public.
 - `data/announcements.json`, `data/schedule.json`, `data/rivalries.json`
   — see Status below; these are placeholder/example data or intentionally
   empty pending a real source.

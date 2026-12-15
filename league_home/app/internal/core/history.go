@@ -25,8 +25,9 @@ type AwardSeason struct {
 	Note               string `json:"note,omitempty"`
 }
 
-// RoleYear is one year's league governance roster, transcribed from
-// league_members.md's League Roles History table.
+// RoleYear is one year's league governance roster. This is the source for
+// league_members.md's League Roles History table, which `leaguectl docs`
+// generates from it.
 type RoleYear struct {
 	Year             int    `json:"year"`
 	LeagueManager    string `json:"league_manager"`

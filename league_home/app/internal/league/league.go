@@ -36,8 +36,11 @@ type Manager struct {
 	// Short is what the league calls them ("Bob", not "Bobby Jaegers"). The
 	// draft room's keeper-locks.csv names owners this way. Empty for former
 	// managers nobody needs a short name for; see Display.
-	Short   string           `json:"short,omitempty"`
-	Aliases []string         `json:"aliases,omitempty"`
+	Short   string   `json:"short,omitempty"`
+	Aliases []string `json:"aliases,omitempty"`
+	// Roles are the league offices the manager holds now (see
+	// league_members.md). Past holders are in history.json's roles table.
+	Roles   []string         `json:"roles,omitempty"`
 	Active  bool             `json:"active"`
 	Sleeper []SleeperAccount `json:"sleeper,omitempty"`
 }

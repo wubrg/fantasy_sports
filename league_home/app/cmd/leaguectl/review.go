@@ -10,6 +10,7 @@ import (
 	"text/tabwriter"
 	"time"
 
+	"leaguehome/internal/core"
 	"leaguehome/internal/league"
 	"leaguehome/internal/review"
 	"leaguehome/internal/season"
@@ -174,4 +175,47 @@ func cmdRecap(args []string) {
 		fail("recap failed: %v", err)
 	}
 	fmt.Printf("wrote %s (%d lines)\n", out, strings.Count(buf.String(), "\n"))
+}
+
+// cmdDocs regenerates league_members.md's member and roles-history tables
+// from managers.json and history.json. With -check it changes nothing and
+// exits non-zero when the doc is out of date.
+func cmdDocs(args []string) {
+	fs := flag.NewFlagSet("docs", flag.ExitOnError)
+	check := fs.Bool("check", false, "report whether the doc is current instead of rewriting it")
+	fs.Parse(args)
+
+	root, err := season.RepoRoot()
+	if err != nil {
+		fail("docs failed: %v", err)
+	}
+	path := filepath.Join(root, core.MembersDocPath)
+	doc, err := os.ReadFile(path)
+	if err != nil {
+		fail("docs failed: %v", err)
+	}
+	svc := core.New(defaultLeagueID)
+	ms, err := svc.Managers()
+	if err != nil {
+		fail("docs failed: %v", err)
+	}
+	h, err := svc.History()
+	if err != nil {
+		fail("docs failed: %v", err)
+	}
+	out, err := core.SyncMembersDoc(string(doc), core.MembersTables(ms, h))
+	if err != nil {
+		fail("docs failed: %v", err)
+	}
+	switch {
+	case out == string(doc):
+		fmt.Printf("%s is up to date\n", core.MembersDocPath)
+	case *check:
+		fail("%s is out of date: run `leaguectl docs`", core.MembersDocPath)
+	default:
+		if err := os.WriteFile(path, []byte(out), 0o644); err != nil {
+			fail("docs failed: %v", err)
+		}
+		fmt.Printf("updated %s\n", core.MembersDocPath)
+	}
 }
