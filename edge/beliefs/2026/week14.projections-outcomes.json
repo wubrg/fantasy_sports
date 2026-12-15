@@ -1,0 +1,2057 @@
+{
+  "season": 2026,
+  "week": 14,
+  "rows": [
+    {
+      "player": "AJ Barner",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 10.0,
+      "reason": ""
+    },
+    {
+      "player": "AJ Barner",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 1.0,
+      "reason": ""
+    },
+    {
+      "player": "Aaron Jones",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 33.0,
+      "reason": ""
+    },
+    {
+      "player": "Aaron Jones",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 3.0,
+      "reason": ""
+    },
+    {
+      "player": "Aaron Jones",
+      "outcome": "rushing_yards",
+      "status": "settled",
+      "actual": 34.0,
+      "reason": ""
+    },
+    {
+      "player": "Adonai Mitchell",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 1.0,
+      "reason": ""
+    },
+    {
+      "player": "Adonai Mitchell",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 1.0,
+      "reason": ""
+    },
+    {
+      "player": "Alvin Kamara",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 5.0,
+      "reason": ""
+    },
+    {
+      "player": "Amon-Ra St. Brown",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 92.0,
+      "reason": ""
+    },
+    {
+      "player": "Amon-Ra St. Brown",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 10.0,
+      "reason": ""
+    },
+    {
+      "player": "Ashton Jeanty",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 29.0,
+      "reason": ""
+    },
+    {
+      "player": "Ashton Jeanty",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 4.0,
+      "reason": ""
+    },
+    {
+      "player": "Ashton Jeanty",
+      "outcome": "rushing_yards",
+      "status": "settled",
+      "actual": 54.0,
+      "reason": ""
+    },
+    {
+      "player": "Audric Estime",
+      "outcome": "rushing_yards",
+      "status": "settled",
+      "actual": 8.0,
+      "reason": ""
+    },
+    {
+      "player": "Austin Ekeler",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 2.0,
+      "reason": ""
+    },
+    {
+      "player": "Austin Ekeler",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 1.0,
+      "reason": ""
+    },
+    {
+      "player": "Austin Ekeler",
+      "outcome": "rushing_yards",
+      "status": "settled",
+      "actual": 26.0,
+      "reason": ""
+    },
+    {
+      "player": "Baker Mayfield",
+      "outcome": "passing_tds",
+      "status": "settled",
+      "actual": 4.0,
+      "reason": ""
+    },
+    {
+      "player": "Bijan Robinson",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 23.0,
+      "reason": ""
+    },
+    {
+      "player": "Bijan Robinson",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 3.0,
+      "reason": ""
+    },
+    {
+      "player": "Blake Corum",
+      "outcome": "anytime_td",
+      "status": "settled",
+      "actual": 0.0,
+      "reason": ""
+    },
+    {
+      "player": "Blake Corum",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 18.0,
+      "reason": ""
+    },
+    {
+      "player": "Bo Nix",
+      "outcome": "passing_tds",
+      "status": "settled",
+      "actual": 1.0,
+      "reason": ""
+    },
+    {
+      "player": "Braelon Allen",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 11.0,
+      "reason": ""
+    },
+    {
+      "player": "Braelon Allen",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 1.0,
+      "reason": ""
+    },
+    {
+      "player": "Braelon Allen",
+      "outcome": "rushing_yards",
+      "status": "settled",
+      "actual": 62.0,
+      "reason": ""
+    },
+    {
+      "player": "Breece Hall",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 15.0,
+      "reason": ""
+    },
+    {
+      "player": "Breece Hall",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 3.0,
+      "reason": ""
+    },
+    {
+      "player": "Breece Hall",
+      "outcome": "rushing_yards",
+      "status": "settled",
+      "actual": 41.0,
+      "reason": ""
+    },
+    {
+      "player": "Brock Purdy",
+      "outcome": "passing_tds",
+      "status": "settled",
+      "actual": 2.0,
+      "reason": ""
+    },
+    {
+      "player": "Brock Purdy",
+      "outcome": "passing_yards",
+      "status": "settled",
+      "actual": 217.0,
+      "reason": ""
+    },
+    {
+      "player": "Bryce Young",
+      "outcome": "passing_tds",
+      "status": "settled",
+      "actual": 4.0,
+      "reason": ""
+    },
+    {
+      "player": "Bryce Young",
+      "outcome": "passing_yards",
+      "status": "settled",
+      "actual": 312.0,
+      "reason": ""
+    },
+    {
+      "player": "Bucky Irving",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 10.0,
+      "reason": ""
+    },
+    {
+      "player": "Bucky Irving",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 4.0,
+      "reason": ""
+    },
+    {
+      "player": "C.J. Stroud",
+      "outcome": "passing_tds",
+      "status": "settled",
+      "actual": 1.0,
+      "reason": ""
+    },
+    {
+      "player": "C.J. Stroud",
+      "outcome": "passing_yards",
+      "status": "settled",
+      "actual": 254.0,
+      "reason": ""
+    },
+    {
+      "player": "Cade Otton",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 65.0,
+      "reason": ""
+    },
+    {
+      "player": "Cade Otton",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 9.0,
+      "reason": ""
+    },
+    {
+      "player": "Caleb Williams",
+      "outcome": "passing_tds",
+      "status": "settled",
+      "actual": 2.0,
+      "reason": ""
+    },
+    {
+      "player": "Caleb Williams",
+      "outcome": "passing_yards",
+      "status": "settled",
+      "actual": 222.0,
+      "reason": ""
+    },
+    {
+      "player": "Calvin Ridley",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 0.0,
+      "reason": ""
+    },
+    {
+      "player": "Cam Skattebo",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 7.0,
+      "reason": ""
+    },
+    {
+      "player": "Cam Skattebo",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 1.0,
+      "reason": ""
+    },
+    {
+      "player": "Cam Skattebo",
+      "outcome": "rushing_yards",
+      "status": "settled",
+      "actual": 45.0,
+      "reason": ""
+    },
+    {
+      "player": "Cam Ward",
+      "outcome": "passing_yards",
+      "status": "settled",
+      "actual": 256.0,
+      "reason": ""
+    },
+    {
+      "player": "Carnell Tate",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 112.0,
+      "reason": ""
+    },
+    {
+      "player": "Carnell Tate",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 6.0,
+      "reason": ""
+    },
+    {
+      "player": "Chig Okonkwo",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 12.0,
+      "reason": ""
+    },
+    {
+      "player": "Chig Okonkwo",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 3.0,
+      "reason": ""
+    },
+    {
+      "player": "Chris Godwin Jr.",
+      "outcome": "receiving_yards",
+      "status": "unavailable",
+      "actual": null,
+      "reason": "no receiving_yards row for Chris Godwin Jr. in week 14 (inactive, bye, or name mismatch)"
+    },
+    {
+      "player": "Chris Godwin Jr.",
+      "outcome": "receptions",
+      "status": "unavailable",
+      "actual": null,
+      "reason": "no receptions row for Chris Godwin Jr. in week 14 (inactive, bye, or name mismatch)"
+    },
+    {
+      "player": "Chris Olave",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 7.0,
+      "reason": ""
+    },
+    {
+      "player": "Christian McCaffrey",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 37.0,
+      "reason": ""
+    },
+    {
+      "player": "Christian McCaffrey",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 3.0,
+      "reason": ""
+    },
+    {
+      "player": "Christian Watson",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 48.0,
+      "reason": ""
+    },
+    {
+      "player": "Christian Watson",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 6.0,
+      "reason": ""
+    },
+    {
+      "player": "Chuba Hubbard",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 21.0,
+      "reason": ""
+    },
+    {
+      "player": "Chuba Hubbard",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 2.0,
+      "reason": ""
+    },
+    {
+      "player": "Colby Parkinson",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 43.0,
+      "reason": ""
+    },
+    {
+      "player": "Colby Parkinson",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 4.0,
+      "reason": ""
+    },
+    {
+      "player": "Cooper Kupp",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 2.0,
+      "reason": ""
+    },
+    {
+      "player": "Cooper Kupp",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 1.0,
+      "reason": ""
+    },
+    {
+      "player": "Corey Kiner",
+      "outcome": "rushing_yards",
+      "status": "settled",
+      "actual": 11.0,
+      "reason": ""
+    },
+    {
+      "player": "Courtland Sutton",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 15.0,
+      "reason": ""
+    },
+    {
+      "player": "Courtland Sutton",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 2.0,
+      "reason": ""
+    },
+    {
+      "player": "D'Andre Swift",
+      "outcome": "receiving_yards",
+      "status": "unavailable",
+      "actual": null,
+      "reason": "no receiving_yards row for D'Andre Swift in week 14 (inactive, bye, or name mismatch)"
+    },
+    {
+      "player": "D'Andre Swift",
+      "outcome": "receptions",
+      "status": "unavailable",
+      "actual": null,
+      "reason": "no receptions row for D'Andre Swift in week 14 (inactive, bye, or name mismatch)"
+    },
+    {
+      "player": "D'Andre Swift",
+      "outcome": "rushing_yards",
+      "status": "unavailable",
+      "actual": null,
+      "reason": "no rushing_yards row for D'Andre Swift in week 14 (inactive, bye, or name mismatch)"
+    },
+    {
+      "player": "DJ Moore",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 98.0,
+      "reason": ""
+    },
+    {
+      "player": "DJ Moore",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 7.0,
+      "reason": ""
+    },
+    {
+      "player": "DK Metcalf",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 91.0,
+      "reason": ""
+    },
+    {
+      "player": "DK Metcalf",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 3.0,
+      "reason": ""
+    },
+    {
+      "player": "Dalton Kincaid",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 38.0,
+      "reason": ""
+    },
+    {
+      "player": "Dalton Kincaid",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 4.0,
+      "reason": ""
+    },
+    {
+      "player": "Dalton Schultz",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 31.0,
+      "reason": ""
+    },
+    {
+      "player": "Dalton Schultz",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 3.0,
+      "reason": ""
+    },
+    {
+      "player": "Daniel Bellinger",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 3.0,
+      "reason": ""
+    },
+    {
+      "player": "Darius Cooper",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 2.0,
+      "reason": ""
+    },
+    {
+      "player": "Darius Cooper",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 2.0,
+      "reason": ""
+    },
+    {
+      "player": "Darnell Washington",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 6.0,
+      "reason": ""
+    },
+    {
+      "player": "Darnell Washington",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 1.0,
+      "reason": ""
+    },
+    {
+      "player": "Darren Waller",
+      "outcome": "receiving_yards",
+      "status": "unavailable",
+      "actual": null,
+      "reason": "no receiving_yards row for Darren Waller in week 14 (inactive, bye, or name mismatch)"
+    },
+    {
+      "player": "Darren Waller",
+      "outcome": "receptions",
+      "status": "unavailable",
+      "actual": null,
+      "reason": "no receptions row for Darren Waller in week 14 (inactive, bye, or name mismatch)"
+    },
+    {
+      "player": "David Njoku",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 24.0,
+      "reason": ""
+    },
+    {
+      "player": "David Njoku",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 2.0,
+      "reason": ""
+    },
+    {
+      "player": "Dawson Knox",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 6.0,
+      "reason": ""
+    },
+    {
+      "player": "Dawson Knox",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 2.0,
+      "reason": ""
+    },
+    {
+      "player": "DeMario Douglas",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 51.0,
+      "reason": ""
+    },
+    {
+      "player": "DeMario Douglas",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 3.0,
+      "reason": ""
+    },
+    {
+      "player": "DeVonta Smith",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 0.0,
+      "reason": ""
+    },
+    {
+      "player": "Denzel Boston",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 12.0,
+      "reason": ""
+    },
+    {
+      "player": "Denzel Boston",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 2.0,
+      "reason": ""
+    },
+    {
+      "player": "Derrick Henry",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 0.0,
+      "reason": ""
+    },
+    {
+      "player": "Derrick Henry",
+      "outcome": "rushing_yards",
+      "status": "settled",
+      "actual": 26.0,
+      "reason": ""
+    },
+    {
+      "player": "Devaughn Vele",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 31.0,
+      "reason": ""
+    },
+    {
+      "player": "Devaughn Vele",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 3.0,
+      "reason": ""
+    },
+    {
+      "player": "Eli Raridon",
+      "outcome": "receiving_yards",
+      "status": "unavailable",
+      "actual": null,
+      "reason": "no receiving_yards row for Eli Raridon in week 14 (inactive, bye, or name mismatch)"
+    },
+    {
+      "player": "Eli Raridon",
+      "outcome": "receptions",
+      "status": "unavailable",
+      "actual": null,
+      "reason": "no receptions row for Eli Raridon in week 14 (inactive, bye, or name mismatch)"
+    },
+    {
+      "player": "Elic Ayomanor",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 38.0,
+      "reason": ""
+    },
+    {
+      "player": "Elic Ayomanor",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 4.0,
+      "reason": ""
+    },
+    {
+      "player": "Emeka Egbuka",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 39.0,
+      "reason": ""
+    },
+    {
+      "player": "Emeka Egbuka",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 5.0,
+      "reason": ""
+    },
+    {
+      "player": "Evan Engram",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 27.0,
+      "reason": ""
+    },
+    {
+      "player": "Evan Engram",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 1.0,
+      "reason": ""
+    },
+    {
+      "player": "Fernando Mendoza",
+      "outcome": "passing_tds",
+      "status": "settled",
+      "actual": 0.0,
+      "reason": ""
+    },
+    {
+      "player": "Garrett Wilson",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 46.0,
+      "reason": ""
+    },
+    {
+      "player": "Garrett Wilson",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 5.0,
+      "reason": ""
+    },
+    {
+      "player": "Gavin Bartholomew",
+      "outcome": "receiving_yards",
+      "status": "unavailable",
+      "actual": null,
+      "reason": "no receiving_yards row for Gavin Bartholomew in week 14 (inactive, bye, or name mismatch)"
+    },
+    {
+      "player": "Gavin Bartholomew",
+      "outcome": "receptions",
+      "status": "unavailable",
+      "actual": null,
+      "reason": "no receptions row for Gavin Bartholomew in week 14 (inactive, bye, or name mismatch)"
+    },
+    {
+      "player": "Geno Smith",
+      "outcome": "passing_tds",
+      "status": "settled",
+      "actual": 1.0,
+      "reason": ""
+    },
+    {
+      "player": "Geno Smith",
+      "outcome": "passing_yards",
+      "status": "settled",
+      "actual": 171.0,
+      "reason": ""
+    },
+    {
+      "player": "George Kittle",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 20.0,
+      "reason": ""
+    },
+    {
+      "player": "George Kittle",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 3.0,
+      "reason": ""
+    },
+    {
+      "player": "Germie Bernard",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 26.0,
+      "reason": ""
+    },
+    {
+      "player": "Germie Bernard",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 3.0,
+      "reason": ""
+    },
+    {
+      "player": "Gunnar Helm",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 63.0,
+      "reason": ""
+    },
+    {
+      "player": "Hunter Henry",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 43.0,
+      "reason": ""
+    },
+    {
+      "player": "Hunter Henry",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 3.0,
+      "reason": ""
+    },
+    {
+      "player": "Isaiah Likely",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 66.0,
+      "reason": ""
+    },
+    {
+      "player": "Isaiah Likely",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 7.0,
+      "reason": ""
+    },
+    {
+      "player": "J.J. McCarthy",
+      "outcome": "passing_tds",
+      "status": "settled",
+      "actual": 1.0,
+      "reason": ""
+    },
+    {
+      "player": "Ja'Kobi Lane",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 80.0,
+      "reason": ""
+    },
+    {
+      "player": "Ja'Kobi Lane",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 3.0,
+      "reason": ""
+    },
+    {
+      "player": "Jacoby Brissett",
+      "outcome": "passing_yards",
+      "status": "settled",
+      "actual": 303.0,
+      "reason": ""
+    },
+    {
+      "player": "Jacory Croskey-Merritt",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 4.0,
+      "reason": ""
+    },
+    {
+      "player": "Jacory Croskey-Merritt",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 1.0,
+      "reason": ""
+    },
+    {
+      "player": "Jacory Croskey-Merritt",
+      "outcome": "rushing_yards",
+      "status": "settled",
+      "actual": 130.0,
+      "reason": ""
+    },
+    {
+      "player": "Jahmyr Gibbs",
+      "outcome": "receiving_yards",
+      "status": "unavailable",
+      "actual": null,
+      "reason": "no receiving_yards row for Jahmyr Gibbs in week 14 (inactive, bye, or name mismatch)"
+    },
+    {
+      "player": "Jahmyr Gibbs",
+      "outcome": "receptions",
+      "status": "unavailable",
+      "actual": null,
+      "reason": "no receptions row for Jahmyr Gibbs in week 14 (inactive, bye, or name mismatch)"
+    },
+    {
+      "player": "Jalen Coker",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 90.0,
+      "reason": ""
+    },
+    {
+      "player": "Jalen Coker",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 8.0,
+      "reason": ""
+    },
+    {
+      "player": "James Cook",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 21.0,
+      "reason": ""
+    },
+    {
+      "player": "James Cook",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 3.0,
+      "reason": ""
+    },
+    {
+      "player": "James Cook",
+      "outcome": "rushing_yards",
+      "status": "settled",
+      "actual": 96.0,
+      "reason": ""
+    },
+    {
+      "player": "Jameson Williams",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 132.0,
+      "reason": ""
+    },
+    {
+      "player": "Jameson Williams",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 6.0,
+      "reason": ""
+    },
+    {
+      "player": "Jared Goff",
+      "outcome": "passing_tds",
+      "status": "settled",
+      "actual": 2.0,
+      "reason": ""
+    },
+    {
+      "player": "Jared Goff",
+      "outcome": "passing_yards",
+      "status": "settled",
+      "actual": 286.0,
+      "reason": ""
+    },
+    {
+      "player": "Jaylen Waddle",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 57.0,
+      "reason": ""
+    },
+    {
+      "player": "Jaylen Waddle",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 4.0,
+      "reason": ""
+    },
+    {
+      "player": "Joe Milton III",
+      "outcome": "passing_tds",
+      "status": "settled",
+      "actual": 0.0,
+      "reason": ""
+    },
+    {
+      "player": "Jonah Coleman",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 0.0,
+      "reason": ""
+    },
+    {
+      "player": "Jonah Coleman",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 1.0,
+      "reason": ""
+    },
+    {
+      "player": "Jonah Coleman",
+      "outcome": "rushing_yards",
+      "status": "settled",
+      "actual": 39.0,
+      "reason": ""
+    },
+    {
+      "player": "Jonathan Taylor",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 28.0,
+      "reason": ""
+    },
+    {
+      "player": "Jonathan Taylor",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 4.0,
+      "reason": ""
+    },
+    {
+      "player": "Jordan Addison",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 60.0,
+      "reason": ""
+    },
+    {
+      "player": "Jordan Addison",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 4.0,
+      "reason": ""
+    },
+    {
+      "player": "Jordan Love",
+      "outcome": "passing_tds",
+      "status": "settled",
+      "actual": 3.0,
+      "reason": ""
+    },
+    {
+      "player": "Jordan Mason",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 2.0,
+      "reason": ""
+    },
+    {
+      "player": "Jordan Mason",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 1.0,
+      "reason": ""
+    },
+    {
+      "player": "Jordan Mason",
+      "outcome": "rushing_yards",
+      "status": "settled",
+      "actual": 38.0,
+      "reason": ""
+    },
+    {
+      "player": "Jordyn Tyson",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 26.0,
+      "reason": ""
+    },
+    {
+      "player": "Jordyn Tyson",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 3.0,
+      "reason": ""
+    },
+    {
+      "player": "Josh Allen",
+      "outcome": "passing_tds",
+      "status": "settled",
+      "actual": 4.0,
+      "reason": ""
+    },
+    {
+      "player": "Josh Allen",
+      "outcome": "passing_yards",
+      "status": "settled",
+      "actual": 256.0,
+      "reason": ""
+    },
+    {
+      "player": "Josh Jacobs",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 15.0,
+      "reason": ""
+    },
+    {
+      "player": "Josh Jacobs",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 3.0,
+      "reason": ""
+    },
+    {
+      "player": "Josh Jacobs",
+      "outcome": "rushing_yards",
+      "status": "settled",
+      "actual": 76.0,
+      "reason": ""
+    },
+    {
+      "player": "Justice Hill",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 15.0,
+      "reason": ""
+    },
+    {
+      "player": "Justice Hill",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 3.0,
+      "reason": ""
+    },
+    {
+      "player": "Justice Hill",
+      "outcome": "rushing_yards",
+      "status": "settled",
+      "actual": 84.0,
+      "reason": ""
+    },
+    {
+      "player": "Juwan Johnson",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 70.0,
+      "reason": ""
+    },
+    {
+      "player": "Juwan Johnson",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 6.0,
+      "reason": ""
+    },
+    {
+      "player": "KC Concepcion",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 79.0,
+      "reason": ""
+    },
+    {
+      "player": "KC Concepcion",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 9.0,
+      "reason": ""
+    },
+    {
+      "player": "Kaleb Johnson",
+      "outcome": "rushing_yards",
+      "status": "unavailable",
+      "actual": null,
+      "reason": "no rushing_yards row for Kaleb Johnson in week 14 (inactive, bye, or name mismatch)"
+    },
+    {
+      "player": "Kalif Raymond",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 55.0,
+      "reason": ""
+    },
+    {
+      "player": "Kalif Raymond",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 4.0,
+      "reason": ""
+    },
+    {
+      "player": "Keaton Mitchell",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 0.0,
+      "reason": ""
+    },
+    {
+      "player": "Keaton Mitchell",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 0.0,
+      "reason": ""
+    },
+    {
+      "player": "Keaton Mitchell",
+      "outcome": "rushing_yards",
+      "status": "settled",
+      "actual": 0.0,
+      "reason": ""
+    },
+    {
+      "player": "Kenyon Sadiq",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 24.0,
+      "reason": ""
+    },
+    {
+      "player": "Kenyon Sadiq",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 2.0,
+      "reason": ""
+    },
+    {
+      "player": "Keon Coleman",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 15.0,
+      "reason": ""
+    },
+    {
+      "player": "Khalil Shakir",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 68.0,
+      "reason": ""
+    },
+    {
+      "player": "Kirk Cousins",
+      "outcome": "passing_tds",
+      "status": "settled",
+      "actual": 0.0,
+      "reason": ""
+    },
+    {
+      "player": "Kirk Cousins",
+      "outcome": "passing_yards",
+      "status": "settled",
+      "actual": 266.0,
+      "reason": ""
+    },
+    {
+      "player": "Konata Mumpfield",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 47.0,
+      "reason": ""
+    },
+    {
+      "player": "Kyle Monangai",
+      "outcome": "rushing_yards",
+      "status": "settled",
+      "actual": 82.0,
+      "reason": ""
+    },
+    {
+      "player": "Kyle Pitts",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 28.0,
+      "reason": ""
+    },
+    {
+      "player": "Kyle Pitts",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 4.0,
+      "reason": ""
+    },
+    {
+      "player": "Kyren Williams",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 0.0,
+      "reason": ""
+    },
+    {
+      "player": "Kyren Williams",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 0.0,
+      "reason": ""
+    },
+    {
+      "player": "Kyren Williams",
+      "outcome": "rushing_yards",
+      "status": "settled",
+      "actual": 35.0,
+      "reason": ""
+    },
+    {
+      "player": "Laquon Treadwell",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 56.0,
+      "reason": ""
+    },
+    {
+      "player": "Laquon Treadwell",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 5.0,
+      "reason": ""
+    },
+    {
+      "player": "Luther Burden III",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 61.0,
+      "reason": ""
+    },
+    {
+      "player": "Luther Burden III",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 2.0,
+      "reason": ""
+    },
+    {
+      "player": "Mack Hollins",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 14.0,
+      "reason": ""
+    },
+    {
+      "player": "Mack Hollins",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 2.0,
+      "reason": ""
+    },
+    {
+      "player": "Makai Lemon",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 47.0,
+      "reason": ""
+    },
+    {
+      "player": "Makai Lemon",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 4.0,
+      "reason": ""
+    },
+    {
+      "player": "Mark Andrews",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 19.0,
+      "reason": ""
+    },
+    {
+      "player": "Mark Andrews",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 2.0,
+      "reason": ""
+    },
+    {
+      "player": "Marvin Harrison Jr.",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 38.0,
+      "reason": ""
+    },
+    {
+      "player": "Marvin Harrison Jr.",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 5.0,
+      "reason": ""
+    },
+    {
+      "player": "Mason Rudolph",
+      "outcome": "passing_tds",
+      "status": "settled",
+      "actual": 0.0,
+      "reason": ""
+    },
+    {
+      "player": "Mason Taylor",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 54.0,
+      "reason": ""
+    },
+    {
+      "player": "Mason Taylor",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 4.0,
+      "reason": ""
+    },
+    {
+      "player": "Matthew Golden",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 4.0,
+      "reason": ""
+    },
+    {
+      "player": "Matthew Hibner",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 47.0,
+      "reason": ""
+    },
+    {
+      "player": "Matthew Hibner",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 2.0,
+      "reason": ""
+    },
+    {
+      "player": "Matthew Stafford",
+      "outcome": "passing_tds",
+      "status": "settled",
+      "actual": 0.0,
+      "reason": ""
+    },
+    {
+      "player": "Matthew Stafford",
+      "outcome": "passing_yards",
+      "status": "settled",
+      "actual": 236.0,
+      "reason": ""
+    },
+    {
+      "player": "Mike Evans",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 18.0,
+      "reason": ""
+    },
+    {
+      "player": "Mike Evans",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 1.0,
+      "reason": ""
+    },
+    {
+      "player": "Mike Washington Jr.",
+      "outcome": "rushing_yards",
+      "status": "settled",
+      "actual": 58.0,
+      "reason": ""
+    },
+    {
+      "player": "Nico Collins",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 83.0,
+      "reason": ""
+    },
+    {
+      "player": "Nico Collins",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 7.0,
+      "reason": ""
+    },
+    {
+      "player": "Noah Fant",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 0.0,
+      "reason": ""
+    },
+    {
+      "player": "Omarion Hampton",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 7.0,
+      "reason": ""
+    },
+    {
+      "player": "Omarion Hampton",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 1.0,
+      "reason": ""
+    },
+    {
+      "player": "Pat Freiermuth",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 52.0,
+      "reason": ""
+    },
+    {
+      "player": "Pat Freiermuth",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 4.0,
+      "reason": ""
+    },
+    {
+      "player": "Quentin Johnston",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 136.0,
+      "reason": ""
+    },
+    {
+      "player": "Quentin Johnston",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 5.0,
+      "reason": ""
+    },
+    {
+      "player": "RJ Harvey",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 66.0,
+      "reason": ""
+    },
+    {
+      "player": "RJ Harvey",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 7.0,
+      "reason": ""
+    },
+    {
+      "player": "RJ Harvey",
+      "outcome": "rushing_yards",
+      "status": "settled",
+      "actual": 15.0,
+      "reason": ""
+    },
+    {
+      "player": "Rashid Shaheed",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 17.0,
+      "reason": ""
+    },
+    {
+      "player": "Rashid Shaheed",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 2.0,
+      "reason": ""
+    },
+    {
+      "player": "Rashod Bateman",
+      "outcome": "receiving_yards",
+      "status": "unavailable",
+      "actual": null,
+      "reason": "no receiving_yards row for Rashod Bateman in week 14 (inactive, bye, or name mismatch)"
+    },
+    {
+      "player": "Rashod Bateman",
+      "outcome": "receptions",
+      "status": "unavailable",
+      "actual": null,
+      "reason": "no receptions row for Rashod Bateman in week 14 (inactive, bye, or name mismatch)"
+    },
+    {
+      "player": "Ray Davis",
+      "outcome": "rushing_yards",
+      "status": "settled",
+      "actual": 6.0,
+      "reason": ""
+    },
+    {
+      "player": "Rhamondre Stevenson",
+      "outcome": "rushing_yards",
+      "status": "settled",
+      "actual": 34.0,
+      "reason": ""
+    },
+    {
+      "player": "Rome Odunze",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 4.0,
+      "reason": ""
+    },
+    {
+      "player": "Romeo Doubs",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 54.0,
+      "reason": ""
+    },
+    {
+      "player": "Romeo Doubs",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 4.0,
+      "reason": ""
+    },
+    {
+      "player": "Sam Darnold",
+      "outcome": "passing_tds",
+      "status": "settled",
+      "actual": 5.0,
+      "reason": ""
+    },
+    {
+      "player": "Sam Darnold",
+      "outcome": "passing_yards",
+      "status": "settled",
+      "actual": 234.0,
+      "reason": ""
+    },
+    {
+      "player": "Sam LaPorta",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 28.0,
+      "reason": ""
+    },
+    {
+      "player": "Sam LaPorta",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 3.0,
+      "reason": ""
+    },
+    {
+      "player": "Sam Roush",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 28.0,
+      "reason": ""
+    },
+    {
+      "player": "Sam Roush",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 1.0,
+      "reason": ""
+    },
+    {
+      "player": "Saquon Barkley",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 8.0,
+      "reason": ""
+    },
+    {
+      "player": "Saquon Barkley",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 1.0,
+      "reason": ""
+    },
+    {
+      "player": "Saquon Barkley",
+      "outcome": "rushing_yards",
+      "status": "settled",
+      "actual": 43.0,
+      "reason": ""
+    },
+    {
+      "player": "Savion Williams",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 34.0,
+      "reason": ""
+    },
+    {
+      "player": "Savion Williams",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 3.0,
+      "reason": ""
+    },
+    {
+      "player": "Stefon Diggs",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 48.0,
+      "reason": ""
+    },
+    {
+      "player": "Stefon Diggs",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 4.0,
+      "reason": ""
+    },
+    {
+      "player": "T.J. Hockenson",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 48.0,
+      "reason": ""
+    },
+    {
+      "player": "T.J. Hockenson",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 5.0,
+      "reason": ""
+    },
+    {
+      "player": "Tai Felton",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 0.0,
+      "reason": ""
+    },
+    {
+      "player": "Tai Felton",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 0.0,
+      "reason": ""
+    },
+    {
+      "player": "Tank Dell",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 30.0,
+      "reason": ""
+    },
+    {
+      "player": "Tank Dell",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 3.0,
+      "reason": ""
+    },
+    {
+      "player": "Ted Hurst III",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 75.0,
+      "reason": ""
+    },
+    {
+      "player": "Ted Hurst III",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 6.0,
+      "reason": ""
+    },
+    {
+      "player": "Tetairoa McMillan",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 5.0,
+      "reason": ""
+    },
+    {
+      "player": "Tommy DeVito",
+      "outcome": "passing_tds",
+      "status": "settled",
+      "actual": 0.0,
+      "reason": ""
+    },
+    {
+      "player": "Tommy Tremble",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 87.0,
+      "reason": ""
+    },
+    {
+      "player": "Tommy Tremble",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 5.0,
+      "reason": ""
+    },
+    {
+      "player": "Tony Pollard",
+      "outcome": "anytime_td",
+      "status": "settled",
+      "actual": 2.0,
+      "reason": ""
+    },
+    {
+      "player": "Tony Pollard",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 16.0,
+      "reason": ""
+    },
+    {
+      "player": "Tony Pollard",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 5.0,
+      "reason": ""
+    },
+    {
+      "player": "Travis Etienne",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 37.0,
+      "reason": ""
+    },
+    {
+      "player": "Travis Etienne",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 3.0,
+      "reason": ""
+    },
+    {
+      "player": "Travis Etienne",
+      "outcome": "rushing_yards",
+      "status": "settled",
+      "actual": 22.0,
+      "reason": ""
+    },
+    {
+      "player": "Tre Harris",
+      "outcome": "receiving_yards",
+      "status": "unavailable",
+      "actual": null,
+      "reason": "no receiving_yards row for Tre Harris in week 14 (inactive, bye, or name mismatch)"
+    },
+    {
+      "player": "Tre Harris",
+      "outcome": "receptions",
+      "status": "unavailable",
+      "actual": null,
+      "reason": "no receptions row for Tre Harris in week 14 (inactive, bye, or name mismatch)"
+    },
+    {
+      "player": "Tre Tucker",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 5.0,
+      "reason": ""
+    },
+    {
+      "player": "Trevor Lawrence",
+      "outcome": "passing_tds",
+      "status": "settled",
+      "actual": 1.0,
+      "reason": ""
+    },
+    {
+      "player": "Trevor Lawrence",
+      "outcome": "passing_yards",
+      "status": "settled",
+      "actual": 175.0,
+      "reason": ""
+    },
+    {
+      "player": "Treylon Burks",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 0.0,
+      "reason": ""
+    },
+    {
+      "player": "Treylon Burks",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 0.0,
+      "reason": ""
+    },
+    {
+      "player": "Tucker Kraft",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 47.0,
+      "reason": ""
+    },
+    {
+      "player": "Tucker Kraft",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 4.0,
+      "reason": ""
+    },
+    {
+      "player": "Tutu Atwell",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 48.0,
+      "reason": ""
+    },
+    {
+      "player": "Tutu Atwell",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 3.0,
+      "reason": ""
+    },
+    {
+      "player": "Ty Johnson",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 0.0,
+      "reason": ""
+    },
+    {
+      "player": "Ty Johnson",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 1.0,
+      "reason": ""
+    },
+    {
+      "player": "Ty Johnson",
+      "outcome": "rushing_yards",
+      "status": "settled",
+      "actual": 1.0,
+      "reason": ""
+    },
+    {
+      "player": "Tyler Higbee",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 37.0,
+      "reason": ""
+    },
+    {
+      "player": "Tyler Higbee",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 3.0,
+      "reason": ""
+    },
+    {
+      "player": "Tyler Warren",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 34.0,
+      "reason": ""
+    },
+    {
+      "player": "Tyler Warren",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 3.0,
+      "reason": ""
+    },
+    {
+      "player": "Woody Marks",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 15.0,
+      "reason": ""
+    },
+    {
+      "player": "Woody Marks",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 3.0,
+      "reason": ""
+    },
+    {
+      "player": "Woody Marks",
+      "outcome": "rushing_yards",
+      "status": "settled",
+      "actual": 40.0,
+      "reason": ""
+    },
+    {
+      "player": "Xavier Hutchinson",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 47.0,
+      "reason": ""
+    },
+    {
+      "player": "Xavier Hutchinson",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 6.0,
+      "reason": ""
+    },
+    {
+      "player": "Xavier Restrepo",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 19.0,
+      "reason": ""
+    },
+    {
+      "player": "Xavier Smith",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 12.0,
+      "reason": ""
+    },
+    {
+      "player": "Xavier Smith",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 2.0,
+      "reason": ""
+    },
+    {
+      "player": "Zach Charbonnet",
+      "outcome": "receiving_yards",
+      "status": "settled",
+      "actual": 24.0,
+      "reason": ""
+    },
+    {
+      "player": "Zach Charbonnet",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 2.0,
+      "reason": ""
+    },
+    {
+      "player": "Zach Charbonnet",
+      "outcome": "rushing_yards",
+      "status": "settled",
+      "actual": 65.0,
+      "reason": ""
+    },
+    {
+      "player": "Zavion Thomas",
+      "outcome": "receiving_yards",
+      "status": "unavailable",
+      "actual": null,
+      "reason": "no receiving_yards row for Zavion Thomas in week 14 (inactive, bye, or name mismatch)"
+    },
+    {
+      "player": "Zavion Thomas",
+      "outcome": "receptions",
+      "status": "unavailable",
+      "actual": null,
+      "reason": "no receptions row for Zavion Thomas in week 14 (inactive, bye, or name mismatch)"
+    },
+    {
+      "player": "Zay Flowers",
+      "outcome": "receptions",
+      "status": "settled",
+      "actual": 4.0,
+      "reason": ""
+    }
+  ]
+}
