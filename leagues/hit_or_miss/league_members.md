@@ -1,19 +1,23 @@
 # Hit or Miss - League Members
 
-| Name | Position | Email | Phone
-|---|:---:|:---:|:---:|
-| Adam Wieberg | League Manager | [redacted] | [redacted] |
-| Connor Hanna | - | [redacted] | - |
-| Michael Hillstrom | VP of League Management | [redacted] | - |
-| Sam Wieberg | League Ambassador | [redacted] | - |
-| Bobby Jaegers | - | [redacted] | - |
-| Chris Buschjost | - | - | - |
-| Nick Bax | - | [redacted] | - |
-| Cody Schwartz | - | [redacted] | - |
-| Jasenko | - | [redacted] | - |
-| Dakota Graham | - | [redacted] | - |
-| Michael Duren | - | - | - |
-| Brandon | - | - | - |
+<!-- BEGIN GENERATED members: edit internal/league/managers.json or data/history.json and run `leaguectl docs` -->
+| Name | Sleeper | Position |
+|---|---|:---:|
+| Adam Wieberg | `wubrg222` | League Manager |
+| Michael Hillstrom | `mahills1` | VP of League Management |
+| Sam Wieberg | `SamuelWieberg` | League Ambassador |
+| Ben | `Smallville07` | - |
+| Bobby Jaegers | `bjaegers90` | - |
+| Brandon | `Brandon1701` | - |
+| Connor Hanna | `cajunkajunk77` | - |
+| Dakota Graham | `Dakota41` | - |
+| Darin | `PasswordIsTaco55` | - |
+| Greg | `gdims` | - |
+| Jasenko Hosic | `jhosic` | - |
+| Jasmin | `kokusho4445` | - |
+
+Former members: Chris Buschjost, Cody Schwartz, Dan Felty, Locke Thompson, Mark Ausley, Matt Delaney, Michael Duren, Nick Bax, Ryan Birmingham, Sai Inampudi.
+<!-- END GENERATED members -->
 
 ## Team Requirements
 
@@ -65,17 +69,19 @@ They suck.
 
 ## League Roles History
 
-| Year | League Manager | -Money Collector- | League Ambassador | Poll Master | Bookie | VP |
+<!-- BEGIN GENERATED roles-history: edit internal/league/managers.json or data/history.json and run `leaguectl docs` -->
+| Year | League Manager | Money Collector | League Ambassador | Poll Master | Bookie | VP |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-|2014 | Adam Wieberg | Adam Wieberg | - | - | - | - |
-|2015 | Matt Delaney / Adam Wieberg | Matt Delaney | - | - | - | - |
-|2016 | Adam Wieberg | Adam Wieberg | - | Chris Bushjost | - | - |
-|2017 | Adam Wieberg | Adam Wieberg | Dan Felty | Chris Bushjost | Connor Hanna | - |
-|2018 | Adam Wieberg | Adam Wieberg | Dan Felty | Chris Bushjost | Connor Hanna | Michael Hillstrom |
-|2019 | Adam Wieberg | - | Dan Felty | - | Connor Hanna | Michael Hillstrom |
-|2020 | Adam Wieberg | - | Dan Felty | - | Connor Hanna | Michael Hillstrom |
-|2021 | Adam Wieberg | - | - | - | - | Michael Hillstrom |
-|2022 | Adam Wieberg | - | Samuel Wieberg | - | - | Michael Hillstrom |
+| 2014 | Adam Wieberg | Adam Wieberg | - | - | - | - |
+| 2015 | Matt Delaney / Adam Wieberg | Matt Delaney | - | - | - | - |
+| 2016 | Adam Wieberg | Adam Wieberg | - | Chris Bushjost | - | - |
+| 2017 | Adam Wieberg | Adam Wieberg | Dan Felty | Chris Bushjost | Connor Hanna | - |
+| 2018 | Adam Wieberg | Adam Wieberg | Dan Felty | Chris Bushjost | Connor Hanna | Michael Hillstrom |
+| 2019 | Adam Wieberg | - | Dan Felty | - | Connor Hanna | Michael Hillstrom |
+| 2020 | Adam Wieberg | - | Dan Felty | - | Connor Hanna | Michael Hillstrom |
+| 2021 | Adam Wieberg | - | - | - | - | Michael Hillstrom |
+| 2022 | Adam Wieberg | - | Samuel Wieberg | - | - | Michael Hillstrom |
+<!-- END GENERATED roles-history -->
 
 [main][main] - [top][top] - [previous][previous] - [next][next]
 

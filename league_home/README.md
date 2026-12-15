@@ -54,18 +54,27 @@ see Phase 8 below.)
   (`cmd/leagueweb/static`) that fetches and renders it, both embedded into
   one binary the same way `data/*.json` is.
 - `data/history.json` — hand-maintained award and league-role history
-  (2014-2022), transcribed from `../leagues/hit_or_miss/league_fees_and_dues.md` and
-  `../leagues/hit_or_miss/league_members.md`. Embedded into the binary at build time.
+  (2014-2022). The awards were transcribed from
+  `../leagues/hit_or_miss/league_fees_and_dues.md`; the roles are the source
+  for `../leagues/hit_or_miss/league_members.md`'s roles-history table.
+  Embedded into the binary at build time.
 - `data/rules.json` — current-season ruleset (roster slots, keepers,
   waivers, draft, trade deadline, playoffs, governance), transcribed from
   `../leagues/hit_or_miss/rosters.md`, `../leagues/hit_or_miss/draft.md`, `../leagues/hit_or_miss/league_fees_and_dues.md` and
   `../leagues/hit_or_miss/policies_and_procedures.md`. Holds today's rules only, not a
   history of past changes. Embedded into the binary at build time.
-- `data/managers.json` — every manager who's ever owned a team, past and
-  present, with name-spelling aliases (e.g. "Chris Bushjost" /
-  "Chris Buschjost") so history and Sleeper data can be joined to one
-  stable identity regardless of which spelling/season used. Transcribed
-  from `../leagues/hit_or_miss/league_members.md` plus the variants in `data/history.json`.
+- `internal/league/managers.json` — the single source of truth for who
+  owns what: every manager who's ever owned a team, past and present, with
+  their Sleeper user ID and handle, the short name the league uses ("Bob"),
+  and name-spelling aliases (e.g. "Chris Bushjost" / "Chris Buschjost"), so
+  history and Sleeper data join to one stable identity regardless of which
+  spelling or season is used, and each member's current league office.
+  Core, the draft room, and the season reviews all read it; a new member or
+  a renamed handle is edited here only. `leaguectl docs` regenerates the
+  member and roles-history tables in
+  `../leagues/hit_or_miss/league_members.md` from it and `data/history.json`,
+  and `go test` fails if that doc has drifted. Contact details are
+  deliberately not kept here or in the doc: the repo is public.
 - `data/announcements.json`, `data/schedule.json`, `data/rivalries.json`
   — see Status below; these are placeholder/example data or intentionally
   empty pending a real source.
@@ -87,7 +96,7 @@ Phase 5 below.
 
 **Phase 3 (done, schema + placeholder/mock data):** `Managers`,
 `Announcements`, `Schedule`, `Rivalries`. `Managers` is real, curated data
-(see `data/managers.json` above). The other three ship with the schema
+(see `internal/league/managers.json` above). The other three ship with the schema
 and a working `leaguectl` command, but not real data yet, since each
 needs something this environment doesn't have:
 - `Announcements` — example entries only; there's no real feed to
@@ -163,7 +172,9 @@ validate against.
   numeric player ID only; resolving it to a name needs a separate lookup
   against ESPN's player database, not yet implemented
 - Rivalries sync job (the actual computation described above)
-- Recap archive (revisiting later, per league discussion)
+- Recap archive (revisiting later, per league discussion). The season
+  review above writes a year in review per season; weekly recaps are not
+  generated.
 - Side pots (revisiting later, per league discussion)
 - Weekly touchdown leaders/highlights — `../archive/python/get_touchdowns.py`
   did this against the Sleeper API directly; a `leaguectl`/`leagueweb`
@@ -204,6 +215,50 @@ go test ./...
 
 The Sleeper client and core package are tested against `httptest` fixtures
 rather than the live API, so `go test` works offline.
+
+## Season review (year in review)
+
+The year in review is built in three layers, so every number in it can be
+checked on its own before it is published:
+
+1. **Snapshot.** `leaguectl pull` archives a season's Sleeper data —
+   league settings, users, rosters, every scored week's matchups (bench
+   included) and transactions, the draft's picks and keepers, the brackets,
+   and the players involved — to `../leagues/hit_or_miss/seasons/<season>/`
+   (`internal/season`). Reviews read this, not the live API, so they are
+   reproducible. Pull again to extend it; pass `-league` for a past season.
+2. **Reports.** Each is a pure function of the snapshot in
+   `internal/review`, with its own command:
+   - `leaguectl awards` — Points Farmer, The Taco, Lady Luck, The Strong
+     Man, The Eli, each with a runner-up. Awards decided in the playoffs
+     (champion, Scrub Life, toilet bowl, Sack-O) are left to the playoff
+     review.
+   - `leaguectl luck` — head-to-head record against the all-play record,
+     expected wins, wins below and losses above the weekly median, and
+     strength of schedule.
+   Every command checks its computed records and points against the ones
+   Sleeper stores on each roster and warns on any mismatch.
+3. **Recap.** `leaguectl recap` runs every report and renders
+   `../leagues/hit_or_miss/recaps/templates/year-in-review.md.tmpl` into
+   `../leagues/hit_or_miss/recaps/<season>/year-in-review.md`. The template
+   is a plain file read at run time: edit the wording and re-run, no
+   rebuild. `go test` renders it against a fixture season, so a template
+   edit that names a missing field fails there first.
+
+```sh
+cd league_home/app
+go build -o leaguectl ./cmd/leaguectl
+./leaguectl pull                  # current season; -league ID for another
+./leaguectl awards                # -season 2026 (default: latest pulled)
+./leaguectl luck
+./leaguectl recap                 # -out - to print instead of writing
+```
+
+The review covers the regular season only (weeks before Sleeper's
+`playoff_week_start`), and `recap` refuses to render until every regular
+season week is in the snapshot. Lineup efficiency, draft and keeper value,
+waivers and trades, and weekly extremes are planned as further reports
+on the same snapshot.
 
 ## Running ESPN history commands
 

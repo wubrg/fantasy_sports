@@ -280,7 +280,7 @@ func loadStatic(leagueID, draftID, configDir, dataDir, ownerID string, baseline 
 	// still works for every owner who declares an actual player, since a
 	// player's roster settles his owner on its own.
 	s.ownerNameByID, s.ownerIDByName = map[string]string{}, map[string]string{}
-	if owners, err := draft.LoadOwners(filepath.Join(cfg, ownersFile)); err == nil {
+	if owners, err := draft.LeagueOwners(); err == nil {
 		if users, err := c.Users(leagueID); err == nil {
 			for _, u := range users {
 				name := owners[strings.ToLower(u.DisplayName)]
@@ -315,7 +315,7 @@ func loadStatic(leagueID, draftID, configDir, dataDir, ownerID string, baseline 
 			id := s.ownerIDByName[strings.ToLower(lk.Owner)]
 			if id == "" {
 				s.warnings = append(s.warnings, fmt.Sprintf(
-					"keeper locks: %q keeps nobody, but no such owner — check the spelling against owners.csv", lk.Owner))
+					"keeper locks: %q keeps nobody, but no such owner — check the spelling against the short names in internal/league/managers.json", lk.Owner))
 				continue
 			}
 			s.declaredOwners[id] = true
@@ -1058,7 +1058,7 @@ func (s *staticData) heldRoster(ownerID string) []draft.RosterSpot {
 // forgetKeepers empties everything this board knows about keepers, because a
 // mock has none.
 //
-// The files that decide them — owners.csv, rulings.csv, keeper-locks.csv —
+// The files that decide them — managers.json, rulings.csv, keeper-locks.csv —
 // are keyed to the real league, and a *league* mock resolves every one of them
 // while Sleeper hands all twelve teams a flat budget and the whole pool. Left
 // in, they deduct money nobody has spent, take players off a board where they

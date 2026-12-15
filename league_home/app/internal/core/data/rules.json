@@ -31,8 +31,8 @@
   },
   "trade_deadline_week": 10,
   "playoffs": [
-    {"league_size": 10, "start_week": 14, "end_week": 17, "playoff_teams": 4, "bye_teams": 2},
-    {"league_size": 12, "start_week": 14, "end_week": 17, "playoff_teams": 6, "bye_teams": 2}
+    {"league_size": 10, "start_week": 15, "end_week": 17, "playoff_teams": 4, "bye_teams": 2},
+    {"league_size": 12, "start_week": 15, "end_week": 17, "playoff_teams": 6, "bye_teams": 2}
   ],
   "governance": {
     "roles": ["League Manager", "VP of League Management", "League Ambassador", "Bookkeeper", "League Fool"],

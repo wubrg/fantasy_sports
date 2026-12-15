@@ -1,0 +1,77 @@
+{{- /*
+  Year in review template, rendered by `leaguectl recap`.
+
+  Every value comes from a report you can run on its own:
+    .Standings  ->  (computed alongside every report)
+    .Awards     ->  leaguectl awards
+    .Luck       ->  leaguectl luck
+  Edit the wording freely and re-run `leaguectl recap`; no rebuild needed.
+  See internal/review/recap.go for every field and helper available here.
+*/ -}}
+# {{.LeagueName}}: {{.Season}} Year in Review
+
+The {{.Season}} regular season ran {{.Weeks}} weeks across {{.Teams}} teams.
+{{- if .PlaysMedian}} Each week, every team played its scheduled opponent and the league median, for {{mul .Weeks 2}} decisions per team.{{end}}
+The top {{.PlayoffTeams}} advanced to the playoffs, which are reviewed separately.
+
+## Final Regular Season Standings
+
+| Rank | Owner | Team | Record | Head-to-Head | vs. Median | Points For | Points Against |
+|---:|---|---|:---:|:---:|:---:|---:|---:|
+{{- range .Standings}}
+| {{.Rank}} | {{.Team.Owner}} | {{.Team.Name}} | {{.Record}} | {{.H2H}} | {{.Median}} | {{pts .PointsFor}} | {{pts .PointsAgainst}} |
+{{- end}}
+
+{{with index .Standings 0 -}}
+{{.Team.Owner}} finished first at {{.Record}}, with {{pts .PointsFor}} points for.
+{{- end}}
+{{- $cut := index .Standings (add .PlayoffTeams -1)}}
+{{- $out := index .Standings .PlayoffTeams}}
+{{$cut.Team.Owner}} claimed the final playoff position at {{$cut.Record}}
+{{- if eq $cut.Record.Wins $out.Record.Wins}}, holding off {{$out.Team.Owner}} on points for ({{pts $cut.PointsFor}} to {{pts $out.PointsFor}}){{end}}.
+
+## Regular Season Awards
+
+| Award | Criterion | Recipient | Mark | Runner-Up |
+|---|---|---|---:|---|
+{{- range .Awards}}
+| {{.Title}} | {{.Criterion}} | {{owners .Winners}} | {{with index .Winners 0}}{{pts .Value}}{{end}} | {{with .RunnerUp}}{{.Team.Owner}} ({{pts .Value}}){{else}}—{{end}} |
+{{- end}}
+
+{{with $.Award "strong-man" -}}
+{{with index .Winners 0}}The Strong Man was earned in week {{.Week}}, when {{.Team.Owner}} scored {{pts .Value}} points against {{.Opponent.Owner}}.{{end}}
+{{- end}}
+{{with $.Award "eli" -}}
+{{with index .Winners 0}}The Eli was recorded in week {{.Week}}, when {{.Team.Owner}} scored {{pts .Value}} points against {{.Opponent.Owner}}.{{end}}
+{{- end}}
+
+The Grand Champion, The First of the Worst, The Scrub Life, the Toilet Bowl, and the Sack-O are decided in the playoffs.
+
+## Fortune and the Schedule
+
+A head-to-head record reflects both a team's scoring and the opponents its schedule put in front of it.
+To separate the two, each team's weekly score is compared against every other team's score that week.
+The resulting all-play record measures scoring alone; applied to the {{.Weeks}} head-to-head games each team played, it gives the number of wins that scoring was worth.
+The difference between actual and expected wins is attributed to the schedule.
+The median game is excluded, as it is already decided by scoring alone.
+
+| Owner | Head-to-Head | All-Play | Expected Wins | Difference | Wins Below Median | Losses Above Median | Avg. Opponent Rank |
+|---|:---:|:---:|---:|---:|---:|---:|---:|
+{{- range .Luck}}
+| {{.Team.Owner}} | {{.H2H}} | {{.AllPlay}} | {{one .Expected}} | {{signed .Luck}} | {{.LuckyWins}} | {{.UnluckyLosses}} | {{one .AvgOppRank}} |
+{{- end}}
+
+{{with .Luckiest -}}
+{{.Team.Owner}} was the principal beneficiary of the schedule, finishing {{.H2H}} head-to-head on scoring worth {{one .Expected}} wins ({{signed .Luck}}).
+{{- if .LuckyWins}} Of those wins, {{.LuckyWins}} came in weeks the team scored below the league median.{{end}}
+{{- end}}
+{{with .Unluckiest -}}
+{{.Team.Owner}} was the most disadvantaged, finishing {{.H2H}} head-to-head on scoring worth {{one .Expected}} wins ({{signed .Luck}}), with {{pts .PointsAgainst}} points scored against.
+{{- if .UnluckyLosses}} The team lost {{.UnluckyLosses}} {{if eq .UnluckyLosses 1}}game{{else}}games{{end}} in weeks it finished above the median.{{end}}
+{{- end}}
+
+Average opponent rank is the weekly scoring rank of the opponents each team faced, where 1 is that week's highest score; a lower figure indicates a more difficult draw.
+
+---
+
+*Compiled from the league's Sleeper data as of {{date .PulledAt}}. Regular season only, weeks 1–{{.Weeks}}.*

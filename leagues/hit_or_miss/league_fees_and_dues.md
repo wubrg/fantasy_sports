@@ -47,13 +47,13 @@ Those that demonstrate great valor or unparalleled misfortune can still come awa
 
 #### 10 Man League
 
-The playoffs will start in week 14 and end in week 17.
+The playoffs will start in week 15 and end in week 17 (moved back from week 14 when the NFL went to a 17-game schedule).
 
 The top 4 teams will make the playoffs, with the top two teams earning a bye in the first round.
 
 #### 12 Man League
 
-The playoffs will start in week 14 and end in week 17.
+The playoffs will start in week 15 and end in week 17 (moved back from week 14 when the NFL went to a 17-game schedule).
 
 The top 6 teams will make the playoffs, with the top two teams earning a bye in the first round.
 

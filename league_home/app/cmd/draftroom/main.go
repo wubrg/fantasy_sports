@@ -38,9 +38,6 @@ const (
 const (
 	rulingsFile = "rulings.csv"
 	aliasesFile = "aliases.csv"
-	// ownersFile maps Sleeper handles to manager names so reports label a
-	// team by owner and handle rather than by a volatile Sleeper team name.
-	ownersFile = "owners.csv"
 	// preferencesFile holds the personal one-per-offense / no-handcuff filters
 	// that make positional scarcity your own. Absent means the feature is off.
 	preferencesFile = "preferences.yaml"
@@ -227,9 +224,9 @@ func runKeepers(leagueID, configDir, dataDir string, share, declared bool) error
 	}
 
 	teams, budget := auctionShape(c, leagueID)
-	// Owners are optional; without the file a team falls back to its bare
-	// Sleeper handle, which still identifies who it is.
-	owners, err := draft.LoadOwners(filepath.Join(cfg, ownersFile))
+	// Owners come from the league's managers; a handle missing there falls
+	// back to the bare Sleeper handle, which still identifies who it is.
+	owners, err := draft.LeagueOwners()
 	if err != nil {
 		return err
 	}

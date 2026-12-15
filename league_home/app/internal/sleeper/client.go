@@ -8,6 +8,7 @@ package sleeper
 import (
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
 	"strings"
 	"time"
@@ -46,6 +47,13 @@ type League struct {
 	Settings        struct {
 		WaiverBudget     int `json:"waiver_budget"`
 		PlayoffWeekStart int `json:"playoff_week_start"`
+		NumTeams         int `json:"num_teams"`
+		PlayoffTeams     int `json:"playoff_teams"`
+		// LastScoredLeg is the last week Sleeper has finalized scores for.
+		LastScoredLeg int `json:"last_scored_leg"`
+		// LeagueAverageMatch is 1 when each team also plays the league
+		// median every week, which doubles the games in every record.
+		LeagueAverageMatch int `json:"league_average_match"`
 	} `json:"settings"`
 }
 
@@ -103,6 +111,14 @@ type Matchup struct {
 	RosterID  int     `json:"roster_id"`
 	MatchupID int     `json:"matchup_id"`
 	Points    float64 `json:"points"`
+	// Starters lists the player IDs in the starting lineup, in slot order
+	// (see League.RosterPositions); StartersPoints is aligned with it.
+	// Players is every player on the roster that week, starters and bench,
+	// and PlayersPoints scores each of them under the league's settings.
+	Starters       []string           `json:"starters"`
+	StartersPoints []float64          `json:"starters_points"`
+	Players        []string           `json:"players"`
+	PlayersPoints  map[string]float64 `json:"players_points"`
 }
 
 // NFLState describes the current NFL season/week, used to default
@@ -153,6 +169,24 @@ func (c *Client) get(path string, out interface{}) error {
 		return fmt.Errorf("sleeper: GET %s: decoding response: %w", path, err)
 	}
 	return nil
+}
+
+// Raw fetches path and returns the response body as-is, for callers that
+// archive Sleeper's own JSON rather than the subset this client decodes.
+func (c *Client) Raw(path string) ([]byte, error) {
+	resp, err := c.HTTPClient.Get(c.BaseURL + path)
+	if err != nil {
+		return nil, fmt.Errorf("sleeper: GET %s: %w", path, err)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("sleeper: GET %s: unexpected status %d", path, resp.StatusCode)
+	}
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, fmt.Errorf("sleeper: GET %s: reading response: %w", path, err)
+	}
+	return body, nil
 }
 
 // League fetches league settings for leagueID.

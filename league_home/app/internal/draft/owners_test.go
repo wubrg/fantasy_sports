@@ -1,55 +1,35 @@
 package draft
 
 import (
-	"os"
-	"path/filepath"
 	"testing"
+
+	"leaguehome/internal/league"
 )
 
-func TestLoadOwners(t *testing.T) {
-	dir := t.TempDir()
-	path := filepath.Join(dir, "owners.csv")
-	// Mixed case and stray whitespace, to prove both are normalised.
-	body := "handle,owner\nsmallville07,Ben\n  Dakota41 , Dakota \nblankowner,\n"
-	if err := os.WriteFile(path, []byte(body), 0o644); err != nil {
-		t.Fatal(err)
+func TestOwnersFromManagers(t *testing.T) {
+	owners := ownersFrom([]league.Manager{
+		{Name: "Bobby Jaegers", Short: "Bob", Sleeper: []league.SleeperAccount{{UserID: "1", Handle: "bjaegers90"}}},
+		{Name: "Brandon", Sleeper: []league.SleeperAccount{{UserID: "2", Handle: "Brandon1701"}}},
+		{Name: "Dan Felty"}, // former manager, no Sleeper account
+	})
+	if len(owners) != 2 {
+		t.Fatalf("owners = %v, want two handles", owners)
 	}
-
-	owners, err := LoadOwners(path)
-	if err != nil {
-		t.Fatalf("LoadOwners: %v", err)
+	if owners["bjaegers90"] != "Bob" {
+		t.Errorf("short name not used: %v", owners)
 	}
-	if got := owners["smallville07"]; got != "Ben" {
-		t.Errorf("smallville07 = %q, want Ben", got)
-	}
-	// Handle is stored lowercased so lookup is case-insensitive.
-	if got := owners["dakota41"]; got != "Dakota" {
-		t.Errorf("dakota41 = %q, want Dakota", got)
-	}
-	// A row with no owner is skipped rather than mapping to "".
-	if _, ok := owners["blankowner"]; ok {
-		t.Errorf("blankowner should have been skipped")
+	if owners["brandon1701"] != "Brandon" {
+		t.Errorf("handle not lowercased or name not used: %v", owners)
 	}
 }
 
-func TestLoadOwnersMissingFileIsEmpty(t *testing.T) {
-	owners, err := LoadOwners(filepath.Join(t.TempDir(), "nope.csv"))
+func TestLeagueOwnersCoversKeeperLockNames(t *testing.T) {
+	owners, err := LeagueOwners()
 	if err != nil {
-		t.Fatalf("missing file should not error: %v", err)
-	}
-	if len(owners) != 0 {
-		t.Errorf("missing file should yield empty map, got %d entries", len(owners))
-	}
-}
-
-func TestLoadOwnersRejectsMissingColumns(t *testing.T) {
-	dir := t.TempDir()
-	path := filepath.Join(dir, "owners.csv")
-	if err := os.WriteFile(path, []byte("name,team\nBen,smallville07\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := LoadOwners(path); err == nil {
-		t.Fatal("expected an error for a file missing handle/owner columns")
+	if owners["smallville07"] != "Ben" || owners["wubrg222"] != "Adam" {
+		t.Errorf("league owners missing expected handles: %v", owners)
 	}
 }
 
