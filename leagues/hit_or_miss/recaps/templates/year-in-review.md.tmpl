@@ -5,6 +5,10 @@
     .Standings  ->  (computed alongside every report)
     .Awards     ->  leaguectl awards
     .Luck       ->  leaguectl luck
+    .Weekly     ->  leaguectl weekly
+    .Lineups    ->  leaguectl lineups
+    .Draft      ->  leaguectl draft
+    .Moves      ->  leaguectl moves
   Edit the wording freely and re-run `leaguectl recap`; no rebuild needed.
   See internal/review/recap.go for every field and helper available here.
 */ -}}
@@ -72,6 +76,146 @@ The median game is excluded, as it is already decided by scoring alone.
 
 Average opponent rank is the weekly scoring rank of the opponents each team faced, where 1 is that week's highest score; a lower figure indicates a more difficult draw.
 
+## Week by Week
+
+| Week | High Score | Low Score | Median | Closest Game | Widest Margin |
+|---:|---|---|---:|---|---|
+{{- range .Weekly.Weeks}}
+| {{.Week}} | {{.High.Team.Owner}} ({{pts .High.Points}}) | {{.Low.Team.Owner}} ({{pts .Low.Points}}) | {{pts .Median}} | {{.Closest.Winner.Owner}} over {{.Closest.Loser.Owner}} by {{pts .Closest.Margin}} | {{.Blowout.Winner.Owner}} over {{.Blowout.Loser.Owner}} by {{pts .Blowout.Margin}} |
+{{- end}}
+
+{{with index .Weekly.Closest 0 -}}
+The narrowest result of the season came in week {{.Week}}, when {{.Winner.Owner}} defeated {{.Loser.Owner}} {{pts .WinnerPts}} to {{pts .LoserPts}}, a margin of {{pts .Margin}}.
+{{- end}}
+{{with index .Weekly.Blowouts 0 -}}
+The widest was in week {{.Week}}: {{.Winner.Owner}} {{pts .WinnerPts}}, {{.Loser.Owner}} {{pts .LoserPts}}, a margin of {{pts .Margin}}.
+{{- end}}
+{{with .Weekly.HighLoss -}}
+The highest score to lose a game was {{.Loser.Owner}}'s {{pts .LoserPts}} in week {{.Week}}, against {{.Winner.Owner}}'s {{pts .WinnerPts}}{{if eq .Week $.Weekly.HighCombined.Week}}{{if eq .WinnerPts $.Weekly.HighCombined.WinnerPts}}, which was also the highest-scoring game of the season ({{pts .Combined}} combined){{end}}{{end}}.
+{{- end}}
+{{with .Weekly.LowWin -}}
+The lowest score to win one was {{.Winner.Owner}}'s {{pts .WinnerPts}} in week {{.Week}}, over {{.Loser.Owner}}'s {{pts .LoserPts}}.
+{{- end}}
+
+## Lineup Management
+
+Each week's lineup is measured against the best legal lineup the same roster could have started, with the results known.
+The difference is the points left on the bench.
+This is a measure of hindsight rather than judgment, but over {{.Weeks}} weeks it separates the managers whose decisions held up from those whose did not.
+
+| Owner | Points Scored | Best Possible | Left on Bench | Efficiency | Optimal Weeks | Losses the Best Lineup Would Have Won |
+|---|---:|---:|---:|---:|---:|---:|
+{{- range .Lineups.Rows}}
+| {{.Team.Owner}} | {{pts .Actual}} | {{pts .Optimal}} | {{pts .Bench}} | {{percent .Efficiency}} | {{.PerfectWeeks}} | {{.CostlyLosses}} |
+{{- end}}
+
+The league as a whole started {{percent .Lineups.LeagueEfficiency}} of its available points, and {{.Lineups.CostlyLosses}} head-to-head results would have been reversed by the losing team's best lineup.
+{{with index .Lineups.Rows 0 -}}
+{{.Team.Owner}} managed lineups most efficiently, at {{percent .Efficiency}}.
+{{- end}}
+{{with lastLineup .Lineups.Rows -}}
+{{.Team.Owner}} left the most on the bench relative to the roster's potential, {{pts .Bench}} points over the season.
+{{- end}}
+
+The season's most expensive lineup decisions:
+
+| Week | Owner | Points Left on Bench | On the Bench | Started Instead | Result Reversed |
+|---:|---|---:|---|---|:---:|
+{{- range .Lineups.Costliest}}
+| {{.Week}} | {{.Team.Owner}} | {{pts .Cost}} | {{.Benched}} ({{pts .BenchedPoints}}) | {{.Started}} ({{pts .StartedPoints}}) | {{if .FlippedResult}}Yes{{else}}No{{end}} |
+{{- end}}
+
+## The Auction
+
+Each player bought at the draft is valued by the points he scored in the starting lineup of the team that bought him, until another team acquired him.
+Across the {{len .Draft.Picks}} players seated, the auction's own prices imply a line of {{one .Draft.Fit.Intercept}} points plus {{printf "%.2f" .Draft.Fit.PerDollar}} points per dollar, fit on the auctioned players alone.
+A player's surplus is what he delivered above that line.
+{{- if not .Draft.KeeperPricesFromLedger}}
+*Keeper prices below are as recorded in Sleeper, not as computed under league rules.*
+{{- end}}
+
+| Owner | Spent | Keepers | Started Points from Draft | Share of Points For | Surplus |
+|---|---:|---:|---:|---:|---:|
+{{- range .Draft.Teams}}
+| {{.Team.Owner}} | ${{.Spent}} | {{.Keepers}} | {{pts .Points}} | {{percent .Share}} | {{signed .Surplus}} |
+{{- end}}
+
+{{with index .Draft.Teams 0 -}}
+{{.Team.Owner}} drew the most from the auction: {{pts .Points}} started points, {{percent .Share}} of the team's scoring, and {{signed .Surplus}} points above what the prices implied.
+{{- end}}
+{{with lastDraft .Draft.Teams -}}
+{{.Team.Owner}} drew the least, with draft-day players accounting for {{percent .Share}} of the team's scoring.
+{{- end}}
+
+**Best values**
+
+| Player | Pos. | Owner | Price | Points | Expected | Surplus |
+|---|:---:|---|---:|---:|---:|---:|
+{{- range .Draft.Bargains}}
+| {{.Name}}{{if .Keeper}} (keeper){{end}} | {{.Position}} | {{.Team.Owner}} | ${{.Price}} | {{pts .Points}} | {{pts .Expected}} | {{signed .Surplus}} |
+{{- end}}
+
+**Largest shortfalls**
+
+| Player | Pos. | Owner | Price | Points | Expected | Surplus |
+|---|:---:|---|---:|---:|---:|---:|
+{{- range .Draft.Busts}}
+| {{.Name}}{{if .Keeper}} (keeper){{end}} | {{.Position}} | {{.Team.Owner}} | ${{.Price}} | {{pts .Points}} | {{pts .Expected}} | {{signed .Surplus}} |
+{{- end}}
+
+### Keepers
+
+Keeper prices are those set by league rules, which escalate with each consecutive season a player is kept.
+
+| Player | Pos. | Owner | Season Kept | Price | Points | Surplus |
+|---|:---:|---|:---:|---:|---:|---:|
+{{- range .Draft.Keepers}}
+| {{.Name}} | {{.Position}} | {{.Team.Owner}} | {{if .KeepCount}}{{ordinal .KeepCount}}{{else}}—{{end}} | ${{.Price}} | {{pts .Points}} | {{signed .Surplus}} |
+{{- end}}
+
+## Waivers and Trades
+
+Pickups are valued the same way as draft purchases: by the points a player scored in the starting lineup of the team that added him, until another team acquired him.
+Each team had ${{.Moves.FAABBudget}} of free agent acquisition budget for the season.
+
+| Owner | Adds | FAAB Spent | Started Points from Pickups | Trades |
+|---|---:|---:|---:|---:|
+{{- range .Moves.Teams}}
+| {{.Team.Owner}} | {{.Adds}} | ${{.FAABSpent}} | {{pts .PickupPoints}} | {{.Trades}} |
+{{- end}}
+
+**Most productive pickups**
+
+| Player | Owner | Week Added | Cost | Started Points |
+|---|---|---:|---:|---:|
+{{- range .Moves.TopPickups}}
+| {{.Player}} | {{.Team.Owner}} | {{.Week}} | ${{.Bid}} | {{pts .Points}} |
+{{- end}}
+
+**Best return on FAAB**
+
+| Player | Owner | Week Added | Cost | Started Points |
+|---|---|---:|---:|---:|
+{{- range .Moves.BestValue}}
+| {{.Player}} | {{.Team.Owner}} | {{.Week}} | ${{.Bid}} | {{pts .Points}} |
+{{- end}}
+
+### Trades
+
+{{if .Moves.Trades -}}
+The league completed {{len .Moves.Trades}} {{if eq (len .Moves.Trades) 1}}trade{{else}}trades{{end}} before the deadline. Each side is credited with the started points of the players it received, through the end of the regular season or until those players moved again.
+
+{{range .Moves.Trades -}}
+**Week {{.Week}}**
+
+{{range .Sides -}}
+- {{.Team.Owner}} received {{range $i, $p := .Players}}{{if $i}}, {{end}}{{$p.Name}} ({{pts $p.Points}}){{end}}{{range .Picks}}, {{.}}{{end}}{{if .FAAB}}, ${{.FAAB}} FAAB{{end}}: {{pts .Points}} started points{{if .Advanced}}, the advantage in this trade{{end}}.
+{{end}}
+{{end -}}
+{{else -}}
+No trades were completed this season.
+
+{{end -}}
 ---
 
 *Compiled from the league's Sleeper data as of {{date .PulledAt}}. Regular season only, weeks 1–{{.Weeks}}.*

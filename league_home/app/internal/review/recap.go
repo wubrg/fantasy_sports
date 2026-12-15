@@ -31,6 +31,10 @@ type Recap struct {
 	Standings []Standing
 	Awards    []Award
 	Luck      []LuckRow
+	Lineups   LineupReport
+	Draft     DraftReport
+	Moves     MovesReport
+	Weekly    WeeklyReport
 }
 
 // Award returns the award with the given key, for templates that place
@@ -65,6 +69,10 @@ func Build(s *season.Season, teams []season.Team) (Recap, error) {
 		Standings:    Standings(s, teams),
 		Awards:       Awards(s, teams),
 		Luck:         Luck(s, teams),
+		Lineups:      Lineups(s, teams),
+		Draft:        Draft(s, teams),
+		Moves:        Moves(s, teams),
+		Weekly:       Weekly(s, teams),
 	}, nil
 }
 
@@ -87,6 +95,11 @@ var funcs = template.FuncMap{
 	"signed": func(x float64) string { return fmt.Sprintf("%+.1f", x) },
 	// one formats to one decimal place.
 	"one": func(x float64) string { return fmt.Sprintf("%.1f", x) },
+	// percent formats a fraction as a percentage: 91.4%.
+	"percent": func(x float64) string { return fmt.Sprintf("%.1f%%", 100*x) },
+	// last returns the final element of a slice of standings rows etc.
+	"lastLineup": func(rs []LineupRow) LineupRow { return rs[len(rs)-1] },
+	"lastDraft":  func(rs []DraftTeam) DraftTeam { return rs[len(rs)-1] },
 	// pct formats a fraction as a winning percentage: .643.
 	"pct": func(x float64) string { return strings.TrimPrefix(fmt.Sprintf("%.3f", x), "0") },
 	// owners joins award winners' owners: "A" or "A and B".
@@ -99,6 +112,23 @@ var funcs = template.FuncMap{
 	},
 	"add": func(a, b int) int { return a + b },
 	"mul": func(a, b int) int { return a * b },
+	// ordinal formats 1 as "1st", 2 as "2nd".
+	"ordinal": func(n int) string {
+		suffix := "th"
+		if n%100 < 11 || n%100 > 13 {
+			switch n % 10 {
+			case 1:
+				suffix = "st"
+			case 2:
+				suffix = "nd"
+			case 3:
+				suffix = "rd"
+			}
+		}
+		return fmt.Sprintf("%d%s", n, suffix)
+	},
+	// join joins strings: received player lists.
+	"join": strings.Join,
 	// date formats a timestamp for a footer: December 15, 2026.
 	"date": func(t time.Time) string { return t.Format("January 2, 2006") },
 }

@@ -91,6 +91,22 @@ func TestPullThenLoad(t *testing.T) {
 		t.Errorf("unknown owner should fall back to the handle: %+v", teams[1])
 	}
 
+	if s.Keepers != nil {
+		t.Errorf("no keepers.json should mean nil Keepers, got %+v", s.Keepers)
+	}
+	if err := WriteKeepers(dir, []Keeper{{PlayerID: "p3", LeaguePrice: 15, SleeperAmount: 10, KeepCount: 2}}); err != nil {
+		t.Fatal(err)
+	}
+	if s, err = Load(dir); err != nil {
+		t.Fatal(err)
+	}
+	if k := s.Keepers["p3"]; k.LeaguePrice != 15 || k.KeepCount != 2 {
+		t.Errorf("keepers not round-tripped: %+v", s.Keepers)
+	}
+	if got := s.PlayerName("p1"); got != "One" {
+		t.Errorf("PlayerName = %q", got)
+	}
+
 	if latest, err := Latest(root); err != nil || latest != "2030" {
 		t.Errorf("Latest = %q, %v", latest, err)
 	}

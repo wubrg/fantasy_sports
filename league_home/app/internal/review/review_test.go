@@ -212,12 +212,35 @@ func TestRepoTemplateRenders(t *testing.T) {
 		t.Fatal(err)
 	}
 	out := buf.String()
-	for _, want := range []string{"# Test League: 2030 Year in Review", "| Points Farmer |", "Bob B", "Alice A was the principal beneficiary"} {
+	for _, want := range []string{"# Test League: 2030 Year in Review", "| Points Farmer |", "Bob B", "Alice A was the principal beneficiary", "No trades were completed"} {
 		if !strings.Contains(out, want) {
 			t.Errorf("rendered recap missing %q", want)
 		}
 	}
 	if strings.Contains(out, "<no value>") {
 		t.Error("rendered recap contains <no value>")
+	}
+
+	// The roster fixture exercises the sections the first one leaves
+	// empty: lineups, keepers, pickups, and a trade.
+	s, teams = rosterFixture()
+	s.League.Name = "Roster League"
+	s.League.Settings.PlayoffTeams = 1
+	if r, err = Build(s, teams); err != nil {
+		t.Fatal(err)
+	}
+	buf.Reset()
+	if err := Render(&buf, string(text), r); err != nil {
+		t.Fatal(err)
+	}
+	out = buf.String()
+	for _, want := range []string{"| 2 | Alice A | 18.00 | Wide One (20.00) | Run Two (2.00) | Yes |", "| Wide One | WR | Alice A | 2nd | $30 |",
+		"The league completed 1 trade before", "2031 round 2 pick", "$5 FAAB", "the advantage in this trade"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("rendered roster recap missing %q", want)
+		}
+	}
+	if strings.Contains(out, "<no value>") {
+		t.Error("rendered roster recap contains <no value>")
 	}
 }

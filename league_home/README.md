@@ -236,6 +236,20 @@ checked on its own before it is published:
    - `leaguectl luck` — head-to-head record against the all-play record,
      expected wins, wins below and losses above the weekly median, and
      strength of schedule.
+   - `leaguectl weekly` — each week's high and low scores, median, closest
+     game and widest margin, and the season's extremes.
+   - `leaguectl lineups` — points left on the bench against each week's
+     best legal lineup, and the losses a better lineup would have won.
+   - `leaguectl draft` — every auction purchase and keeper valued by the
+     started points it gave the team that bought it, against a price line
+     fit on the auction itself. Keepers are priced under league rules: `pull`
+     runs the draft room's keeper ledger and saves `keepers.json` into the
+     snapshot, because Sleeper does not apply the escalating keeper ladder.
+   - `leaguectl moves` — FAAB spent, the most productive pickups and best
+     returns per dollar, and each trade valued by what each side's received
+     players went on to score for it.
+   A player's points count for a team only while he is its own: from the
+   draft or the add until the next time anyone acquires him.
    Every command checks its computed records and points against the ones
    Sleeper stores on each roster and warns on any mismatch.
 3. **Recap.** `leaguectl recap` runs every report and renders
@@ -256,9 +270,7 @@ go build -o leaguectl ./cmd/leaguectl
 
 The review covers the regular season only (weeks before Sleeper's
 `playoff_week_start`), and `recap` refuses to render until every regular
-season week is in the snapshot. Lineup efficiency, draft and keeper value,
-waivers and trades, and weekly extremes are planned as further reports
-on the same snapshot.
+season week is in the snapshot. The playoffs get their own review.
 
 ## Running ESPN history commands
 
