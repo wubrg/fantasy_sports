@@ -1,0 +1,209 @@
+[
+  {
+    "player_id": "10229",
+    "owner_id": "475015821899329536",
+    "name": "Rashee Rice",
+    "position": "WR",
+    "keep_count": 1,
+    "league_price": 20,
+    "sleeper_amount": 20
+  },
+  {
+    "player_id": "11564",
+    "owner_id": "471390803344748544",
+    "name": "Drake Maye",
+    "position": "QB",
+    "keep_count": 1,
+    "league_price": 10,
+    "sleeper_amount": 10
+  },
+  {
+    "player_id": "11604",
+    "owner_id": "700129240808505344",
+    "name": "Brock Bowers",
+    "position": "TE",
+    "keep_count": 1,
+    "league_price": 19,
+    "sleeper_amount": 19
+  },
+  {
+    "player_id": "11620",
+    "owner_id": "467790106363686912",
+    "name": "Rome Odunze",
+    "position": "WR",
+    "keep_count": 1,
+    "league_price": 16,
+    "sleeper_amount": 16
+  },
+  {
+    "player_id": "12481",
+    "owner_id": "475015821899329536",
+    "name": "Cam Skattebo",
+    "position": "RB",
+    "keep_count": 1,
+    "league_price": 10,
+    "sleeper_amount": 10
+  },
+  {
+    "player_id": "12512",
+    "owner_id": "442090090840190976",
+    "name": "Quinshon Judkins",
+    "position": "RB",
+    "keep_count": 1,
+    "league_price": 13,
+    "sleeper_amount": 13
+  },
+  {
+    "player_id": "12514",
+    "owner_id": "728322895004184576",
+    "name": "Emeka Egbuka",
+    "position": "WR",
+    "keep_count": 1,
+    "league_price": 18,
+    "sleeper_amount": 18
+  },
+  {
+    "player_id": "12517",
+    "owner_id": "713798230034452480",
+    "name": "Colston Loveland",
+    "position": "TE",
+    "keep_count": 1,
+    "league_price": 10,
+    "sleeper_amount": 10
+  },
+  {
+    "player_id": "6790",
+    "owner_id": "740982361826717696",
+    "name": "D'Andre Swift",
+    "position": "RB",
+    "keep_count": 1,
+    "league_price": 20,
+    "sleeper_amount": 20
+  },
+  {
+    "player_id": "6806",
+    "owner_id": "740982361826717696",
+    "name": "J.K. Dobbins",
+    "position": "RB",
+    "keep_count": 1,
+    "league_price": 10,
+    "sleeper_amount": 10
+  },
+  {
+    "player_id": "6813",
+    "owner_id": "471390803344748544",
+    "name": "Jonathan Taylor",
+    "position": "RB",
+    "keep_count": 1,
+    "league_price": 44,
+    "sleeper_amount": 44
+  },
+  {
+    "player_id": "7526",
+    "owner_id": "609621726287986688",
+    "name": "Jaylen Waddle",
+    "position": "WR",
+    "keep_count": 1,
+    "league_price": 20,
+    "sleeper_amount": 20
+  },
+  {
+    "player_id": "7588",
+    "owner_id": "700129240808505344",
+    "name": "Javonte Williams",
+    "position": "RB",
+    "keep_count": 1,
+    "league_price": 10,
+    "sleeper_amount": 10
+  },
+  {
+    "player_id": "8137",
+    "owner_id": "442090090840190976",
+    "name": "George Pickens",
+    "position": "WR",
+    "keep_count": 1,
+    "league_price": 19,
+    "sleeper_amount": 19
+  },
+  {
+    "player_id": "8138",
+    "owner_id": "609621726287986688",
+    "name": "James Cook",
+    "position": "RB",
+    "keep_count": 1,
+    "league_price": 39,
+    "sleeper_amount": 39
+  },
+  {
+    "player_id": "8144",
+    "owner_id": "698652888188133376",
+    "name": "Chris Olave",
+    "position": "WR",
+    "keep_count": 1,
+    "league_price": 16,
+    "sleeper_amount": 16
+  },
+  {
+    "player_id": "8146",
+    "owner_id": "1261483975679946752",
+    "name": "Garrett Wilson",
+    "position": "WR",
+    "keep_count": 1,
+    "league_price": 29,
+    "sleeper_amount": 29
+  },
+  {
+    "player_id": "8151",
+    "owner_id": "698652888188133376",
+    "name": "Kenneth Walker",
+    "position": "RB",
+    "keep_count": 4,
+    "league_price": 46,
+    "sleeper_amount": 46
+  },
+  {
+    "player_id": "9224",
+    "owner_id": "728322895004184576",
+    "name": "Chase Brown",
+    "position": "RB",
+    "keep_count": 2,
+    "league_price": 20,
+    "sleeper_amount": 20
+  },
+  {
+    "player_id": "9226",
+    "owner_id": "243501760939814912",
+    "name": "De'Von Achane",
+    "position": "RB",
+    "keep_count": 3,
+    "league_price": 35,
+    "sleeper_amount": 35
+  },
+  {
+    "player_id": "9488",
+    "owner_id": "1261483975679946752",
+    "name": "Jaxon Smith-Njigba",
+    "position": "WR",
+    "keep_count": 2,
+    "league_price": 20,
+    "sleeper_amount": 20
+  },
+  {
+    "player_id": "9493",
+    "owner_id": "243501760939814912",
+    "name": "Puka Nacua",
+    "position": "WR",
+    "keep_count": 3,
+    "league_price": 35,
+    "sleeper_amount": 35
+  },
+  {
+    "player_id": "9997",
+    "owner_id": "467790106363686912",
+    "name": "Zay Flowers",
+    "position": "WR",
+    "keep_count": 1,
+    "league_price": 21,
+    "sleeper_amount": 21
+  }
+]
