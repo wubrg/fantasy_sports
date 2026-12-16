@@ -15,6 +15,7 @@ in this module and none intended.
 
 | | |
 |---|---|
+| [Operations on waltr](docs/operations.md) | Where everything lives; logging settled wagers; closing out a week |
 | [Campaign: converting a bonus bet](docs/campaigns/bonus-bet-campaign.md) | A promo with a deadline, end to end |
 | [Campaign: an ordinary week](docs/campaigns/weekly-slate.md) | Board, props, logging, scoring |
 | [Why this tool refuses things](docs/philosophy.md) | The reasoning behind the design |
