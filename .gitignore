@@ -100,7 +100,9 @@ edge/model/data/raw/
 
 # Agent tooling local state: Claude Code's worktrees/settings and the
 # Cowork-imported placeholder. Local to a checkout, not repo content.
-.claude/
+# Skills are repo content: they are the procedures in docs, made runnable.
+.claude/*
+!.claude/skills/
 AGENTS.md
 
 # Go build temp files (canton/app) and FUSE sidecar files (canton/data) that
