@@ -19,6 +19,8 @@ The procedure is `edge/docs/operations.md`, "Pricing the week's reports". Follow
    Check inactives and the book's own prices before recommending anything.
 5. **Report:** write it to the vault per `URPS-Prompt-v3.md`; `frontmatter` gives the YAML `wagers:` and
    `ladders:` rows. Validate the YAML parses.
-6. **Log before kickoff:** `log --week N --games A_B --dry-run`, then for real. Commit
-   `beliefs/projections.jsonl`, open a PR and **ask** before merging. It must be on main before kickoff to
+6. **Legs for the SGP slip:** `legs --week N` writes `beliefs/<season>/weekN.legs.json` from every priced game.
+   Re-run it after any re-price; it goes in the same commit as the projections.
+7. **Log before kickoff:** `log --week N --games A_B --dry-run`, then for real. Commit
+   `beliefs/projections.jsonl` and the legs file, open a PR and **ask** before merging. It must be on main before kickoff to
    count. If the board reads the user's own branch, offer to merge main into it afterwards.
