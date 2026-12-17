@@ -12,7 +12,8 @@ so use a worktree. Ask before merging.
 - edge's code lives in `~/waltr-home/github/edgectl` (released as `~/bin/edge`). This folder is its data: the
   board, props, beliefs and the model fit. Never build Go code here.
 - `edge/docs/operations.md` says where everything lives on waltr and gives the weekly procedures.
-- Skills: `log-settled-wagers` covers a book's settled page, through to reconciling the bankroll.
-  `close-out-week` covers settling and scoring a finished week.
+- Skills: `price-week` covers pricing a week's props for the URPS reports and logging the projections
+  (`model/analysis/urps_week.py`). `log-settled-wagers` covers a book's settled page, through to reconciling
+  the bankroll. `close-out-week` covers settling and scoring a finished week.
 - The bankroll and betlog are in `/srv/apps/edge/home`, and the reports are in the Obsidian vault. Neither is
   in git. Back them up before any step that rewrites them.
