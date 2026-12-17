@@ -23,6 +23,11 @@ EDGE_INGEST=… EDGE_LEDGER=…` in edgectl.
 
 1. **Board and prices.** Board saves show up here as changes to `moneylines/weekNN.yaml`; commit them on a
    branch and merge by PR. Captures go to `/srv/apps/edge/ingest`; check there before pricing.
+   The ordinary DraftKings capture (`dk_weekNN.har`, the NFL page) has the ladders but not the over/under
+   props. For those, use **copy DK O/U pull** on the board's slate · props (or `edge board dk-ou -week N`),
+   paste the script into the console of your signed-in DraftKings tab, and move the `dk_weekNN-ou.har` it
+   saves after about a minute into the ingest folder. It takes the game ids from the ordinary capture, so
+   save that first; run it again closer to the games to pick up lines posted or moved late.
 2. **Price and pick.** `edge board props-report -week N`, `python3 model/analysis/player.py …` (it prints the
    `edge scenario` command to run). Log what you project to `beliefs/projections.jsonl` so it gets scored.
 3. **Bets placed from the board** are logged and debited as they are placed.
