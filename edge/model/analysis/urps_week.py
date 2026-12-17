@@ -194,7 +194,11 @@ def parse(txt):
     return {"q": num(g(r"q = ([\d.]+)%")), "r": num(g(r"r = ([\d.]+)%")),
             "s": num(g(r"p=([\d.]+) \[")), "blended": num(g(r"blended P\(hit\) \.\.\. ([\d.]+)%")),
             "ev": num(g(r"EV \(real money, stake 1\.00\) \.\.\. ([+-]?[\d.]+)")),
-            "hurdle": num(g(r"hurdle ([\d.]+)%")), "median": g(r"median ([\d.]+) \w+\s+\(scenario occurred\)"),
+            "hurdle": num(g(r"hurdle ([\d.]+)%")),
+            # edge >= v1.10 prints "median 2.5 rec for him, 3 cohort"; older builds print the cohort's alone.
+            "median": g(r"median [\d.]+ \w+ for him, ([\d.]+) cohort\s+\(scenario occurred\)")
+                      or g(r"median ([\d.]+) \w+\s+\(scenario occurred\)"),
+            "player_median": g(r"median ([\d.]+) \w+ for him, [\d.]+ cohort\s+\(scenario occurred\)"),
             "verdict": g(r"VERDICT\s+(\S+)"), "caveat": "CAVEAT" in txt}
 
 
