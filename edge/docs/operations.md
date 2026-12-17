@@ -28,8 +28,10 @@ EDGE_INGEST=… EDGE_LEDGER=…` in edgectl.
    paste the script into the console of your signed-in DraftKings tab, and move the `dk_weekNN-ou.har` it
    saves after about a minute into the ingest folder. It takes the game ids from the ordinary capture, so
    save that first; run it again closer to the games to pick up lines posted or moved late.
-2. **Price and pick.** `edge board props-report -week N`, `python3 model/analysis/player.py …` (it prints the
-   `edge scenario` command to run). Log what you project to `beliefs/projections.jsonl` so it gets scored.
+2. **Price and pick.** See [Pricing the week's reports](#pricing-the-weeks-reports): `urps_week.py` prices
+   every prop on the menu, shortlists candidates and logs the projections to `beliefs/projections.jsonl` so
+   they get scored. For one prop by hand, `python3 model/analysis/player.py …` prints the `edge scenario`
+   command to run.
 3. **Bets placed from the board** are logged and debited as they are placed.
 4. **Bets placed at a book directly** are logged after they settle, from the book's settled page. See
    [Logging settled wagers](#logging-settled-wagers).
@@ -37,6 +39,45 @@ EDGE_INGEST=… EDGE_LEDGER=…` in edgectl.
    missing wager behind it is recorded as a `grant` (or `withdraw`) whose note starts
    `RECONCILIATION TRUE-UP` and says it is not bet P&L. Ask before writing one.
 6. **Close out the week** once Monday night is final. See [Closing out a week](#closing-out-a-week).
+
+## Pricing the week's reports
+
+`model/analysis/urps_week.py` drives player.py and `edge scenario` for every player prop on each game's
+DraftKings menu (ladder rungs, both sides of each O/U, anytime TD) under every scenario, and the report steps
+around it. It finds the week's inputs itself: the newest `props/<season>/weekNN-slate-*.json`, and
+`beliefs/<season>/weekNN.forecast.json` and `.input.json`. Its work files go to
+`~/.cache/edge/urps/<season>-wNN/`, outside the repo. A game is `AWAY_HOME` (`SF_LAC`) or its game id; leave
+`--games` off for the whole week. Run it from `edge/`.
+
+Before it: the belief forecast is merged, and the week's DraftKings snapshot (with the O/U pull) is saved
+under `props/`. In a worktree, link `model/data/raw` to the main checkout's (the nflverse cache is
+gitignored); the tool stops and says so if it is missing.
+
+```sh
+U=model/analysis/urps_week.py
+python3 $U price --week N                        # whole slate, ~30s a game
+python3 $U shortlist --week N                    # positive in every priced scenario, with hit rates
+python3 $U hitrate --week N --game SF_LAC 'David Njoku|receptions|2.5|under'
+python3 $U ranks --week N --game SF_LAC          # Method P pass/run EPA, success, explosive ranks
+python3 $U ladders --week N --game SF_LAC        # each team's lead players; --pick 'Name:outcome' to choose
+python3 $U frontmatter --week N --game SF_LAC --recommend 'David Njoku|receptions|under|2.5' > rows.yaml
+python3 $U log --week N --games SF_LAC --dry-run # then without --dry-run, and commit before kickoff
+```
+
+What it decides, so a report doesn't have to:
+- **Beliefs.** The forecast's belief for the scenario. Where the forecast abstained, shootout and
+  blowout_loss price at the market's own s (URPS-Prompt-v3), and pass_heavy and efficient_offense at the
+  base rate. Each row says which (`belief_source`); `shortlist` drops props resting only on base rates.
+- **Spread.** `-spread` is the player's own team's spread, favourite negative.
+- **Names.** Projections are labelled with player.py's nflverse name ("Deebo Samuel Sr."), which close-out
+  matches on.
+- **Logging.** Overs only, as every week has. `log` refuses a game that has kicked off or that was priced on
+  an older snapshot than the newest (re-price after an O/U re-pull), and skips projections already in the log
+  (same week, player, stat, scenario, line and side), so re-pricing and logging again never double-counts.
+
+Log each game once, at its final pass before kickoff; the TNF game usually goes first on its own. Reading the
+results into a report (scheme, inactives, the SGPs and the recommendation) is still judgment: the spec is
+`URPS-Prompt-v3.md` in the vault, and the reports go in the vault's `Week NN <season>/` folder.
 
 ## Logging settled wagers
 
@@ -88,6 +129,16 @@ edge projections score -log beliefs/projections.jsonl
 python3 model/analysis/urps_scorecard.py --weeks 7-N --writeback  # back up the vault first
 ```
 
+- `projections score` grades four point estimates on the same settled rows: the market's line, the **player
+  median** (the grid's forecast for him: its ratio median times his baseline), his plain **baseline** (the naive
+  forecast), and the **cohort median** (the typical game of every player in his cell). Player median against
+  the market asks whether we beat the book; player median against baseline asks whether the grid adds
+  anything to his own average; cohort against player shows what the cell's composition does. Rows logged
+  before edge v1.10 carry the player median as an `annotate` entry from `edge projections backfill`.
+- Read it with two caveats. Both medians are the *scenario-occurred* cell's, so in games where the scenario
+  didn't happen they are biased by design (passing yards under shootout/pass_heavy run high). And each row's
+  "market line" is the line it priced, ladder rungs included, so the market's error is inflated by rungs far
+  from the middle.
 - A projection settled `won` means *measured*, not that a bet won.
 - A projection voided for want of a stat row is a player who did not play; check the voids are real inactives.
 - The scorecard's "Placed?" column matches by player and stat only, so it can credit a parlay leg or a player

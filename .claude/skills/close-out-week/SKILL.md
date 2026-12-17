@@ -17,7 +17,9 @@ The procedure is `edge/docs/operations.md`, "Closing out a week". Follow it; thi
    pending.
 5. **Settle projections** (`projections_outcomes.py`, then `edge projections settle`). Look at the voids: each
    one should be a player who didn't play.
-6. **Score:** `edge projections score -log beliefs/projections.jsonl`. Report, per outcome, our error against
+6. **Score:** `edge projections score -log beliefs/projections.jsonl`. Its four-way table (market line, player
+   median, baseline, cohort median) is the main read; see operations.md for what each comparison asks and the
+   two caveats (scenario-conditional medians; ladder rungs as the market line). Report, per outcome, our error against
    the market's and how often we were closer. Add calibration by bucket and any bias that repeats from earlier
    weeks.
 7. **Vault:** copy the week's folder and `URPS-Scorecard-<season>.md` to
