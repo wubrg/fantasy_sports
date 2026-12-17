@@ -129,6 +129,16 @@ edge projections score -log beliefs/projections.jsonl
 python3 model/analysis/urps_scorecard.py --weeks 7-N --writeback  # back up the vault first
 ```
 
+- `projections score` grades four point estimates on the same settled rows: the market's line, the **player
+  median** (the grid's forecast for him: its ratio median times his baseline), his plain **baseline** (the naive
+  forecast), and the **cohort median** (the typical game of every player in his cell). Player median against
+  the market asks whether we beat the book; player median against baseline asks whether the grid adds
+  anything to his own average; cohort against player shows what the cell's composition does. Rows logged
+  before edge v1.10 carry the player median as an `annotate` entry from `edge projections backfill`.
+- Read it with two caveats. Both medians are the *scenario-occurred* cell's, so in games where the scenario
+  didn't happen they are biased by design (passing yards under shootout/pass_heavy run high). And each row's
+  "market line" is the line it priced, ladder rungs included, so the market's error is inflated by rungs far
+  from the middle.
 - A projection settled `won` means *measured*, not that a bet won.
 - A projection voided for want of a stat row is a player who did not play; check the voids are real inactives.
 - The scorecard's "Placed?" column matches by player and stat only, so it can credit a parlay leg or a player
