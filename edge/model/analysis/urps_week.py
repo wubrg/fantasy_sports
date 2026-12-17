@@ -188,6 +188,16 @@ def fill(cmd, rung, belief, prior, own_spread):
     return argv, None
 
 
+def grid_args(cmd):
+    """What the grid lookup needs from player.py's printed command; the rest only feeds edge's printout."""
+    def num(flag):
+        m = re.search(rf"-{flag} (-?[\d.]+)", cmd)
+        return float(m.group(1)) if m else None
+    m = re.search(r"-basis (\w+)", cmd)
+    return {"basis": m.group(1) if m else "total", "threshold": num("threshold"), "total": num("total"),
+            "baseline": num("baseline"), "trend": num("trend")}
+
+
 def parse(txt):
     g = lambda pat: (lambda m: m.group(1) if m else None)(re.search(pat, txt))
     num = lambda s: float(s) if s is not None else None
@@ -217,7 +227,7 @@ def price_game(wk, g, beliefs_all, want):
     log = wk.out(g, "jsonl")
     if log.exists():
         log.unlink()  # a re-price replaces the game's projections; nothing here is the repo's log
-    results, market_s = [], {}
+    results, market_s, inputs = [], {}, []
     for (player, outcome) in keys:
         rungs = sorted(m[(player, outcome)], key=lambda x: (x["side"], x["line"]))
         for s in SCENARIOS:
@@ -228,6 +238,7 @@ def price_game(wk, g, beliefs_all, want):
             base = {"player": player, "nflverse": t["nflverse"], "outcome": outcome, "team": team, "scenario": s}
             if t["status"] != "priceable":
                 results.append({**base, "status": "refused", "note": t["note"]})
+                inputs.append({**base, "status": "refused", "note": t["note"]})
                 continue
             if b is None:
                 results.append({**base, "status": "no-belief-row", "note": f"no forecast row for {s}/{row_team}"})
@@ -255,6 +266,8 @@ def price_game(wk, g, beliefs_all, want):
                     belief, bsrc = market_s[key], "market-s"
             elif b["abstained"]:
                 bsrc = "base-rate"
+            inputs.append({**base, "status": "priceable", **grid_args(t["cmd"]), "event_team": row_team,
+                           "belief": belief, "belief_source": bsrc, "abstained": b["abstained"], "grid_note": t["note"]})
             for rung in rungs:
                 argv, err = fill(t["cmd"], rung, belief, prior, own_spread)
                 rec = {**base, **{k: rung[k] for k in ("line", "side", "price", "kind")},
@@ -274,7 +287,7 @@ def price_game(wk, g, beliefs_all, want):
                 results.append({**rec, "status": "priced", "logged": rung["side"] == "over", **parse(txt)})
     doc = {"game": dk, "game_id": gid, "kickoff": g["kickoff"], "total": total, "spread": g["spread_line"],
            "snapshot": wk.snapshot_path.name, "priced_at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
-           "beliefs": list(beliefs.values()), "results": results}
+           "beliefs": list(beliefs.values()), "inputs": inputs, "results": results}
     json.dump(doc, open(wk.out(g, "json"), "w"), indent=1)
     c = collections.Counter(r["status"] for r in results)
     src = collections.Counter(r["belief_source"] for r in results if r["status"] == "priced")
@@ -577,6 +590,61 @@ def proj_key(row):
             p.get("market_line"), p.get("side"))
 
 
+def cmd_legs(wk, a):
+    """Write each priced game's grid inputs to beliefs/<season>/weekN.legs.json, for the board's SGP slip.
+
+    The slip prices any line and side a book offers, not only the DraftKings rungs logged as projections, so it
+    needs what produced them: per player, stat and scenario, the baseline, trend, total, the scenario's basis
+    and threshold, and the belief. Nothing here is scored; re-running replaces the games it covers.
+    """
+    path = EDGE / "beliefs" / str(wk.season) / f"week{wk.week}.legs.json"
+    doc = json.load(open(path)) if path.exists() else {"season": wk.season, "week": wk.week, "games": []}
+    games = {g["game_id"]: g for g in doc["games"]}
+    for g in wk.select(a.games):
+        p = wk.out(g, "json")
+        if not p.exists():
+            print(f"{g['game_id']:18} not priced: skipped")
+            continue
+        res = json.load(open(p))
+        if "inputs" not in res:
+            print(f"{g['game_id']:18} priced before inputs were kept: re-price it")
+            continue
+        # One entry per player and stat; per scenario either the grid inputs or why the grid refuses.
+        players = {}
+        for i in res["inputs"]:
+            e = players.setdefault((i["player"], i["outcome"]), {
+                "player": i["nflverse"] or i["player"], "dk": i["player"], "team": i["team"], "outcome": i["outcome"],
+                "scenarios": {}})
+            if i["status"] == "priceable":
+                e["baseline"], e["trend"] = i["baseline"], i["trend"]
+                e["scenarios"][i["scenario"]] = {k: i[k] for k in (
+                    "basis", "threshold", "event_team", "belief", "belief_source", "abstained")}
+            else:
+                e["scenarios"][i["scenario"]] = {"refused": (i.get("note") or "")[:120]}
+        # A pair the grid refuses in every scenario has nothing for the slip to price: left out, and the board
+        # treats a missing pair as "no read".
+        rows = sorted((e for e in players.values() if "baseline" in e),
+                      key=lambda e: (e["team"] or "", e["player"], e["outcome"]))
+        games[g["game_id"]] = {"game_id": g["game_id"], "away": g["away"], "home": g["home"],
+                               "kickoff": g["kickoff"], "total": res["total"], "spread": res["spread"],
+                               "snapshot": res["snapshot"], "priced_at": res["priced_at"], "players": rows}
+        print(f"{g['game_id']:18} {len(rows)} of {len(players)} player/stat pairs priceable in some scenario")
+    doc["games"] = sorted(games.values(), key=lambda g: (g["kickoff"], g["game_id"]))
+    doc["generated_at"] = dt.datetime.now().astimezone().isoformat(timespec="seconds")
+    with open(path, "w") as f:
+        # One player/stat per line: small enough to diff, and a re-price shows as changed lines.
+        f.write('{"season": %d, "week": %d, "generated_at": %s, "games": [\n' % (
+            doc["season"], doc["week"], json.dumps(doc["generated_at"])))
+        for gi, g in enumerate(doc["games"]):
+            head = {k: v for k, v in g.items() if k != "players"}
+            f.write(json.dumps(head)[:-1] + ', "players": [\n')
+            f.write(",\n".join(json.dumps(e) for e in g["players"]))
+            f.write("\n]}" + ("," if gi < len(doc["games"]) - 1 else "") + "\n")
+        f.write("]}\n")
+    json.load(open(path))  # it must still parse
+    print(f"wrote {path.relative_to(EDGE.parent)} ({len(doc['games'])} games)")
+
+
 def cmd_log(wk, a):
     log = EDGE / "beliefs" / "projections.jsonl"
     have = set()
@@ -655,6 +723,8 @@ def main():
     p = sub.add_parser("ranks", parents=[common], help="Method P EPA ranks for a game's two teams")
     p.add_argument("--game")
     p.add_argument("--teams", help="comma list of teams instead of --game")
+    p = sub.add_parser("legs", parents=[common], help="write games' grid inputs to beliefs/<season>/weekN.legs.json")
+    games(p)
     p = sub.add_parser("log", parents=[common], help="append games' projections to beliefs/projections.jsonl")
     games(p)
     p.add_argument("--dry-run", action="store_true")
@@ -665,7 +735,7 @@ def main():
         die("ranks needs --game or --teams")
     wk = Week(a.week, a.season, a.snapshot, a.dir)
     {"price": cmd_price, "shortlist": cmd_shortlist, "hitrate": cmd_hitrate, "ladders": cmd_ladders,
-     "frontmatter": cmd_frontmatter, "ranks": cmd_ranks, "log": cmd_log}[a.cmd](wk, a)
+     "frontmatter": cmd_frontmatter, "ranks": cmd_ranks, "legs": cmd_legs, "log": cmd_log}[a.cmd](wk, a)
 
 
 if __name__ == "__main__":

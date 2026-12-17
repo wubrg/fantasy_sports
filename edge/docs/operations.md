@@ -61,6 +61,7 @@ python3 $U hitrate --week N --game SF_LAC 'David Njoku|receptions|2.5|under'
 python3 $U ranks --week N --game SF_LAC          # Method P pass/run EPA, success, explosive ranks
 python3 $U ladders --week N --game SF_LAC        # each team's lead players; --pick 'Name:outcome' to choose
 python3 $U frontmatter --week N --game SF_LAC --recommend 'David Njoku|receptions|under|2.5' > rows.yaml
+python3 $U legs --week N                          # grid inputs for the board's SGP slip
 python3 $U log --week N --games SF_LAC --dry-run # then without --dry-run, and commit before kickoff
 ```
 
@@ -71,6 +72,11 @@ What it decides, so a report doesn't have to:
 - **Spread.** `-spread` is the player's own team's spread, favourite negative.
 - **Names.** Projections are labelled with player.py's nflverse name ("Deebo Samuel Sr."), which close-out
   matches on.
+- **Legs.** `legs` writes `beliefs/<season>/weekN.legs.json`: per game, player and stat, the grid inputs behind
+  each scenario (baseline, trend, posted total, the scenario's basis and threshold) and the belief priced. The
+  board's SGP slip reads it to price any line and side a book offers, and to price legs that share a scenario
+  together. It isn't scored, so it can be rewritten; re-run it after each re-price and commit it with the
+  projections. Pairs the grid refuses in every scenario are left out, and the slip treats them as no read.
 - **Logging.** Overs only, as every week has. `log` refuses a game that has kicked off or that was priced on
   an older snapshot than the newest (re-price after an O/U re-pull), and skips projections already in the log
   (same week, player, stat, scenario, line and side), so re-pricing and logging again never double-counts.
