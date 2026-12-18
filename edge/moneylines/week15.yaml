@@ -35,7 +35,7 @@ games:
         spread: ""
         total: ""
       draftkings:
-        ml: +209/-253
+        ml: +208/-251
         spread: 5.5 -111/-108
         total: 41.5 -107/-112
       fanatics:
@@ -68,7 +68,7 @@ games:
         spread: ""
         total: ""
       draftkings:
-        ml: +115/-136
+        ml: +116/-137
         spread: 2.5 -104/-115
         total: 39.5 -114/-105
       fanatics:
@@ -101,7 +101,7 @@ games:
         spread: ""
         total: ""
       draftkings:
-        ml: +137/-163
+        ml: +135/-160
         spread: 3 -109/-110
         total: 56.5 -114/-105
       fanatics:
@@ -134,9 +134,9 @@ games:
         spread: ""
         total: ""
       draftkings:
-        ml: -194/+162
-        spread: -3.5 -109/-110
-        total: 55.5 -118/-101
+        ml: -189/+158
+        spread: -3.5 -103/-117
+        total: 55.5 -120/+100
       fanatics:
         ml: ""
         spread: ""
@@ -167,8 +167,8 @@ games:
         spread: ""
         total: ""
       draftkings:
-        ml: +126/-149
-        spread: 3 -119/-101
+        ml: +128/-151
+        spread: 3 -115/-104
         total: 41.5 -106/-113
       fanatics:
         ml: ""
@@ -200,9 +200,9 @@ games:
         spread: ""
         total: ""
       draftkings:
-        ml: +158/-189
-        spread: 3.5 -117/-102
-        total: 51.5 -112/-107
+        ml: +177/-212
+        spread: 3.5 -106/-113
+        total: 51.5 -110/-109
       fanatics:
         ml: ""
         spread: ""
@@ -233,7 +233,7 @@ games:
         spread: ""
         total: ""
       draftkings:
-        ml: -310/+252
+        ml: -304/+247
         spread: -7 +100/-120
         total: 45.5 -106/-113
       fanatics:
@@ -266,8 +266,8 @@ games:
         spread: ""
         total: ""
       draftkings:
-        ml: +185/-223
-        spread: 4.5 -117/-102
+        ml: +171/-205
+        spread: 4.5 -120/+100
         total: 44.5 -114/-105
       fanatics:
         ml: ""
@@ -299,7 +299,7 @@ games:
         spread: ""
         total: ""
       draftkings:
-        ml: -113/-104
+        ml: -116/-101
         spread: -1.5 -106/-113
         total: 48.5 -105/-115
       fanatics:
@@ -332,9 +332,9 @@ games:
         spread: ""
         total: ""
       draftkings:
-        ml: +128/-152
-        spread: 3 -121/+101
-        total: 42.5 -113/-106
+        ml: +146/-174
+        spread: 3.5 -120/+100
+        total: 41.5 -110/-110
       fanatics:
         ml: ""
         spread: ""
@@ -367,7 +367,7 @@ games:
       draftkings:
         ml: +600/-880
         spread: 13.5 -110/-109
-        total: 42.5 -111/-108
+        total: 42.5 -115/-105
       fanatics:
         ml: ""
         spread: ""
@@ -398,7 +398,7 @@ games:
         spread: ""
         total: ""
       draftkings:
-        ml: +459/-620
+        ml: +445/-598
         spread: 10.5 -109/-110
         total: 37.5 -110/-110
       fanatics:
@@ -431,8 +431,8 @@ games:
         spread: ""
         total: ""
       draftkings:
-        ml: +268/-332
-        spread: 6.5 -106/-113
+        ml: +246/-302
+        spread: 6.5 -109/-110
         total: 42.5 -114/-105
       fanatics:
         ml: ""
@@ -464,9 +464,9 @@ games:
         spread: ""
         total: ""
       draftkings:
-        ml: -234/+194
-        spread: -5.5 -105/-114
-        total: 43.5 -110/-109
+        ml: -233/+193
+        spread: -5.5 -109/-110
+        total: 43.5 -102/-117
       fanatics:
         ml: ""
         spread: ""
@@ -497,9 +497,9 @@ games:
         spread: ""
         total: ""
       draftkings:
-        ml: -650/+475
+        ml: -720/+518
         spread: -11.5 -108/-111
-        total: 38.5 -115/-105
+        total: 38.5 -116/-103
       fanatics:
         ml: ""
         spread: ""
