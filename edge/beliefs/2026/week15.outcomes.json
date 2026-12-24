@@ -1,0 +1,944 @@
+{
+ "season": 2026,
+ "week": 15,
+ "generated_at": "2026-12-23T19:16:51Z",
+ "generated_by": "edge/model/analysis/beliefpack.py outcomes",
+ "cache": {
+  "games.csv": {
+   "bytes": 2197766,
+   "fetched_at": "2026-12-23T19:16:45Z",
+   "sha256": "bbe40438a31c65c2d5ffa9db36d114d0b63f8bc55d68915ef3fb5965d4cf7ea8",
+   "url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv"
+  },
+  "play_by_play_2026.csv.gz": {
+   "bytes": 15653502,
+   "fetched_at": "2026-12-23T19:16:46Z",
+   "sha256": "299b4366c50f2f30e588ee34bbbea66e95376fe4eae440b52ae0eaf25191048c",
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+  }
+ },
+ "definitions": {
+  "shootout": {
+   "basis": "total",
+   "op": ">",
+   "threshold": 50,
+   "unit": "game"
+  },
+  "blowout_loss": {
+   "basis": "margin",
+   "op": "<",
+   "threshold": -7,
+   "unit": "team"
+  },
+  "pass_heavy": {
+   "basis": "offense_proe",
+   "op": ">",
+   "threshold": 3.0,
+   "unit": "team"
+  },
+  "efficient_offense": {
+   "basis": "success_rate",
+   "op": ">",
+   "threshold": 0.46,
+   "unit": "team"
+  }
+ },
+ "rows": [
+  {
+   "game_id": "2026_15_SF_LAC",
+   "team": null,
+   "scenario": "shootout",
+   "status": "settled",
+   "occurred": true,
+   "value": 52.0
+  },
+  {
+   "game_id": "2026_15_SF_LAC",
+   "team": "SF",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": false,
+   "value": 10.0
+  },
+  {
+   "game_id": "2026_15_SF_LAC",
+   "team": "LAC",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": true,
+   "value": -10.0
+  },
+  {
+   "game_id": "2026_15_SF_LAC",
+   "team": "SF",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": true,
+   "value": 8.5956
+  },
+  {
+   "game_id": "2026_15_SF_LAC",
+   "team": "LAC",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": true,
+   "value": 9.3277
+  },
+  {
+   "game_id": "2026_15_SF_LAC",
+   "team": "SF",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": false,
+   "value": 0.4559
+  },
+  {
+   "game_id": "2026_15_SF_LAC",
+   "team": "LAC",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": false,
+   "value": 0.4242
+  },
+  {
+   "game_id": "2026_15_SEA_PHI",
+   "team": null,
+   "scenario": "shootout",
+   "status": "settled",
+   "occurred": false,
+   "value": 42.0
+  },
+  {
+   "game_id": "2026_15_SEA_PHI",
+   "team": "SEA",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": false,
+   "value": 8.0
+  },
+  {
+   "game_id": "2026_15_SEA_PHI",
+   "team": "PHI",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": true,
+   "value": -8.0
+  },
+  {
+   "game_id": "2026_15_SEA_PHI",
+   "team": "SEA",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": false,
+   "value": 2.174
+  },
+  {
+   "game_id": "2026_15_SEA_PHI",
+   "team": "PHI",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": false,
+   "value": -8.5723
+  },
+  {
+   "game_id": "2026_15_SEA_PHI",
+   "team": "SEA",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": true,
+   "value": 0.5439
+  },
+  {
+   "game_id": "2026_15_SEA_PHI",
+   "team": "PHI",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": false,
+   "value": 0.4483
+  },
+  {
+   "game_id": "2026_15_CHI_BUF",
+   "team": null,
+   "scenario": "shootout",
+   "status": "settled",
+   "occurred": true,
+   "value": 62.0
+  },
+  {
+   "game_id": "2026_15_CHI_BUF",
+   "team": "CHI",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": false,
+   "value": -6.0
+  },
+  {
+   "game_id": "2026_15_CHI_BUF",
+   "team": "BUF",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": false,
+   "value": 6.0
+  },
+  {
+   "game_id": "2026_15_CHI_BUF",
+   "team": "CHI",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": false,
+   "value": 1.7174
+  },
+  {
+   "game_id": "2026_15_CHI_BUF",
+   "team": "BUF",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": false,
+   "value": 1.0741
+  },
+  {
+   "game_id": "2026_15_CHI_BUF",
+   "team": "CHI",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": false,
+   "value": 0.4531
+  },
+  {
+   "game_id": "2026_15_CHI_BUF",
+   "team": "BUF",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": true,
+   "value": 0.4754
+  },
+  {
+   "game_id": "2026_15_CIN_CAR",
+   "team": null,
+   "scenario": "shootout",
+   "status": "settled",
+   "occurred": true,
+   "value": 65.0
+  },
+  {
+   "game_id": "2026_15_CIN_CAR",
+   "team": "CIN",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": true,
+   "value": -25.0
+  },
+  {
+   "game_id": "2026_15_CIN_CAR",
+   "team": "CAR",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": false,
+   "value": 25.0
+  },
+  {
+   "game_id": "2026_15_CIN_CAR",
+   "team": "CIN",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": false,
+   "value": -0.7578
+  },
+  {
+   "game_id": "2026_15_CIN_CAR",
+   "team": "CAR",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": false,
+   "value": -2.4067
+  },
+  {
+   "game_id": "2026_15_CIN_CAR",
+   "team": "CIN",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": true,
+   "value": 0.5082
+  },
+  {
+   "game_id": "2026_15_CIN_CAR",
+   "team": "CAR",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": false,
+   "value": 0.4375
+  },
+  {
+   "game_id": "2026_15_MIA_GB",
+   "team": null,
+   "scenario": "shootout",
+   "status": "settled",
+   "occurred": false,
+   "value": 35.0
+  },
+  {
+   "game_id": "2026_15_MIA_GB",
+   "team": "MIA",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": true,
+   "value": -21.0
+  },
+  {
+   "game_id": "2026_15_MIA_GB",
+   "team": "GB",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": false,
+   "value": 21.0
+  },
+  {
+   "game_id": "2026_15_MIA_GB",
+   "team": "MIA",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": false,
+   "value": -10.9182
+  },
+  {
+   "game_id": "2026_15_MIA_GB",
+   "team": "GB",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": false,
+   "value": 0.6515
+  },
+  {
+   "game_id": "2026_15_MIA_GB",
+   "team": "MIA",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": false,
+   "value": 0.275
+  },
+  {
+   "game_id": "2026_15_MIA_GB",
+   "team": "GB",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": true,
+   "value": 0.5072
+  },
+  {
+   "game_id": "2026_15_JAX_HOU",
+   "team": null,
+   "scenario": "shootout",
+   "status": "settled",
+   "occurred": false,
+   "value": 26.0
+  },
+  {
+   "game_id": "2026_15_JAX_HOU",
+   "team": "JAX",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": false,
+   "value": 6.0
+  },
+  {
+   "game_id": "2026_15_JAX_HOU",
+   "team": "HOU",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": false,
+   "value": -6.0
+  },
+  {
+   "game_id": "2026_15_JAX_HOU",
+   "team": "JAX",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": false,
+   "value": -21.9378
+  },
+  {
+   "game_id": "2026_15_JAX_HOU",
+   "team": "HOU",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": true,
+   "value": 14.4677
+  },
+  {
+   "game_id": "2026_15_JAX_HOU",
+   "team": "JAX",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": false,
+   "value": 0.3284
+  },
+  {
+   "game_id": "2026_15_JAX_HOU",
+   "team": "HOU",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": false,
+   "value": 0.3103
+  },
+  {
+   "game_id": "2026_15_CLE_NYG",
+   "team": null,
+   "scenario": "shootout",
+   "status": "settled",
+   "occurred": false,
+   "value": 34.0
+  },
+  {
+   "game_id": "2026_15_CLE_NYG",
+   "team": "CLE",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": true,
+   "value": -8.0
+  },
+  {
+   "game_id": "2026_15_CLE_NYG",
+   "team": "NYG",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": false,
+   "value": 8.0
+  },
+  {
+   "game_id": "2026_15_CLE_NYG",
+   "team": "CLE",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": false,
+   "value": 0.6771
+  },
+  {
+   "game_id": "2026_15_CLE_NYG",
+   "team": "NYG",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": false,
+   "value": -22.0344
+  },
+  {
+   "game_id": "2026_15_CLE_NYG",
+   "team": "CLE",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": false,
+   "value": 0.4364
+  },
+  {
+   "game_id": "2026_15_CLE_NYG",
+   "team": "NYG",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": false,
+   "value": 0.4151
+  },
+  {
+   "game_id": "2026_15_BAL_PIT",
+   "team": null,
+   "scenario": "shootout",
+   "status": "settled",
+   "occurred": false,
+   "value": 26.0
+  },
+  {
+   "game_id": "2026_15_BAL_PIT",
+   "team": "BAL",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": false,
+   "value": -0.0
+  },
+  {
+   "game_id": "2026_15_BAL_PIT",
+   "team": "PIT",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": false,
+   "value": 0.0
+  },
+  {
+   "game_id": "2026_15_BAL_PIT",
+   "team": "BAL",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": false,
+   "value": 2.3661
+  },
+  {
+   "game_id": "2026_15_BAL_PIT",
+   "team": "PIT",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": false,
+   "value": -7.2476
+  },
+  {
+   "game_id": "2026_15_BAL_PIT",
+   "team": "BAL",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": false,
+   "value": 0.3443
+  },
+  {
+   "game_id": "2026_15_BAL_PIT",
+   "team": "PIT",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": false,
+   "value": 0.3247
+  },
+  {
+   "game_id": "2026_15_NO_TB",
+   "team": null,
+   "scenario": "shootout",
+   "status": "settled",
+   "occurred": true,
+   "value": 52.0
+  },
+  {
+   "game_id": "2026_15_NO_TB",
+   "team": "NO",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": false,
+   "value": 12.0
+  },
+  {
+   "game_id": "2026_15_NO_TB",
+   "team": "TB",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": true,
+   "value": -12.0
+  },
+  {
+   "game_id": "2026_15_NO_TB",
+   "team": "NO",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": true,
+   "value": 3.2591
+  },
+  {
+   "game_id": "2026_15_NO_TB",
+   "team": "TB",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": false,
+   "value": -1.961
+  },
+  {
+   "game_id": "2026_15_NO_TB",
+   "team": "NO",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": false,
+   "value": 0.3485
+  },
+  {
+   "game_id": "2026_15_NO_TB",
+   "team": "TB",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": false,
+   "value": 0.4444
+  },
+  {
+   "game_id": "2026_15_IND_TEN",
+   "team": null,
+   "scenario": "shootout",
+   "status": "settled",
+   "occurred": false,
+   "value": 34.0
+  },
+  {
+   "game_id": "2026_15_IND_TEN",
+   "team": "IND",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": false,
+   "value": -6.0
+  },
+  {
+   "game_id": "2026_15_IND_TEN",
+   "team": "TEN",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": false,
+   "value": 6.0
+  },
+  {
+   "game_id": "2026_15_IND_TEN",
+   "team": "IND",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": false,
+   "value": -12.363
+  },
+  {
+   "game_id": "2026_15_IND_TEN",
+   "team": "TEN",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": true,
+   "value": 4.7169
+  },
+  {
+   "game_id": "2026_15_IND_TEN",
+   "team": "IND",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": false,
+   "value": 0.2931
+  },
+  {
+   "game_id": "2026_15_IND_TEN",
+   "team": "TEN",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": true,
+   "value": 0.5072
+  },
+  {
+   "game_id": "2026_15_ATL_WAS",
+   "team": null,
+   "scenario": "shootout",
+   "status": "settled",
+   "occurred": false,
+   "value": 43.0
+  },
+  {
+   "game_id": "2026_15_ATL_WAS",
+   "team": "ATL",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": false,
+   "value": 1.0
+  },
+  {
+   "game_id": "2026_15_ATL_WAS",
+   "team": "WAS",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": false,
+   "value": -1.0
+  },
+  {
+   "game_id": "2026_15_ATL_WAS",
+   "team": "ATL",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": false,
+   "value": -14.1822
+  },
+  {
+   "game_id": "2026_15_ATL_WAS",
+   "team": "WAS",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": false,
+   "value": 2.5882
+  },
+  {
+   "game_id": "2026_15_ATL_WAS",
+   "team": "ATL",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": false,
+   "value": 0.4267
+  },
+  {
+   "game_id": "2026_15_ATL_WAS",
+   "team": "WAS",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": false,
+   "value": 0.3878
+  },
+  {
+   "game_id": "2026_15_NYJ_ARI",
+   "team": null,
+   "scenario": "shootout",
+   "status": "settled",
+   "occurred": false,
+   "value": 49.0
+  },
+  {
+   "game_id": "2026_15_NYJ_ARI",
+   "team": "NYJ",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": false,
+   "value": 21.0
+  },
+  {
+   "game_id": "2026_15_NYJ_ARI",
+   "team": "ARI",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": true,
+   "value": -21.0
+  },
+  {
+   "game_id": "2026_15_NYJ_ARI",
+   "team": "NYJ",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": false,
+   "value": -2.2325
+  },
+  {
+   "game_id": "2026_15_NYJ_ARI",
+   "team": "ARI",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": false,
+   "value": -4.4887
+  },
+  {
+   "game_id": "2026_15_NYJ_ARI",
+   "team": "NYJ",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": true,
+   "value": 0.4627
+  },
+  {
+   "game_id": "2026_15_NYJ_ARI",
+   "team": "ARI",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": false,
+   "value": 0.4242
+  },
+  {
+   "game_id": "2026_15_DAL_LA",
+   "team": null,
+   "scenario": "shootout",
+   "status": "settled",
+   "occurred": true,
+   "value": 53.0
+  },
+  {
+   "game_id": "2026_15_DAL_LA",
+   "team": "DAL",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": false,
+   "value": -7.0
+  },
+  {
+   "game_id": "2026_15_DAL_LA",
+   "team": "LA",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": false,
+   "value": 7.0
+  },
+  {
+   "game_id": "2026_15_DAL_LA",
+   "team": "DAL",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": false,
+   "value": 0.4931
+  },
+  {
+   "game_id": "2026_15_DAL_LA",
+   "team": "LA",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": false,
+   "value": 0.3838
+  },
+  {
+   "game_id": "2026_15_DAL_LA",
+   "team": "DAL",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": true,
+   "value": 0.5577
+  },
+  {
+   "game_id": "2026_15_DAL_LA",
+   "team": "LA",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": true,
+   "value": 0.6032
+  },
+  {
+   "game_id": "2026_15_DEN_LV",
+   "team": null,
+   "scenario": "shootout",
+   "status": "settled",
+   "occurred": true,
+   "value": 61.0
+  },
+  {
+   "game_id": "2026_15_DEN_LV",
+   "team": "DEN",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": false,
+   "value": 1.0
+  },
+  {
+   "game_id": "2026_15_DEN_LV",
+   "team": "LV",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": false,
+   "value": -1.0
+  },
+  {
+   "game_id": "2026_15_DEN_LV",
+   "team": "DEN",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": true,
+   "value": 7.7303
+  },
+  {
+   "game_id": "2026_15_DEN_LV",
+   "team": "LV",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": false,
+   "value": -8.1554
+  },
+  {
+   "game_id": "2026_15_DEN_LV",
+   "team": "DEN",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": true,
+   "value": 0.541
+  },
+  {
+   "game_id": "2026_15_DEN_LV",
+   "team": "LV",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": false,
+   "value": 0.4167
+  },
+  {
+   "game_id": "2026_15_DET_MIN",
+   "team": null,
+   "scenario": "shootout",
+   "status": "settled",
+   "occurred": true,
+   "value": 51.0
+  },
+  {
+   "game_id": "2026_15_DET_MIN",
+   "team": "DET",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": false,
+   "value": 3.0
+  },
+  {
+   "game_id": "2026_15_DET_MIN",
+   "team": "MIN",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": false,
+   "value": -3.0
+  },
+  {
+   "game_id": "2026_15_DET_MIN",
+   "team": "DET",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": false,
+   "value": -12.0752
+  },
+  {
+   "game_id": "2026_15_DET_MIN",
+   "team": "MIN",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": true,
+   "value": 5.4529
+  },
+  {
+   "game_id": "2026_15_DET_MIN",
+   "team": "DET",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": false,
+   "value": 0.3818
+  },
+  {
+   "game_id": "2026_15_DET_MIN",
+   "team": "MIN",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": true,
+   "value": 0.5294
+  },
+  {
+   "game_id": "2026_15_NE_KC",
+   "team": null,
+   "scenario": "shootout",
+   "status": "settled",
+   "occurred": false,
+   "value": 43.0
+  },
+  {
+   "game_id": "2026_15_NE_KC",
+   "team": "NE",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": false,
+   "value": 3.0
+  },
+  {
+   "game_id": "2026_15_NE_KC",
+   "team": "KC",
+   "scenario": "blowout_loss",
+   "status": "settled",
+   "occurred": false,
+   "value": -3.0
+  },
+  {
+   "game_id": "2026_15_NE_KC",
+   "team": "NE",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": false,
+   "value": -13.6592
+  },
+  {
+   "game_id": "2026_15_NE_KC",
+   "team": "KC",
+   "scenario": "pass_heavy",
+   "status": "settled",
+   "occurred": false,
+   "value": -4.5099
+  },
+  {
+   "game_id": "2026_15_NE_KC",
+   "team": "NE",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": false,
+   "value": 0.4384
+  },
+  {
+   "game_id": "2026_15_NE_KC",
+   "team": "KC",
+   "scenario": "efficient_offense",
+   "status": "settled",
+   "occurred": false,
+   "value": 0.4127
+  }
+ ]
+}
