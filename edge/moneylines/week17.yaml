@@ -82,7 +82,7 @@ games:
   2026_17_DEN_NE:
     away: DEN
     home: NE
-    kickoff: 2027-01-03T13:00
+    kickoff: 2027-01-03T20:20
     books:
       bet365:
         ml: ""
@@ -214,7 +214,7 @@ games:
   2026_17_KC_LAC:
     away: KC
     home: LAC
-    kickoff: 2027-01-03T13:00
+    kickoff: 2027-01-02T20:00
     books:
       bet365:
         ml: ""
@@ -412,7 +412,7 @@ games:
   2026_17_PHI_SF:
     away: PHI
     home: SF
-    kickoff: 2027-01-03T20:20
+    kickoff: 2027-01-03T16:25
     books:
       bet365:
         ml: ""
@@ -511,7 +511,7 @@ games:
   2026_17_WAS_JAX:
     away: WAS
     home: JAX
-    kickoff: 2027-01-03T13:00
+    kickoff: 2027-01-02T16:30
     books:
       bet365:
         ml: ""
